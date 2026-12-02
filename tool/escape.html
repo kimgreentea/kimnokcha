@@ -1821,6 +1821,7 @@
       <button class="template-card" data-example-map="playground"><span class="template-art">⚽</span><span><strong>운동장</strong><small>잔디와 트랙, 골대와 나무가 있는 운동장</small></span></button>
       <button class="template-card" data-example-map="park"><span class="template-art">🌳</span><span><strong>공원</strong><small>잔디 산책로, 연못, 분수와 벤치가 있는 공원</small></span></button>
       <button class="template-card" data-example-map="village"><span class="template-art">🏘️</span><span><strong>마을</strong><small>집, 울타리와 대문, 광장이 있는 작은 마을</small></span></button>
+      <button class="template-card" data-example-map="city"><span class="template-art">🌆</span><span><strong>시내</strong><small>오피스 빌딩과 학교, 아파트와 상가가 늘어선 거리</small></span></button>
       <button class="template-card" data-example-map="forest"><span class="template-art">🌲</span><span><strong>숲속 동굴</strong><small>흙길 끝에 바위 언덕과 동굴 입구가 있는 숲</small></span></button>
       <button class="template-card" data-example-map="lakeside"><span class="template-art">🏞️</span><span><strong>호숫가</strong><small>모래사장, 부두, 울타리 대문이 있는 호수</small></span></button>
       <button class="template-card" data-example-map="manor"><span class="template-art">🏰</span><span><strong>저택 정원</strong><small>벽돌 광장, 분수, 대문이 있는 저택 앞마당</small></span></button>
@@ -1828,15 +1829,8 @@
       <button class="template-card" data-example-map="readingroom"><span class="template-art">📖</span><span><strong>열람실</strong><small>긴 독서 테이블과 양쪽 서가가 있는 조용한 열람 공간</small></span></button>
       <button class="template-card" data-example-map="science"><span class="template-art">🧪</span><span><strong>과학실</strong><small>실험대와 과학 교구, 교사가 있는 과학실</small></span></button>
       <button class="template-card" data-example-map="hospital"><span class="template-art">🏥</span><span><strong>병원</strong><small>병실과 진료실, 의료진이 있는 병원</small></span></button>
-      <button class="template-card" data-example-map="police"><span class="template-art">🚓</span><span><strong>경찰서</strong><small>민원실과 수사 공간, 유치장이 있는 경찰서</small></span></button>
       <button class="template-card" data-example-map="cafe"><span class="template-art">☕</span><span><strong>카페</strong><small>주문대와 테이블, 휴식 공간이 있는 카페</small></span></button>
-      <button class="template-card" data-example-map="subway"><span class="template-art">🚇</span><span><strong>지하철역</strong><small>승강장과 대합실, 안내 시설이 있는 역</small></span></button>
-      <button class="template-card" data-example-map="museum"><span class="template-art">🏛️</span><span><strong>박물관</strong><small>전시실과 유물, 조각상이 있는 박물관</small></span></button>
       <button class="template-card" data-example-map="beach"><span class="template-art">🏖️</span><span><strong>해변 야영지</strong><small>모래사장과 바다, 야영 시설이 있는 해변</small></span></button>
-      <button class="template-card" data-example-map="mine"><span class="template-art">⛏️</span><span><strong>폐광</strong><small>바위 통로와 수정 광맥, 광부의 흔적이 있는 폐광</small></span></button>
-      <button class="template-card" data-example-map="farm"><span class="template-art">🚜</span><span><strong>농장</strong><small>밭과 헛간, 우물과 농기구가 있는 농장</small></span></button>
-      <button class="template-card" data-example-map="factory"><span class="template-art">🏭</span><span><strong>공장</strong><small>기계 설비와 자재, 제어 장치가 있는 공장</small></span></button>
-
     </div>
     <div class="template-actions"><button class="btn" id="cancelExampleMap">취소</button></div>
   </div>
@@ -1851,6 +1845,7 @@
       <button class="template-card" data-map-template="playground"><span class="template-art">⚽</span><span><strong>운동장</strong><small>잔디와 트랙, 골대와 나무가 있는 운동장</small></span></button>
       <button class="template-card" data-map-template="park"><span class="template-art">🌳</span><span><strong>공원</strong><small>잔디 산책로, 연못, 분수와 벤치가 있는 공원</small></span></button>
       <button class="template-card" data-map-template="village"><span class="template-art">🏘️</span><span><strong>마을</strong><small>집, 울타리와 대문, 광장이 있는 작은 마을</small></span></button>
+      <button class="template-card" data-map-template="city"><span class="template-art">🌆</span><span><strong>시내</strong><small>오피스 빌딩과 학교, 아파트와 상가가 늘어선 거리</small></span></button>
       <button class="template-card" data-map-template="forest"><span class="template-art">🌲</span><span><strong>숲속 동굴</strong><small>흙길 끝에 바위 언덕과 동굴 입구가 있는 숲</small></span></button>
       <button class="template-card" data-map-template="lakeside"><span class="template-art">🏞️</span><span><strong>호숫가</strong><small>모래사장, 부두, 울타리 대문이 있는 호수</small></span></button>
       <button class="template-card" data-map-template="manor"><span class="template-art">🏰</span><span><strong>저택 정원</strong><small>벽돌 광장, 분수, 대문이 있는 저택 앞마당</small></span></button>
@@ -2070,8 +2065,10 @@ ensureMaps();
 let initialMapId=project.startMapId||project.currentMapId;
 let mode='edit',selectedTile='floor',selectedObjectId=null,placeKind='bookcase',placeVariant='default',placeNameOverride='',placing=false,eraseMode=false,placingStart=false,selectionMode=true;
 let player={x:project.start.x,y:project.start.y,direction:'down',walkUntil:0},inventory=[],journal=[],journalSeen=new Set(),opened={},runtimeObjectNames={},dialogPages=[],dialogPageIndex=0,elapsed=0,timer=null,characterAnimationTimer=null,clockStarted=false,won=false,failed=false,codeInput='',activePuzzle=null,undoStack=[],redoStack=[],lastMove=0,keysDown={},npcRuntime={},patrolEditObjectId=null;
-// Lever ON/OFF states are runtime-only and reset when a new play session starts.
+// Lever and keypad states are runtime-only and reset when a new play session starts.
 let leverStates=Object.create(null);
+let keypadStates=Object.create(null);
+let puzzleSolvedStates=Object.create(null);
 const $=id=>document.getElementById(id);
 const canvas=$('gameCanvas');let ctx=canvas.getContext('2d');
 const objectGlyph={safe:'▣',lever:'⌇',keypad:'▦',radio:'▤',globe:'◍',piano:'▤',crystal:'◉',armor:'♜',altar:'▬',coffin:'▭',tent:'▲',haystack:'●',scarecrow:'✚',log:'▬',stump:'◯',mushroom:'♣',woodpile:'▦',bookpile:'▤',lectern:'◣',flag:'⚑',bed:'▭',sofa:'▬',table:'◯',fireplace:'▥',mirror:'◎',signpost:'➜',well:'◍',campfire:'▲',rock:'●',bush:'♣',mailbox:'✉',tombstone:'✝',window:'▦',bookcase:'▤',desk:'▰',painting:'▣',chest:'▣',door:'▥',npc:'♟',lamp:'♨',plant:'♣',statue:'♜',crate:'▧',chair:'▥',blackboard:'▰',tree:'♣',bench:'▰',fountain:'◉',flower:'✿',wardrobe:'▥',vase:'♜',clock:'◷',custom:'◇'};
@@ -3199,11 +3196,18 @@ const OBJ_DRAW={
   b.rect(24,13,1,5,'#2a1636','#2a1636');b.rect(24,17,4,1,'#2a1636','#2a1636');
   b.box(17,28,14,11,{t:['#2a1636','#2a1636','#1d1024','#1d1024'],o:'#10081a'});b.rect(24,29,1,6,GOLD.t[1],GOLD.o);b.ell(24,36,3,2,GOLD);
  },
- door:b=>{
-  b.box(7,5,34,39,STONED);b.ell(24,13,13,9,WD);b.box(10,13,28,30,WD);
-  [16,22,28,34].forEach(x=>b.rect(x,10,1,33,WDK.t[3],WDK.o));b.rect(10,9,28,1,WD.t[0],WD.o);
-  b.box(10,20,28,3,IRON);b.box(10,34,28,3,IRON);[13,34].forEach(x=>{b.rect(x,21,2,1,IRON.t[0],IRON.o);b.rect(x,35,2,1,IRON.t[0],IRON.o)});
-  b.ell(33,29,2,2,GOLD);b.box(6,43,36,3,STONE);
+ door:(b,open)=>{
+  b.box(7,5,34,39,STONED);
+  if(open){
+    b.box(10,8,28,35,BLK);b.box(12,10,24,31,{t:['#171421','#171421','#0c0a12','#0c0a12'],o:'#08070d'});
+    b.poly([[10,8],[18,11],[18,40],[10,43]],WD);b.rect(16,22,2,3,GOLD);b.rect(10,8,2,35,WDK.t[2],WDK.o);
+  }else{
+    b.ell(24,13,13,9,WD);b.box(10,13,28,30,WD);
+    [16,22,28,34].forEach(x=>b.rect(x,10,1,33,WDK.t[3],WDK.o));b.rect(10,9,28,1,WD.t[0],WD.o);
+    b.box(10,20,28,3,IRON);b.box(10,34,28,3,IRON);[13,34].forEach(x=>{b.rect(x,21,2,1,IRON.t[0],IRON.o);b.rect(x,35,2,1,IRON.t[0],IRON.o)});
+    b.ell(33,29,2,2,GOLD);
+  }
+  b.box(6,43,36,3,STONE);
  }
 };
 const objCache={};
@@ -3443,7 +3447,7 @@ return {OBJ_DRAW,objSheet:objSheetV,variantsOf};
 
 function drawPixelObjectArt(kind,x,y,o={}){
   if(!OBJ_ART.OBJ_DRAW[kind])return false;
-  const g=ctx,rx=Math.round(x),ry=Math.round(y),open=(kind==='chest'||kind==='safe')&&mode==='play'&&!!opened[o.id];
+  const g=ctx,rx=Math.round(x),ry=Math.round(y),open=(kind==='chest'||kind==='safe'||kind==='door')&&mode==='play'&&!!opened[o.id];
   const leverOn=kind==='lever'&&(mode==='play'?leverStateOf(o):o.initialOn===true);
   const artState=kind==='lever'?(leverOn?'open':''):open?'open':'';
   g.save();g.imageSmoothingEnabled=false;
@@ -3559,6 +3563,9 @@ function initNpcRuntime(){npcRuntime={};for(const o of project.objects.filter(is
 function leverObjectKey(mapId,objectId){return `${mapId}::${objectId}`}
 function hasOwn(obj,key){return Object.prototype.hasOwnProperty.call(obj,key)}
 function leverStateOf(o,mapId=project.currentMapId){const key=leverObjectKey(mapId,o.id);return hasOwn(leverStates,key)?!!leverStates[key]:o.initialOn===true}
+function keypadSolvedOf(o,mapId=project.currentMapId){return !!keypadStates[leverObjectKey(mapId,o.id)]}
+function puzzleSolvedOf(o,mapId=project.currentMapId){return !!puzzleSolvedStates[leverObjectKey(mapId,o.id)]}
+function initializeKeypadRuntime(){keypadStates=Object.create(null);puzzleSolvedStates=Object.create(null);for(const map of project.maps||[])for(const item of map.objects||[])if(item.kind==='keypad')keypadStates[leverObjectKey(map.id,item.id)]=false}
 function isDoorOpen(o){return !!opened[o.id]}
 function isLampOn(o){return true}
 function getGridTileAt(mapId,x,y){
@@ -3710,7 +3717,7 @@ canvas.addEventListener('pointerup',endEditorPointer);
 canvas.addEventListener('pointercancel',endEditorPointer);
 
 let inspectorUndoSnapshot=null,inspectorEditDirty=false,objectClipboard=null;
-function isInspectorInput(el){return !!el?.matches?.('#objName,#objVariant,#objShowName,#objType,#objComplete,#objRequiredItem,#objEntrance,#objCode,#objReward,#objSolid,#objMapLink,#objDoorMode,#objDoorDirection,#objDoorState,#npcDirection,#npcSpriteStyle,#npcWalkAnimation,#npcMoveMode,#npcMoveRadius,#npcPatrolStyle,#playerSpriteStyle,#playerDirection,#leverInitialState,#leverOneWay,#leverOnMessage,#leverOffMessage,[data-dialog-page],[data-branch-field],[data-branch-message-page],[data-outcome-field]')}
+function isInspectorInput(el){return !!el?.matches?.('#objName,#objVariant,#objShowName,#objType,#objComplete,#objRequiredItem,#objEntrance,#objCode,#objReward,#objOpenedMessage,#objSolid,#objMapLink,#objDoorMode,#objDoorDirection,#objDoorState,#npcDirection,#npcSpriteStyle,#npcWalkAnimation,#npcMoveMode,#npcMoveRadius,#npcPatrolStyle,#playerSpriteStyle,#playerDirection,#leverInitialState,#leverOneWay,#leverOnMessage,#leverOffMessage,[data-dialog-page],[data-branch-field],[data-branch-message-page],[data-outcome-field]')}
 function finishInspectorEdit(){if(inspectorEditDirty&&inspectorUndoSnapshot){undoStack.push(inspectorUndoSnapshot);if(undoStack.length>50)undoStack.shift();redoStack=[]}inspectorUndoSnapshot=null;inspectorEditDirty=false}
 function applyInspectorObjectValues(){
   if(selectedObjectId==='__player__'){const old=project.playerSprite||{};project.playerSprite={...old,spriteStyle:$('playerSpriteStyle').value,direction:$('playerDirection').value};delete project.playerSprite.gender;delete project.playerSprite.ageGroup;renderMap();return}
@@ -3728,8 +3735,16 @@ function applyInspectorObjectValues(){
     const eb=$('expandEdgeBtn');if(eb)eb.style.display=es0==='edge'?'':'none';
     const es=$('objEntrance').value;if(es==='auto')delete current.entranceStyle;else{current.entranceStyle=es;if(es==='edge')current.solid=true}
   }
-  current.code=$('objCode').value.trim();current.reward=$('objReward').value.trim();current.solid=$('objSolid').checked;current.mapLinkId=current.type==='door'&&$('objDoorMode').value!=='map'?null:($('objMapLink').value||null);
-  current.branches=Array.from($('branchList').querySelectorAll('.branch-row')).map(row=>{const messagePages=Array.from(row.querySelectorAll('[data-branch-message-page]')).map(input=>input.value);return {condition:row.querySelector('[data-branch-field="condition"]').value,value:row.querySelector('[data-branch-field="value"]').value.trim(),message:messagePages.join('\n'),messagePages,outcomes:Array.from(row.querySelectorAll('.branch-outcome')).map(outcome=>({action:outcome.querySelector('[data-outcome-field="action"]').value,reward:outcome.querySelector('[data-outcome-field="reward"]').value.trim(),newName:outcome.querySelector('[data-outcome-field="newName"]').value.trim()}))}});
+  current.code=$('objCode').value.trim();current.reward=$('objReward').value.trim();if(current.type==='door'||current.kind==='door'||current.type==='chest'||current.kind==='chest'||current.kind==='safe'){current.openedMessage=$('objOpenedMessage')?.value||''}current.solid=$('objSolid').checked;current.mapLinkId=current.type==='door'&&$('objDoorMode').value!=='map'?null:($('objMapLink').value||null);
+  current.branches=Array.from($('branchList').querySelectorAll('.branch-row')).map(row=>{const messagePages=Array.from(row.querySelectorAll('[data-branch-message-page]')).map(input=>input.value);return {condition:row.querySelector('[data-branch-field="condition"]').value,value:row.querySelector('[data-branch-field="value"]').value.trim(),lockedMessage:row.querySelector('[data-branch-field="lockedMessage"]')?.value||'',message:messagePages.join('\n'),messagePages,outcomes:Array.from(row.querySelectorAll('.branch-outcome')).map(outcome=>({action:outcome.querySelector('[data-outcome-field="action"]').value,reward:outcome.querySelector('[data-outcome-field="reward"]').value.trim(),newName:outcome.querySelector('[data-outcome-field="newName"]').value.trim()}))}});
+  const legacyLockedMessage=current.linkedLockedMessage||'',firstSourceIndex=current.branches.findIndex(branch=>isBranchSourceCondition(branch.condition));
+  if(firstSourceIndex>=0){
+    if(!current.branches[firstSourceIndex].lockedMessage&&legacyLockedMessage){
+      current.branches[firstSourceIndex].lockedMessage=legacyLockedMessage;
+      const sourceRow=$('branchList').querySelectorAll('.branch-row')[firstSourceIndex];const sourceMessage=sourceRow?.querySelector('[data-branch-field="lockedMessage"]');if(sourceMessage)sourceMessage.value=legacyLockedMessage;
+    }
+    delete current.linkedLockedMessage;
+  }
   if(current.kind==='npc'||current.type==='npc'){current.direction=$('npcDirection').value;current.spriteStyle=$('npcSpriteStyle').value;delete current.gender;delete current.ageGroup;current.walkAnimation=$('npcWalkAnimation').checked;current.moveMode=$('npcMoveMode').value;current.moveRadius=clampInt($('npcMoveRadius').value,1,12);current.patrolStyle=$('npcPatrolStyle').value}
   current.kind=(current.type==='chest'&&current.kind!=='safe')?'chest':current.type==='door'?'door':current.type==='npc'?'npc':current.kind;
   renderMap();renderIncomingEntrances();
@@ -3744,23 +3759,30 @@ function bindInspectorAutoApply(wrap){
 function objectDialoguePages(o){return Array.isArray(o.dialogPages)&&o.dialogPages.length?o.dialogPages:[safeText(o.description)]}
 function renderObjectDialoguePages(o){return objectDialoguePages(o).map((page,i)=>`<div class="dialog-edit-page"><div class="branch-row-head"><span>페이지 ${i+1}</span><button class="btn danger" type="button" data-delete-dialog-page="${i}" ${objectDialoguePages(o).length<=1?'disabled':''}>삭제</button></div><textarea data-dialog-page="${i}" placeholder="이 페이지에 표시할 조사 문구 또는 대화를 입력하세요.">${escapeHtml(page)}</textarea></div>`).join('')}
 function branchMessagePages(b){return Array.isArray(b.messagePages)&&b.messagePages.length?b.messagePages:[safeText(b.message)]}
-function renderBranchMessagePages(b){const pages=branchMessagePages(b);return `<div class="branch-message-pages">${pages.map((page,i)=>`<div class="dialog-edit-page"><div class="branch-row-head"><span>페이지 ${i+1}</span><button class="btn danger" type="button" data-delete-branch-message-page="${i}" ${pages.length<=1?'disabled':''}>삭제</button></div><textarea data-branch-message-page="${i}" placeholder="비워 두면 기본 조사 문구를 보여줍니다">${escapeHtml(page)}</textarea></div>`).join('')}</div><button class="btn" type="button" data-add-branch-message-page>＋ 페이지 추가</button>`}
+function renderBranchMessagePages(b){const pages=branchMessagePages(b);return `<div class="branch-message-pages">${pages.map((page,i)=>`<div class="dialog-edit-page"><div class="branch-row-head"><span>페이지 ${i+1}</span><button class="btn danger" type="button" data-delete-branch-message-page="${i}" ${pages.length<=1?'disabled':''}>삭제</button></div><textarea data-branch-message-page="${i}" placeholder="비워 두면 아무 문구도 표시하지 않습니다">${escapeHtml(page)}</textarea></div>`).join('')}</div><button class="btn" type="button" data-add-branch-message-page>＋ 페이지 추가</button>`}
+function isBranchSourceCondition(condition){return ['leverOn','leverOff','keypadSolved'].includes(condition)}
+function branchSourceOptions(condition,selected=''){
+  const isKeypad=condition==='keypadSolved',kind=isKeypad?'keypad':'lever';
+  return (project.maps||[]).flatMap(map=>(map.objects||[]).filter(v=>v.kind===kind).map(v=>`<option value="${escapeAttr(leverObjectKey(map.id,v.id))}" ${selected===leverObjectKey(map.id,v.id)?'selected':''}>${escapeHtml(map.name||'맵')} · ${escapeHtml(v.name||(isKeypad?'키패드':'레버'))}</option>`)).join('');
+}
+function branchSourcePlaceholder(condition){return condition==='keypadSolved'?'키패드 선택':'레버 선택'}
 function renderBranchRows(o){
   saveActiveMap();
   const branches=Array.isArray(o.branches)?o.branches:[];
   if(!branches.length)return '<div class="branch-note">분기를 추가하지 않으면 기존 오브젝트 동작을 사용합니다.</div>';
+  const lockable=o.type==='door'||o.kind==='door'||o.type==='chest'||o.kind==='chest'||o.kind==='safe';
+  const firstSourceBranch=branches.findIndex(x=>isBranchSourceCondition(x.condition));
   return branches.map((b,i)=>{
-    const canSolvePuzzle=o.type==='chest'||o.kind==='chest';let condition=b.condition||'always';if(condition==='puzzleSolved'&&!canSolvePuzzle)condition='always';
-    const leverOptions=(project.maps||[]).flatMap(map=>(map.objects||[]).filter(v=>v.kind==='lever').map(v=>({value:leverObjectKey(map.id,v.id),label:`${map.name||'맵'} · ${v.name||'레버'}`})));
-    const leverCondition=condition==='leverOn'||condition==='leverOff';
-    const valueOptions=leverOptions.map(v=>`<option value="${escapeAttr(v.value)}" ${b.value===v.value?'selected':''}>${escapeHtml(v.label)}</option>`).join('');
+    const canSolvePuzzle=o.type==='chest'||o.kind==='chest'||o.kind==='safe';let condition=b.condition||'always';if(condition==='puzzleSolved'&&!canSolvePuzzle)condition='always';
+    const sourceCondition=isBranchSourceCondition(condition);
+    const valueOptions=branchSourceOptions(condition,b.value||'');
     const outcomes=Array.isArray(b.outcomes)?b.outcomes:(b.action?[{action:b.action,reward:b.reward,newName:b.newName}]:[{action:'dialog'}]);
     const firstAlways=branches.findIndex(x=>(x.condition||'always')==='always'),shadowed=firstAlways>=0&&i>firstAlways,blocksSystem=(condition==='always')&&(o.type==='door'||o.type==='chest'||o.kind==='chest');
     const warn=shadowed?'<div class="branch-note">위의 "그 외 모든 경우" 분기가 먼저 실행되므로 이 분기는 실행되지 않습니다.</div>':blocksSystem?'<div class="branch-note">이 분기가 항상 실행되어 문 잠금, 맵 이동, 암호 입력 같은 기본 동작은 실행되지 않습니다.</div>':'';
-    return `<div class="branch-row" data-branch-index="${i}"><div class="branch-row-head"><span>분기 ${i+1}</span><button class="btn" type="button" data-move-branch="${i}:-1" ${i===0?'disabled':''} title="위로">↑</button><button class="btn" type="button" data-move-branch="${i}:1" ${i===branches.length-1?'disabled':''} title="아래로">↓</button><button class="btn danger" type="button" data-delete-branch="${i}">삭제</button></div>${warn}<div class="field"><label>조건</label><select data-branch-field="condition"><option value="hasItem" ${condition==='hasItem'?'selected':''}>아이템을 가지고 있음</option><option value="missingItem" ${condition==='missingItem'?'selected':''}>아이템을 가지고 있지 않음</option><option value="clueCount" ${condition==='clueCount'?'selected':''}>단서를 일정 개수 이상 찾음</option>${canSolvePuzzle?`<option value="puzzleSolved" ${condition==='puzzleSolved'?'selected':''}>이 오브젝트의 암호가 풀림</option>`:''}<option value="leverOn" ${condition==='leverOn'?'selected':''}>특정 레버가 ON 상태</option><option value="leverOff" ${condition==='leverOff'?'selected':''}>특정 레버가 OFF 상태</option><option value="always" ${condition==='always'?'selected':''}>그 외 모든 경우</option></select></div><div class="field branch-value-field"><label data-branch-value-label>조건 값</label>${leverCondition?`<select data-branch-field="value"><option value="">레버 선택</option>${valueOptions}</select>`:`<input data-branch-field="value" value="${escapeAttr(b.value||'')}" placeholder="예: 황동 열쇠">`}</div><div class="field branch-outcomes"><label>실행할 결과</label>${outcomes.map((result,j)=>`<div class="branch-outcome" data-outcome-index="${j}"><div class="branch-row-head"><span>결과 ${j+1}</span><button class="btn danger" type="button" data-delete-outcome="${j}" ${outcomes.length<=1?'disabled':''}>삭제</button></div><div class="field"><select data-outcome-field="action"><option value="dialog" ${(!result.action||result.action==='dialog')?'selected':''}>대사 / 안내 표시</option><option value="giveItem" ${result.action==='giveItem'?'selected':''}>아이템 지급</option><option value="setName" ${result.action==='setName'?'selected':''}>오브젝트 표시 이름 변경</option><option value="complete" ${result.action==='complete'?'selected':''}>게임 완료</option><option value="fail" ${result.action==='fail'?'selected':''}>게임 실패</option></select></div><div class="field outcome-name-field"><label>변경할 표시 이름</label><input data-outcome-field="newName" value="${escapeAttr(result.newName||'')}" placeholder="예: 잠금 해제된 문"></div><div class="field outcome-reward-field"><label>지급할 아이템 이름</label><input data-outcome-field="reward" value="${escapeAttr(result.reward||'')}" placeholder="예: 교실 열쇠"></div></div>`).join('')}<button class="btn" type="button" data-add-outcome>＋ 결과 추가</button></div><div class="field branch-message-field"><label>조건이 맞을 때 표시할 내용</label>${renderBranchMessagePages(b)}</div></div>`
+    return `<div class="branch-row" data-branch-index="${i}"><div class="branch-row-head"><span>분기 ${i+1}</span><button class="btn" type="button" data-move-branch="${i}:-1" ${i===0?'disabled':''} title="위로">↑</button><button class="btn" type="button" data-move-branch="${i}:1" ${i===branches.length-1?'disabled':''} title="아래로">↓</button><button class="btn danger" type="button" data-delete-branch="${i}">삭제</button></div>${warn}<div class="field"><label>조건</label><select data-branch-field="condition"><option value="hasItem" ${condition==='hasItem'?'selected':''}>아이템을 가지고 있음</option><option value="missingItem" ${condition==='missingItem'?'selected':''}>아이템을 가지고 있지 않음</option><option value="clueCount" ${condition==='clueCount'?'selected':''}>단서를 일정 개수 이상 찾음</option>${canSolvePuzzle?`<option value="puzzleSolved" ${condition==='puzzleSolved'?'selected':''}>이 오브젝트의 암호가 풀림</option>`:''}<option value="leverOn" ${condition==='leverOn'?'selected':''}>특정 레버가 ON 상태</option><option value="leverOff" ${condition==='leverOff'?'selected':''}>특정 레버가 OFF 상태</option><option value="keypadSolved" ${condition==='keypadSolved'?'selected':''}>특정 키패드 비밀번호가 해제됨</option><option value="always" ${condition==='always'?'selected':''}>그 외 모든 경우</option></select></div><div class="field branch-value-field"><label data-branch-value-label>조건 값</label>${sourceCondition?`<select data-branch-field="value"><option value="">${branchSourcePlaceholder(condition)}</option>${valueOptions}</select>`:`<input data-branch-field="value" value="${escapeAttr(b.value||'')}" placeholder="예: 황동 열쇠">`}</div><div class="field branch-outcomes"><label>실행할 결과</label>${outcomes.map((result,j)=>`<div class="branch-outcome" data-outcome-index="${j}"><div class="branch-row-head"><span>결과 ${j+1}</span><button class="btn danger" type="button" data-delete-outcome="${j}" ${outcomes.length<=1?'disabled':''}>삭제</button></div><div class="field"><select data-outcome-field="action"><option value="dialog" ${(!result.action||result.action==='dialog')?'selected':''}>대사 / 안내 표시</option><option value="giveItem" ${result.action==='giveItem'?'selected':''}>아이템 지급</option><option value="setName" ${result.action==='setName'?'selected':''}>오브젝트 표시 이름 변경</option>${(o.type==='door'||o.kind==='door'||o.type==='chest'||o.kind==='chest'||o.kind==='safe')?`<option value="openObject" ${result.action==='openObject'?'selected':''}>문 / 보물상자 / 금고 열기</option><option value="closeObject" ${result.action==='closeObject'?'selected':''}>문 / 보물상자 / 금고 닫기</option>`:''}<option value="complete" ${result.action==='complete'?'selected':''}>게임 완료</option><option value="fail" ${result.action==='fail'?'selected':''}>게임 실패</option></select></div><div class="field outcome-name-field"><label>변경할 표시 이름</label><input data-outcome-field="newName" value="${escapeAttr(result.newName||'')}" placeholder="예: 잠금 해제된 문"></div><div class="field outcome-reward-field"><label>지급할 아이템 이름</label><input data-outcome-field="reward" value="${escapeAttr(result.reward||'')}" placeholder="예: 교실 열쇠"></div></div>`).join('')}<button class="btn" type="button" data-add-outcome>＋ 결과 추가</button>${lockable?`<div class="field branch-locked-message-field" style="${sourceCondition?'':'display:none'}"><label>조건이 충족되지 않을 때 표시할 조사 문구</label><textarea data-branch-field="lockedMessage" placeholder="비워 두면 아무 문구도 표시하지 않습니다">${escapeHtml(b.lockedMessage??(i===firstSourceBranch?o.linkedLockedMessage||'':''))}</textarea></div>`:''}</div><div class="field branch-message-field"><label>조건이 맞을 때 표시할 내용</label>${renderBranchMessagePages(b)}</div></div>`
   }).join('');
 }
-function syncBranchEditorUI(wrap){wrap.querySelectorAll('.branch-row').forEach(row=>{const condition=row.querySelector('[data-branch-field="condition"]').value,valueWrap=row.querySelector('.branch-value-field'),label=row.querySelector('[data-branch-value-label]'),needsValue=['hasItem','missingItem','clueCount','leverOn','leverOff'].includes(condition),isLeverCondition=condition==='leverOn'||condition==='leverOff';let value=row.querySelector('[data-branch-field="value"]');valueWrap.style.display=needsValue?'':'none';if(isLeverCondition&&value?.tagName!=='SELECT'){value?.remove();value=document.createElement('select');value.dataset.branchField='value';value.innerHTML='<option value="">레버 선택</option>'+(project.maps||[]).flatMap(map=>(map.objects||[]).filter(v=>v.kind==='lever').map(v=>`<option value="${escapeAttr(leverObjectKey(map.id,v.id))}">${escapeHtml(map.name||'맵')} · ${escapeHtml(v.name||'레버')}</option>`)).join('');valueWrap.appendChild(value)}else if(!isLeverCondition&&value?.tagName!=='INPUT'){const previous=value?.value||'';value?.remove();value=document.createElement('input');value.dataset.branchField='value';value.value=previous;valueWrap.appendChild(value)}if(value?.tagName==='INPUT'){value.type=condition==='clueCount'?'number':'text';value.min='0';value.placeholder=condition==='clueCount'?'예: 3':'예: 황동 열쇠'}label.textContent=condition==='clueCount'?'필요 단서 수':isLeverCondition?'판정할 레버':'아이템 이름';let needsMessage=false;row.querySelectorAll('.branch-outcome').forEach(outcome=>{const action=outcome.querySelector('[data-outcome-field="action"]').value;outcome.querySelector('.outcome-name-field').style.display=action==='setName'?'':'none';outcome.querySelector('.outcome-reward-field').style.display=action==='giveItem'?'':'none';if(action==='dialog'||action==='giveItem'||action==='complete'||action==='fail')needsMessage=true});row.querySelector('.branch-message-field').style.display=needsMessage?'':'none'})}
+function syncBranchEditorUI(wrap){wrap.querySelectorAll('.branch-row').forEach(row=>{const condition=row.querySelector('[data-branch-field="condition"]').value,valueWrap=row.querySelector('.branch-value-field'),label=row.querySelector('[data-branch-value-label]'),needsValue=['hasItem','missingItem','clueCount','leverOn','leverOff','keypadSolved'].includes(condition),sourceCondition=isBranchSourceCondition(condition);let value=row.querySelector('[data-branch-field="value"]');valueWrap.style.display=needsValue?'':'none';if(sourceCondition){if(value?.tagName!=='SELECT'){value?.remove();value=document.createElement('select');value.dataset.branchField='value';valueWrap.appendChild(value)}const selectedSource=value.value;value.innerHTML=`<option value="">${branchSourcePlaceholder(condition)}</option>${branchSourceOptions(condition)}`;value.value=selectedSource}else if(value?.tagName!=='INPUT'){const previous=value?.value||'';value?.remove();value=document.createElement('input');value.dataset.branchField='value';value.value=previous;valueWrap.appendChild(value)}if(value?.tagName==='INPUT'){value.type=condition==='clueCount'?'number':'text';value.min='0';value.placeholder=condition==='clueCount'?'예: 3':'예: 황동 열쇠'}label.textContent=condition==='clueCount'?'필요 단서 수':condition==='keypadSolved'?'판정할 키패드':sourceCondition?'판정할 레버':'아이템 이름';const lockedMessageField=row.querySelector('.branch-locked-message-field');if(lockedMessageField)lockedMessageField.style.display=sourceCondition?'':'none';let needsMessage=false;row.querySelectorAll('.branch-outcome').forEach(outcome=>{const action=outcome.querySelector('[data-outcome-field="action"]').value;outcome.querySelector('.outcome-name-field').style.display=action==='setName'?'':'none';outcome.querySelector('.outcome-reward-field').style.display=action==='giveItem'?'':'none';if(['dialog','giveItem','complete','fail','openObject','closeObject'].includes(action))needsMessage=true});row.querySelector('.branch-message-field').style.display=needsMessage?'':'none'})}
 
 function objectVariantField(o){const list=OBJ_ART.variantsOf(o.kind);if(list.length<2)return '';return `<div class="field"><label>모양</label><select id="objVariant">${list.map(v=>`<option value="${escapeAttr(v.id)}" ${(o.variant||'default')===v.id?'selected':''}>${escapeHtml(v.label)}</option>`).join('')}</select></div>`}
 function renderInspectorInner(){
@@ -3779,6 +3801,7 @@ function renderInspectorInner(){
       <div class="field" id="completeField"><label><input id="objComplete" type="checkbox" ${o.completeOnInteract||o.type==="complete"?"checked":""} style="width:auto;vertical-align:middle"> 조사 성공 시 게임 완료 처리</label></div>
       <div class="field" id="requiredItemField" style="${o.type==="door"?"":"display:none"}"><label>필요 아이템 (문 잠금 해제)</label><input id="objRequiredItem" value="${escapeAttr(o.requiredItem||'')}" placeholder="예: 황동 열쇠 (맵 끝 이동 칸은 비우면 잠금 없음)"></div>
       <div class="field"><label>기본 조사 문구 / 대화</label><div id="dialogPageEditor">${renderObjectDialoguePages(o)}</div><button class="btn" id="addDialogPage" type="button">＋ 페이지 추가</button></div>
+      <div class="field" id="linkedObjectMessages" style="${(o.type==='door'||o.kind==='door'||o.type==='chest'||o.kind==='chest'||o.kind==='safe')?'':'display:none'}"><label>열린 뒤 다시 조사했을 때</label><textarea id="objOpenedMessage" placeholder="비워 두면 아무 문구도 표시하지 않습니다">${escapeHtml(o.openedMessage||'')}</textarea><div class="tool-note"></div></div>
       <div class="field"><label>조건별 분기</label><div id="branchList">${renderBranchRows(o)}</div><button class="btn" id="addEventBranch" type="button">＋ 분기 추가</button></div>
       <div class="field" id="npcMotionField"><label>인물 캐릭터</label><select id="npcSpriteStyle">${downloadedCharacterOptions()}</select><label>인물 바라보는 방향</label><select id="npcDirection"><option value="down">아래</option><option value="up">위</option><option value="left">왼쪽</option><option value="right">오른쪽</option></select><label id="npcIdleWalkField"><input id="npcWalkAnimation" type="checkbox" ${o.walkAnimation?'checked':''} style="width:auto;vertical-align:middle"> 제자리 걷기 애니메이션 (정지 시)</label><label>이동 방식</label><select id="npcMoveMode"><option value="static">정지</option><option value="random">랜덤 이동</option><option value="patrol">순찰 경로</option></select><div id="npcRadiusField"><label>랜덤 이동 범위 (타일)</label><input id="npcMoveRadius" type="number" min="1" max="12" value="${Number(o.moveRadius)||3}"></div><div id="npcPatrolField"><label>순찰 방식</label><select id="npcPatrolStyle"><option value="loop">반복</option><option value="pingpong">왕복</option></select><div class="tool-note" id="patrolPathStatus"></div><button class="btn" id="patrolEditBtn" type="button">맵에서 순찰 지점 배치</button> <button class="btn" id="patrolClearBtn" type="button">경로 지우기</button></div></div>
       <div class="field" id="codeField"><label id="codeFieldLabel">정답 암호</label><input id="objCode" maxlength="8" value="${escapeAttr(o.code||'')}" placeholder="비워 두면 암호 없이 열립니다."></div>
@@ -3799,19 +3822,19 @@ function renderInspectorInner(){
   $('npcSpriteStyle').value=/^asset-\d{3}$/.test(o.spriteStyle||'')?o.spriteStyle:'asset-000';
   $('npcMoveMode').value=o.moveMode||'static';$('npcPatrolStyle').value=o.patrolStyle||'loop';
   const syncInspectorFields=()=>{
-    const type=$('objType').value,isDoor=type==='door',isChest=type==='chest',isLever=o.kind==='lever';
+    const type=$('objType').value,isDoor=type==='door',isChest=type==='chest',isKeypad=o.kind==='keypad',isLever=o.kind==='lever',isLockableMessage=isDoor||isChest||o.kind==='safe';
     if(isLever){$('objType').closest('.field').style.display='none';$('completeField').style.display='none';$('dialogPageEditor').closest('.field').style.display='none';$('branchList').closest('.field').style.display='none';$('codeField').style.display='none';$('rewardField').style.display='none';$('entranceField').style.display='none';$('doorModeField').style.display='none';$('mapLinkField').style.display='none';$('sameMapDoorSettings').style.display='none';$('npcMotionField').style.display='none';$('inspectorNote').textContent='레버를 조사하면 ON/OFF 상태가 전환됩니다. 다른 오브젝트의 조건별 분기에서 이 레버의 상태를 판정할 수 있습니다.';return}
     wrap.querySelectorAll('[data-branch-field="condition"]').forEach(select=>{let option=select.querySelector('option[value="puzzleSolved"]');if(isChest&&!option){option=document.createElement('option');option.value='puzzleSolved';option.textContent='이 오브젝트의 암호가 풀림';select.insertBefore(option,select.querySelector('option[value="always"]'))}else if(!isChest&&option){if(select.value==='puzzleSolved')select.value='always';option.remove()}});
     $('completeField').style.display=['clue','npc','door','chest'].includes(type)?'':'none';
-    $('requiredItemField').style.display=isDoor?'':'none';$('entranceField').style.display=isDoor?'':'none';
+    $('requiredItemField').style.display=isDoor?'':'none';$('entranceField').style.display=isDoor?'':'none';$('linkedObjectMessages').style.display=isLockableMessage?'':'none';
     $('doorModeField').style.display=isDoor?'':'none';
     $('mapLinkField').style.display=isDoor&&$('objDoorMode').value==='map'?'':'none';
     $('sameMapDoorSettings').style.display=isDoor&&$('objDoorMode').value==='same'?'':'none';
     $('npcMotionField').style.display=(o.kind==='npc'||type==='npc')?'':'none';
     $('npcIdleWalkField').style.display=$('npcMoveMode').value==='static'?'':'none';$('npcRadiusField').style.display=$('npcMoveMode').value==='random'?'':'none';$('npcPatrolField').style.display=$('npcMoveMode').value==='patrol'?'':'none';$('patrolPathStatus').textContent=`순찰 지점: ${(o.patrolPath||[]).map((p,i)=>`${i+1}. ${p.x},${p.y}`).join(' · ')||'없음'}`;$('patrolEditBtn').textContent=patrolEditObjectId===o.id?'순찰 지점 배치 완료':'맵에서 순찰 지점 배치';
-    $('codeField').style.display=(isChest||isDoor)?'':'none';$('codeFieldLabel').textContent=isDoor?'문 비밀번호 (선택 사항)':'정답 암호';$('rewardField').style.display=isChest?'':'none';
+    $('codeField').style.display=(isChest||isDoor||isKeypad)?'':'none';$('codeFieldLabel').textContent=isKeypad?'키패드 비밀번호':isDoor?'문 비밀번호 (선택 사항)':'정답 암호';$('rewardField').style.display=isChest?'':'none';
     $('mapLinkField').style.display=isDoor&&$('objDoorMode').value==='map'?'':'none';
-    $('inspectorNote').textContent=isChest?'정답 암호를 입력하면 보상 아이템을 지급합니다.':isDoor?'필요 아이템이 있고, 비밀번호를 설정했다면 정답을 입력해야 문이 열립니다. ':type==='complete'?'조사하면 게임을 완료합니다.':type==='npc'?'대화 문구를 입력하면 플레이 중 인물과 대화할 수 있습니다.':'조사 문구는 단서와 일지 기록에 사용됩니다.';
+    $('inspectorNote').textContent=isKeypad?'게임 중 키패드를 조사하면 이 비밀번호를 입력합니다. 해제한 키패드는 다른 오브젝트의 분기 조건으로 사용할 수 있습니다.':isChest?'정답 암호를 입력하면 보상 아이템을 지급합니다. 레버나 키패드 상태를 조건으로 열고 닫을 수도 있습니다.':isDoor?'필요 아이템과 비밀번호를 설정할 수 있습니다. 레버나 키패드 상태를 분기 조건으로 사용해 문을 열거나 닫을 수 있습니다. ':type==='complete'?'조사하면 게임을 완료합니다.':type==='npc'?'대화 문구를 입력하면 플레이 중 인물과 대화할 수 있습니다.':'조사 문구는 단서와 일지 기록에 사용됩니다.';
   };
   $('objType').onchange=()=>{syncInspectorFields();applyInspectorObjectValues()};$('objDoorMode').onchange=()=>{syncInspectorFields();applyInspectorObjectValues()};$('npcMoveMode').onchange=()=>{syncInspectorFields();applyInspectorObjectValues()};syncInspectorFields();
   $('patrolEditBtn').onclick=()=>{patrolEditObjectId=patrolEditObjectId===o.id?null:o.id;setSelectionMode();renderInspector();renderMap();if(patrolEditObjectId)toast('맵을 클릭해 순찰 지점을 차례로 추가하세요.')};$('patrolClearBtn').onclick=()=>{pushUndo();o.patrolPath=[];patrolEditObjectId=null;renderInspector();renderMap();toast('순찰 경로를 지웠습니다.')};
@@ -3991,7 +4014,7 @@ function resetGame(){
     project.grid=clone(first.grid);project.start=clone(first.start);project.objects=clone(first.objects);
     project.subtitle=first.subtitle;project.entryMessage=first.entryMessage||'';
   }
-  player={x:project.start.x,y:project.start.y,direction:project.playerSprite?.direction||'down',walkUntil:0};initNpcRuntime();inventory=[];journal=[];journalSeen=new Set();opened={};doorTransit=null;project.objects.filter(o=>(o.type==='door'||o.kind==='door')&&o.doorMode==='same'&&o.doorState==='initialOpen').forEach(o=>opened[o.id]=true);initializeLeverRuntime();runtimeObjectNames={};elapsed=0;won=false;failed=false;clockStarted=false;activePuzzle=null;codeInput='';
+  player={x:project.start.x,y:project.start.y,direction:project.playerSprite?.direction||'down',walkUntil:0};initNpcRuntime();inventory=[];journal=[];journalSeen=new Set();opened={};doorTransit=null;project.objects.filter(o=>(o.type==='door'||o.kind==='door')&&o.doorMode==='same'&&o.doorState==='initialOpen').forEach(o=>opened[o.id]=true);initializeLeverRuntime();initializeKeypadRuntime();runtimeObjectNames={};elapsed=0;won=false;failed=false;clockStarted=false;activePuzzle=null;codeInput='';
   $('introText').innerHTML=escapeHtml(project.intro||'이 방을 탈출하라.').replace(/\n/g,'<br>');
   $('dialogOverlay').hidden=true;$('puzzleOverlay').hidden=true;$('winOverlay').hidden=true;$('failOverlay').hidden=true;
   renderGameSidebar();$('timerValue').textContent='00:00';renderMap();
@@ -4047,11 +4070,16 @@ function eventBranchMatches(branch,o){
   if(branch.condition==='hasItem')return !!value&&inventory.includes(value);
   if(branch.condition==='missingItem')return !!value&&!inventory.includes(value);
   if(branch.condition==='clueCount')return journal.length>=Math.max(0,parseInt(value,10)||0);
-  if(branch.condition==='puzzleSolved')return (o.type==='chest'||o.kind==='chest')&&!!opened[o.id];
+  if(branch.condition==='puzzleSolved')return (o.type==='chest'||o.kind==='chest'||o.kind==='safe')&&puzzleSolvedOf(o);
   if(branch.condition==='leverOn'||branch.condition==='leverOff'){
     const parts=value.split('::'),mapId=parts.shift(),leverId=parts.join('::');
     const map=project.maps.find(m=>m.id===mapId),lever=map?.objects?.find(v=>v.id===leverId&&v.kind==='lever');
     if(!lever)return false;const on=leverStateOf(lever,mapId);return branch.condition==='leverOn'?on:!on;
+  }
+  if(branch.condition==='keypadSolved'){
+    const parts=value.split('::'),mapId=parts.shift(),keypadId=parts.join('::');
+    const map=project.maps.find(m=>m.id===mapId),keypad=map?.objects?.find(v=>v.id===keypadId&&v.kind==='keypad');
+    return !!keypad&&keypadSolvedOf(keypad,mapId);
   }
   return branch.condition==='always';
 }
@@ -4061,22 +4089,22 @@ function applyEndingTexts(){
 function finishObjectEvent(o,message){won=true;stopTimer();applyEndingTexts();$('winText').textContent=message||o.description||project.endWinText||'모든 목표를 달성했다. 게임을 완료했다.';$('winOverlay').hidden=false}
 function failObjectEvent(o,message){failed=true;stopTimer();applyEndingTexts();$('failText').textContent=message||o.description||project.endFailText||'위험한 선택으로 게임에 실패했다.';$('failOverlay').hidden=false}
 function runObjectBranch(o,branch){
-  const messagePages=branchMessagePages(branch),message=messagePages.join('\n').trim(),hasCustomMessage=messagePages.some(page=>safeText(page).trim());
-  const outcomes=Array.isArray(branch.outcomes)?branch.outcomes:(branch.action?[{action:branch.action,reward:branch.reward,newName:branch.newName}]:[{action:'dialog'}]);let changedName=false,needsDialog=false,hasGiveItem=false,gained=[];
+  const messagePages=branchMessagePages(branch).filter(page=>safeText(page).trim()),message=messagePages.join('\n').trim(),hasCustomMessage=messagePages.length>0;
+  const outcomes=Array.isArray(branch.outcomes)?branch.outcomes:(branch.action?[{action:branch.action,reward:branch.reward,newName:branch.newName}]:[{action:'dialog'}]);let changedName=false,changedOpenState=false,needsDialog=false,hasGiveItem=false,gained=[];
   for(const outcome of outcomes){
     if(outcome.action==='setName'){const newName=safeText(outcome.newName).trim();if(newName){runtimeObjectNames[o.id]=newName;changedName=true}}
     else if(outcome.action==='giveItem'){needsDialog=true;hasGiveItem=true;const reward=safeText(outcome.reward).trim();if(reward&&!inventory.includes(reward)){inventory.push(reward);gained.push(reward)}}
+    else if(outcome.action==='openObject'){opened[o.id]=true;changedOpenState=true;needsDialog=true}
+    else if(outcome.action==='closeObject'){opened[o.id]=false;changedOpenState=true;needsDialog=true}
     else if(outcome.action==='complete'){finishObjectEvent(o,message);return true}
     else if(outcome.action==='fail'){failObjectEvent(o,message);return true}
     else needsDialog=true;
   }
-  if(changedName)renderMap();
+  if(changedName||changedOpenState)renderMap();
   if(hasGiveItem)renderGameSidebar();
-  if(needsDialog){
-    // Precedence: branch text > default investigation text (only when the branch has no text) > item notice.
-    const defaultPages=objectDialoguePages(o).filter(page=>safeText(page).trim());
-    const pages=hasCustomMessage?messagePages:gained.length?[`획득: ${gained.join(', ')}`]:defaultPages.length?defaultPages:null;
-    if(pages)showDialog(objectDisplayName(o)||' ',pages);
+  if(needsDialog&&hasCustomMessage){
+    // A blank branch message is intentional: perform the outcome without opening a dialog.
+    showDialog(objectDisplayName(o)||' ',messagePages);
   }
   return true;
 }
@@ -4104,6 +4132,17 @@ function unlockDoor(o){
   if(o.completeOnInteract){finishObjectEvent(o);return true;}
   return true;
 }
+function linkedObjectLockedMessage(o){
+  const sourceBranches=(o.branches||[]).filter(b=>isBranchSourceCondition(b.condition)&&safeText(b.value).trim());
+  if(sourceBranches.length){
+    const branchMessage=sourceBranches.map(b=>safeText(b.lockedMessage).trim()).find(Boolean);
+    return branchMessage||'';
+  }
+  return safeText(o.linkedLockedMessage).trim();
+}
+function linkedObjectOpenedMessage(o){
+  return safeText(o.openedMessage).trim();
+}
 function activateLever(lever){
   const mapId=project.currentMapId,current=leverStateOf(lever,mapId);
   if(lever.oneWay&&current){const message=safeText(lever.onMessage||'').trim();if(message)showDialog(lever.name,message);return}
@@ -4121,10 +4160,31 @@ function interact(){
   const completeEvent=o.completeOnInteract||o.type==='complete';
   const finishGame=(message)=>finishObjectEvent(o,message);
   if(o.kind==='lever'){activateLever(o);return}
-  const branch=(o.branches||[]).find(b=>eventBranchMatches(b,o));
-  if(branch&&!(o.type==='door'&&safeText(o.code).trim())&&!(o.type==='door'&&o.doorMode==='same')){runObjectBranch(o,branch);return}
+  if(o.kind==='keypad'){
+    if(keypadSolvedOf(o)){showDialog(objectDisplayName(o),'이미 비밀번호가 해제된 키패드다.');return}
+    if(!safeText(o.code).trim()){showDialog(objectDisplayName(o),'설정된 비밀번호가 없다.');return}
+    activePuzzle=o;codeInput='';$('puzzleTitle').textContent=objectDisplayName(o);$('puzzleDesc').textContent='키패드 비밀번호를 입력하라.';updateCodeDisplay();$('puzzleOverlay').hidden=false;$('codeDisplay').focus();$('codeDisplay').select();return;
+  }
+  const branches=o.branches||[];
+  const branch=branches.find(b=>eventBranchMatches(b,o));
+  const isStateControlled=branches.some(b=>['leverOn','leverOff','keypadSolved'].includes(b.condition));
+  const isLockable=o.type==='door'||o.kind==='door'||o.type==='chest'||o.kind==='chest'||o.kind==='safe';
+  const isDoorOpenOutcome=branch&&(branch.outcomes||[]).some(v=>v.action==='openObject');
+  const isExplicitCloseOutcome=branch&&(branch.outcomes||[]).some(v=>v.action==='closeObject');
+  if(branch&&(!(o.type==='door'&&safeText(o.code).trim())&&!(o.type==='door'&&o.doorMode==='same')||['leverOn','leverOff','keypadSolved'].includes(branch.condition))){
+    if(o.type==='door'&&isDoorOpenOutcome&&opened[o.id]&&o.mapLinkId){unlockDoor(o);return}
+    if(isLockable&&opened[o.id]&&isDoorOpenOutcome&&!isExplicitCloseOutcome){const message=linkedObjectOpenedMessage(o);if(message)showDialog(objectDisplayName(o),message);return}
+    runObjectBranch(o,branch);return;
+  }
+  if(isStateControlled&&isLockable&&!branch){
+    if(opened[o.id]){
+      if((o.type==='door'||o.kind==='door')&&o.mapLinkId){unlockDoor(o);return}
+      const message=linkedObjectOpenedMessage(o);if(message)showDialog(objectDisplayName(o),message);return;
+    }
+    const message=linkedObjectLockedMessage(o);if(message)showDialog(objectDisplayName(o),message);return;
+  }
   if(o.type==='chest'){
-    if(opened[o.id]){showDialog(objectDisplayName(o),'이미 열린 보관함이다.');return}
+    if(opened[o.id]){const message=linkedObjectOpenedMessage(o);if(message)showDialog(objectDisplayName(o),message);return}
     activePuzzle=o;codeInput='';$('puzzleTitle').textContent=objectDisplayName(o);$('puzzleDesc').textContent='단서를 조합해 암호를 입력하라.';updateCodeDisplay();$('puzzleOverlay').hidden=false;$('codeDisplay').focus();$('codeDisplay').select();return;
   }
   if(o.type==='door'){
@@ -4146,7 +4206,7 @@ function interact(){
     return;
   }
   if(completeEvent){finishGame();return;}
-  const showed=showObjectDialog(o);if(showed)addJournalOnce(o.id,objectDialoguePages(o).join('\n'));
+  const showed=showObjectDialog(o);if(showed&&o.kind!=='keypad')addJournalOnce(o.id,objectDialoguePages(o).join('\n'));
 }
 function addJournalOnce(id,text){if(!journalSeen.has(id)){journalSeen.add(id);journal.push(safeText(text));renderGameSidebar()}}
 function paginateDialogText(text,limit=190){const pages=[];let page='';const commit=()=>{pages.push(page);page=''};for(const sourceLine of safeText(text).split('\n')){let line=sourceLine;while(line.length>limit){let cut=line.lastIndexOf(' ',limit);if(cut<Math.floor(limit*.55))cut=limit;const part=line.slice(0,cut).trimEnd();if(page&&(page+'\n'+part).length>limit)commit();page=page?`${page}\n${part}`:part;commit();line=line.slice(cut).trimStart()}const candidate=page?`${page}\n${line}`:line;if(candidate.length>limit)commit();page=page?`${page}\n${line}`:line}if(page||!pages.length)pages.push(page);return pages}
@@ -4168,6 +4228,12 @@ function submitCode(){
   if(normalizeCode(codeInput)===normalizeCode(activePuzzle.code||'')){
     const o=activePuzzle;
     $('puzzleOverlay').hidden=true;activePuzzle=null;
+    if(o.kind==='keypad'){
+      keypadStates[leverObjectKey(project.currentMapId,o.id)]=true;
+      renderMap();renderGameSidebar();
+      showDialog(objectDisplayName(o),'키패드 비밀번호가 해제되었다.');
+      return;
+    }
     if(o.type==='door'){
       const required=safeText(o.requiredItem).trim();
       if(required&&!inventory.includes(required)){renderMap();showDialog(objectDisplayName(o),`문 비밀번호는 맞지만 ${required}이(가) 필요하다.`);return;}
@@ -4178,6 +4244,8 @@ function submitCode(){
       if(o.completeOnInteract){won=true;stopTimer();applyEndingTexts();$('winText').textContent=o.description||project.endWinText||`${o.name}의 암호를 풀어 게임을 완료했다.`;$('winOverlay').hidden=false;return;}
       showDialog(objectDisplayName(o),objectDialoguePages(o));return;
     }
+    opened[o.id]=true;
+    puzzleSolvedStates[leverObjectKey(project.currentMapId,o.id)]=true;
     if(o.reward&&!inventory.includes(o.reward))inventory.push(o.reward);
     // The default exit accepts the brass key; custom reward names are also tracked.
     if(o.reward==='황동 열쇠'&&!inventory.includes('황동 열쇠'))inventory.push('황동 열쇠');
@@ -4235,7 +4303,7 @@ function resetAllSettings(){
 function closeMapTemplateDialog(){$('mapTemplateDialog').hidden=true}
 function buildTemplateMap(template,id,number){
   const w=15,h=11;
-  const outdoor=['playground','park','village','forest','lakeside','manor','snowvillage','beach','farm'].includes(template),baseTile=template==='snowvillage'?'snow':'grass',grid=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>!outdoor&&(x===0||y===0||x===w-1||y===h-1)?'wall':outdoor?baseTile:'floor'));
+  const outdoor=['playground','park','village','city','forest','lakeside','manor','snowvillage','beach','farm'].includes(template),baseTile=template==='snowvillage'?'snow':'grass',grid=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>!outdoor&&(x===0||y===0||x===w-1||y===h-1)?'wall':outdoor?baseTile:'floor'));
   const objects=[];let objectNo=0;
   const add=(kind,name,x,y,extra={})=>objects.push({id:`${id}_o${++objectNo}`,kind,name,x,y,type:kind==='npc'?'npc':'clue',description:extra.description||`${name}을(를) 살펴봤다.`,solid:kind!=='flower',direction:'down',spriteStyle:kind==='npc'?randomCharacterSpriteStyle():'asset-000',moveMode:'static',...extra});
   const put=(x0,y0,x1,y1,t)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(grid[y]&&grid[y][x]!==undefined)grid[y][x]=t};
@@ -4267,6 +4335,19 @@ function buildTemplateMap(template,id,number){
     [[1,5],[2,9],[13,6],[13,9],[4,10]].forEach(([x,y])=>add('tree','나무',x,y));
     [[3,7],[4,8],[11,8],[12,9],[10,3],[12,3]].forEach(([x,y])=>add('flower','꽃',x,y,{solid:false}));
     add('npc','마을 주민',8,8,{description:'이 마을은 조용하고 평화롭다고 말한다.'});
+  }else if(template==='city'){
+    name='시내';subtitle='다양한 건물 외벽과 가로수, 도로가 이어지는 시내';intro='오피스 빌딩과 학교, 아파트, 상가가 늘어선 시내 거리입니다.';entryMessage='가로등과 건물들이 늘어선 번화가에 도착했다.';start={x:8,y:10};
+    put(0,0,14,10,'marble');
+    put(0,5,14,5,'stone');put(8,0,9,10,'stone');
+    put(0,4,14,4,'floor_tile');put(0,6,14,6,'floor_tile');
+    put(1,1,3,3,'wall_office');put(5,1,7,3,'wall_shop');put(10,1,13,3,'wall_apartment');
+    put(1,7,3,9,'wall_school');put(5,7,7,9,'wall_shop');put(10,7,13,9,'wall_office');
+    add('lamp','거리 가로등',4,4,{variant:'street',solid:false});add('lamp','거리 가로등',10,4,{variant:'street',solid:false});
+    add('signpost','거리 안내 표지판',6,4,{solid:false,description:'주요 건물과 거리의 위치가 적힌 안내 표지판이다.'});
+    add('bench','버스 정류장 의자',4,6,{solid:true});add('mailbox','우체통',11,6,{solid:false});
+    add('tree','가로수',2,4,{solid:true});add('tree','가로수',12,4,{solid:true});
+    add('flower','거리 화단',1,6,{solid:false});add('flower','거리 화단',13,6,{solid:false});
+    add('npc','행인',6,6,{description:'시내의 상점과 주변 시설을 안내한다.'});
   }else if(template==='forest'){
     name='숲속 동굴';subtitle='흙길 끝의 동굴 입구';intro='흙길 끝에 바위 언덕과 동굴 입구가 있습니다. 동굴 문에 목적지 맵을 연결하세요.';entryMessage='숲길 끝에 어두운 동굴이 입을 벌리고 있다.';start={x:7,y:9};
     put(1,6,4,9,'moss');put(5,7,5,8,'moss');
@@ -4345,9 +4426,9 @@ one(1,4,'wall_fence');one(2,4,'wall_fence');one(3,4,'wall_fence');one(4,4,'wall_
     put(1,1,13,9,'marble');put(1,1,13,1,'wall_stone');put(1,1,1,9,'wall_stone');put(13,1,13,9,'wall_stone');put(3,3,11,3,'rug');put(3,7,11,7,'rug');put(7,4,7,6,'brick');
     add('statue','중앙 조각상',7,5,{description:'박물관 중앙에 전시된 오래된 조각상이다.'});add('armor','갑옷 전시품',3,4,{solid:true});add('crystal','수정 전시품',11,4,{description:'유리 진열장 안에서 희미하게 빛나는 수정이다.'});add('painting','풍경화',4,2,{solid:false});add('painting','초상화',10,2,{solid:false});add('bookcase','전시 자료실',2,8,{solid:true});add('desk','안내 데스크',7,8,{solid:true});add('chair','안내 의자',8,8,{solid:true});add('lamp','전시 조명',5,6,{variant:'street'});add('npc','박물관 안내원',6,9,{description:'전시실별 관람 순서를 안내한다.'});door('특별 전시실 문',7,1,{requiredItem:'특별 전시실 열쇠'});
   }else if(template==='beach'){
-    name='해변 야영지';subtitle='모래사장과 바닷가 야영지';intro='해변과 야영 시설을 둘러보고 조난 신호와 야영 도구를 찾아보세요.';entryMessage='파도 소리가 들리는 해변 야영지에 도착했다.';start={x:7,y:10};
-    put(1,1,13,4,'sand');put(1,1,13,1,'water');put(9,2,13,4,'water');put(2,7,12,8,'dirt');put(7,5,7,8,'path');
-    add('tent','야영 텐트',3,5,{solid:true});add('campfire','모닥불',6,6,{description:'불씨가 남아 있는 야영지의 모닥불이다.'});add('log','통나무 의자',5,7,{solid:true});add('crate','구조 장비 상자',11,7,{solid:true});add('signpost','해변 안내판',2,2,{solid:false});add('bush','해변 관목',12,9);add('tree','야자수',2,9);add('tree','야자수',13,6);add('flower','해변 꽃',4,9,{solid:false});add('bench','전망 벤치',9,9);add('npc','해변 관리인',8,8,{description:'밀물 시간과 안전한 해변 구역을 알려준다.'});
+    name='해변 야영지';subtitle='맵 오른쪽 끝까지 이어지는 바다와 모래사장';intro='바닷가와 야영 시설을 둘러보고 조난 신호와 야영 도구를 찾아보세요.';entryMessage='끊김 없이 펼쳐진 바다와 파도 소리가 들리는 해변 야영지에 도착했다.';start={x:7,y:10};
+    put(1,0,14,10,'sand');put(10,0,14,10,'water');put(2,7,8,8,'dirt');put(7,5,7,8,'path');
+    add('tent','야영 텐트',3,5,{solid:true});add('campfire','모닥불',6,6,{description:'불씨가 남아 있는 야영지의 모닥불이다.'});add('log','통나무 의자',5,7,{solid:true});add('crate','구조 장비 상자',9,7,{solid:true});add('signpost','해변 안내판',2,2,{solid:false});add('bush','해변 관목',9,8);add('tree','야자수',2,9);add('tree','야자수',9,5);add('flower','해변 꽃',4,9,{solid:false});add('bench','전망 벤치',8,9);add('npc','해변 관리인',8,8,{description:'밀물 시간과 안전한 해변 구역을 알려준다.'});
   }else if(template==='mine'){
     name='폐광';subtitle='수정 광맥과 오래된 갱도가 있는 폐광';intro='어두운 갱도와 광물 보관 구역을 조사하고 갱도 안쪽의 장치를 찾아보세요.';entryMessage='오래된 광산 안에서 물방울 떨어지는 소리가 들린다.';start={x:7,y:9};
     put(1,1,13,9,'stone');put(1,1,13,1,'wall_rock');put(1,1,1,9,'wall_rock');put(13,1,13,9,'wall_rock');
@@ -4394,7 +4475,7 @@ function createMapFromTemplate(template){
   const m={id,name:d.name,w:d.w,h:d.h,grid:d.grid,start:d.start,objects:d.objects,subtitle:d.subtitle,intro:d.intro,entryMessage:d.entryMessage};
   saveActiveMap();project.maps.push(m);closeMapTemplateDialog();loadMap(id);$('mapName').value=m.name;toast(`${d.name} 템플릿 맵을 추가했습니다.`);
 }
-const EXAMPLE_LABELS={library:'기본 맵',empty:'빈 방',classroom:'교실',playground:'운동장',park:'공원',village:'마을',forest:'숲속 동굴',lakeside:'호숫가',manor:'저택 정원',snowvillage:'눈 마을',readingroom:'열람실',science:'과학실',hospital:'병원',police:'경찰서',cafe:'카페',subway:'지하철역',museum:'박물관',beach:'해변 야영지',mine:'폐광',farm:'농장',factory:'공장'};
+const EXAMPLE_LABELS={library:'기본 맵',empty:'빈 방',classroom:'교실',playground:'운동장',park:'공원',village:'마을',city:'시내',forest:'숲속 동굴',lakeside:'호숫가',manor:'저택 정원',snowvillage:'눈 마을',readingroom:'열람실',science:'과학실',hospital:'병원',cafe:'카페',beach:'해변 야영지'};
 function openExampleDialog(){if(mode==='play'){toast('편집 모드에서 예시 맵을 고르세요.');return}$('exampleMapDialog').hidden=false}
 function closeExampleDialog(){$('exampleMapDialog').hidden=true}
 function applyExampleMap(key){
