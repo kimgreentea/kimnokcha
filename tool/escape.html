@@ -360,6 +360,29 @@
         display: none !important
     }
 
+    .object-category-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        margin: 13px 0 9px;
+    }
+    .object-category-tabs button {
+        border: 1px solid #344055;
+        border-radius: 7px;
+        background: #202a39;
+        color: #aeb9ca;
+        padding: 8px 3px;
+        font-size: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .object-category-tabs button.active {
+        border-color: #c59b58;
+        background: #70563266;
+        color: #ffe1a9;
+    }
+    .object-category-pane[hidden] { display: none !important; }
+
     .asset-license-note {
         margin-top: 12px;
         padding: 9px;
@@ -1530,6 +1553,10 @@
         <button class="tile-choice" data-tile="wall_plaster"><canvas class="tile-swatch" data-preview-tile="wall_plaster" width="48" height="48"></canvas>회벽</button>
         <button class="tile-choice" data-tile="wall_metal"><canvas class="tile-swatch" data-preview-tile="wall_metal" width="48" height="48"></canvas>금속 벽</button>
         <button class="tile-choice" data-tile="wall_house"><canvas class="tile-swatch" data-preview-tile="wall_house" width="48" height="48"></canvas>집 외벽 (지붕)</button>
+        <button class="tile-choice" data-tile="wall_office"><canvas class="tile-swatch" data-preview-tile="wall_office" width="48" height="48"></canvas>오피스 빌딩</button>
+        <button class="tile-choice" data-tile="wall_school"><canvas class="tile-swatch" data-preview-tile="wall_school" width="48" height="48"></canvas>학교 건물</button>
+        <button class="tile-choice" data-tile="wall_apartment"><canvas class="tile-swatch" data-preview-tile="wall_apartment" width="48" height="48"></canvas>아파트</button>
+        <button class="tile-choice" data-tile="wall_shop"><canvas class="tile-swatch" data-preview-tile="wall_shop" width="48" height="48"></canvas>상가 건물</button>
         <button class="tile-choice" data-tile="wall_rock"><canvas class="tile-swatch" data-preview-tile="wall_rock" width="48" height="48"></canvas>바위 언덕</button>
         <button class="tile-choice" data-tile="wall_fence"><canvas class="tile-swatch" data-preview-tile="wall_fence" width="48" height="48"></canvas>울타리</button>
        
@@ -1560,58 +1587,93 @@
         <button class="tile-choice" data-tile="metal"><canvas class="tile-swatch" data-preview-tile="metal" width="48" height="48"></canvas>금속 바닥</button>
       </div>
       <button class="btn" id="fillAllTilesBtn" style="width:100%;margin-top:9px">선택한 타일로 전체 채우기</button>
-      <div class="section-label" style="margin-top:17px">타일 그래픽</div>
-
-      <label class="tile-style-global"><input type="checkbox" id="v5TileStyleToggle"> <span>자연스러운 모양</span></label>
       </div>
       <div class="editor-pane" data-editor-content="objects" hidden>
-      <div class="section-label" style="margin-top:19px">중요 오브젝트</div>
-      <div class="tool-grid">
-        <button class="tool" id="startPointTool"><span class="tool-icon">◎</span><span>시작 위치<small>플레이어 시작점</small></span></button>
-        <button class="tool" data-object="door"><canvas class="tool-icon" data-preview-object="door" width="48" height="48"></canvas><span>출구 문<small>탈출 조건</small></span></button>
-        <button class="tool" data-object="chest"><canvas class="tool-icon" data-preview-object="chest" width="48" height="48"></canvas><span>보물상자<small>암호 퍼즐</small></span></button>
-
-        <button class="tool" data-object="npc"><canvas class="tool-icon" data-preview-object="npc" width="48" height="48"></canvas><span>인물<small>대화 이벤트</small></span></button>
-
+  <div class="section-label" style="margin-top:19px">중요 오브젝트</div>
+  <div class="tool-grid">
+    <button class="tool" id="startPointTool"><span class="tool-icon">◎</span><span>시작 위치<small>플레이어 시작점</small></span></button>
+    <button class="tool" data-object="door"><canvas class="tool-icon" data-preview-object="door" width="48" height="48"></canvas><span>출구 문<small>탈출 조건</small></span></button>
+    <button class="tool" data-object="chest"><canvas class="tool-icon" data-preview-object="chest" width="48" height="48"></canvas><span>보물상자<small>암호 퍼즐</small></span></button>
+    <button class="tool" data-object="npc"><canvas class="tool-icon" data-preview-object="npc" width="48" height="48"></canvas><span>인물<small>대화 이벤트</small></span></button>
+    <button class="tool" data-object="safe"><canvas class="tool-icon" data-preview-object="safe" width="48" height="48"></canvas><span>금고<small>암호 장치</small></span></button>
+    <button class="tool" data-object="keypad"><canvas class="tool-icon" data-preview-object="keypad" width="48" height="48"></canvas><span>키패드<small>암호 입력</small></span></button>
+    <button class="tool" data-object="lever"><canvas class="tool-icon" data-preview-object="lever" width="48" height="48"></canvas><span>레버<small>장치 조작</small></span></button>
+  </div>
+  <div class="object-category-tabs" role="tablist" aria-label="오브젝트 분류">
+    <button type="button" class="active" data-object-category="furniture" role="tab" aria-selected="true">가구</button>
+    <button type="button" class="" data-object-category="wall" role="tab" aria-selected="false">벽 장식</button>
+    <button type="button" class="" data-object-category="indoor" role="tab" aria-selected="false">실내 장식</button>
+    <button type="button" class="" data-object-category="nature" role="tab" aria-selected="false">자연</button>
+    <button type="button" class="" data-object-category="outdoor" role="tab" aria-selected="false">야외 시설</button>
+  </div>
+  <div class="object-category-pane" data-object-category-content="furniture" role="tabpanel">
+    <div class="tool-grid">
+      <button class="tool" data-object="bookcase"><canvas class="tool-icon" data-preview-object="bookcase" width="48" height="48"></canvas><span>책장<small>단서 오브젝트</small></span></button>
+      <button class="tool" data-object="desk"><canvas class="tool-icon" data-preview-object="desk" width="48" height="48"></canvas><span>책상<small>조사 오브젝트</small></span></button>
+      <button class="tool" data-object="chair"><canvas class="tool-icon" data-preview-object="chair" width="48" height="48"></canvas><span>의자<small>교실 가구</small></span></button>
+      <button class="tool" data-object="bed"><canvas class="tool-icon" data-preview-object="bed" width="48" height="48"></canvas><span>침대<small>가구</small></span></button>
+      <button class="tool" data-object="sofa"><canvas class="tool-icon" data-preview-object="sofa" width="48" height="48"></canvas><span>소파<small>가구</small></span></button>
+      <button class="tool" data-object="table"><canvas class="tool-icon" data-preview-object="table" width="48" height="48"></canvas><span>원탁<small>가구</small></span></button>
+      <button class="tool" data-object="wardrobe"><canvas class="tool-icon" data-preview-object="wardrobe" width="48" height="48"></canvas><span>옷장<small>수납 가구</small></span></button>
+      <button class="tool" data-object="radio"><canvas class="tool-icon" data-preview-object="radio" width="48" height="48"></canvas><span>라디오<small>가구</small></span></button>
+      <button class="tool" data-object="globe"><canvas class="tool-icon" data-preview-object="globe" width="48" height="48"></canvas><span>지구본<small>가구</small></span></button>
+      <button class="tool" data-object="piano"><canvas class="tool-icon" data-preview-object="piano" width="48" height="48"></canvas><span>피아노<small>가구</small></span></button>
+      <button class="tool" data-object="lectern"><canvas class="tool-icon" data-preview-object="lectern" width="48" height="48"></canvas><span>독서대<small>가구</small></span></button>
+      <button class="tool" data-object="lamp" data-placement-name="새 램프"><canvas class="tool-icon" data-preview-object="lamp" width="48" height="48"></canvas><span>램프<small>실내 조명</small></span></button>
+    </div>
+  </div>
+  <div class="object-category-pane" data-object-category-content="wall" role="tabpanel" hidden>
+    <div class="tool-grid">
+      <button class="tool" data-object="painting"><canvas class="tool-icon" data-preview-object="painting" width="48" height="48"></canvas><span>액자<small>벽 장식</small></span></button>
+      <button class="tool" data-object="window"><canvas class="tool-icon" data-preview-object="window" width="48" height="48"></canvas><span>집 창문<small>벽 장식</small></span></button>
+      <button class="tool" data-object="clock"><canvas class="tool-icon" data-preview-object="clock" width="48" height="48"></canvas><span>벽시계<small>벽 장식</small></span></button>
+      <button class="tool" data-object="fireplace"><canvas class="tool-icon" data-preview-object="fireplace" width="48" height="48"></canvas><span>벽난로<small>벽 장식</small></span></button>
+      <button class="tool" data-object="mirror"><canvas class="tool-icon" data-preview-object="mirror" width="48" height="48"></canvas><span>거울<small>벽 장식</small></span></button>
+      <button class="tool" data-object="flag"><canvas class="tool-icon" data-preview-object="flag" width="48" height="48"></canvas><span>깃발<small>벽 장식</small></span></button>
+      <button class="tool" data-object="blackboard"><canvas class="tool-icon" data-preview-object="blackboard" width="48" height="48"></canvas><span>칠판<small>벽 장식</small></span></button>
+    </div>
+  </div>
+  <div class="object-category-pane" data-object-category-content="indoor" role="tabpanel" hidden>
+    <div class="tool-grid">
+      <button class="tool" data-object="vase"><canvas class="tool-icon" data-preview-object="vase" width="48" height="48"></canvas><span>꽃병<small>실내 장식</small></span></button>
+      <button class="tool" data-object="crystal"><canvas class="tool-icon" data-preview-object="crystal" width="48" height="48"></canvas><span>수정구<small>장식</small></span></button>
+      <button class="tool" data-object="armor"><canvas class="tool-icon" data-preview-object="armor" width="48" height="48"></canvas><span>갑옷<small>장식</small></span></button>
+      <button class="tool" data-object="altar"><canvas class="tool-icon" data-preview-object="altar" width="48" height="48"></canvas><span>제단<small>장식</small></span></button>
+      <button class="tool" data-object="coffin"><canvas class="tool-icon" data-preview-object="coffin" width="48" height="48"></canvas><span>관<small>장식</small></span></button>
+      <button class="tool" data-object="bookpile"><canvas class="tool-icon" data-preview-object="bookpile" width="48" height="48"></canvas><span>책 더미<small>실내 장식</small></span></button>
+      <button class="tool" data-object="plant"><canvas class="tool-icon" data-preview-object="plant" width="48" height="48"></canvas><span>화분<small>실내 장식</small></span></button>
+      <button class="tool" data-object="statue"><canvas class="tool-icon" data-preview-object="statue" width="48" height="48"></canvas><span>석상<small>조형물</small></span></button>
+      <button class="tool" data-object="crate"><canvas class="tool-icon" data-preview-object="crate" width="48" height="48"></canvas><span>나무 상자<small>보관 오브젝트</small></span></button>
+    </div>
+  </div>
+  <div class="object-category-pane" data-object-category-content="nature" role="tabpanel" hidden>
+    <div class="tool-grid">
+      <button class="tool" data-object="rock"><canvas class="tool-icon" data-preview-object="rock" width="48" height="48"></canvas><span>바위<small>야외</small></span></button>
+      <button class="tool" data-object="bush"><canvas class="tool-icon" data-preview-object="bush" width="48" height="48"></canvas><span>덤불<small>야외</small></span></button>
+      <button class="tool" data-object="stump"><canvas class="tool-icon" data-preview-object="stump" width="48" height="48"></canvas><span>그루터기<small>야외</small></span></button>
+      <button class="tool" data-object="mushroom"><canvas class="tool-icon" data-preview-object="mushroom" width="48" height="48"></canvas><span>버섯<small>야외</small></span></button>
+      <button class="tool" data-object="tree"><canvas class="tool-icon" data-preview-object="tree" width="48" height="48"></canvas><span>나무<small>야외 장식</small></span></button>
+      <button class="tool" data-object="flower"><canvas class="tool-icon" data-preview-object="flower" width="48" height="48"></canvas><span>꽃밭<small>야외 장식</small></span></button>
+      <button class="tool" data-object="log"><canvas class="tool-icon" data-preview-object="log" width="48" height="48"></canvas><span>통나무<small>야외</small></span></button>
+    </div>
+  </div>
+  <div class="object-category-pane" data-object-category-content="outdoor" role="tabpanel" hidden>
+    <div class="tool-grid">
+      <button class="tool" data-object="signpost"><canvas class="tool-icon" data-preview-object="signpost" width="48" height="48"></canvas><span>표지판<small>야외</small></span></button>
+      <button class="tool" data-object="well"><canvas class="tool-icon" data-preview-object="well" width="48" height="48"></canvas><span>우물<small>야외</small></span></button>
+      <button class="tool" data-object="campfire"><canvas class="tool-icon" data-preview-object="campfire" width="48" height="48"></canvas><span>모닥불<small>야외</small></span></button>
+      <button class="tool" data-object="mailbox"><canvas class="tool-icon" data-preview-object="mailbox" width="48" height="48"></canvas><span>우체통<small>야외</small></span></button>
+      <button class="tool" data-object="tombstone"><canvas class="tool-icon" data-preview-object="tombstone" width="48" height="48"></canvas><span>묘비<small>야외</small></span></button>
+      <button class="tool" data-object="tent"><canvas class="tool-icon" data-preview-object="tent" width="48" height="48"></canvas><span>텐트<small>야외</small></span></button>
+      <button class="tool" data-object="haystack"><canvas class="tool-icon" data-preview-object="haystack" width="48" height="48"></canvas><span>건초더미<small>야외</small></span></button>
+      <button class="tool" data-object="scarecrow"><canvas class="tool-icon" data-preview-object="scarecrow" width="48" height="48"></canvas><span>허수아비<small>야외</small></span></button>
+      <button class="tool" data-object="woodpile"><canvas class="tool-icon" data-preview-object="woodpile" width="48" height="48"></canvas><span>장작더미<small>야외</small></span></button>
+      <button class="tool" data-object="fountain"><canvas class="tool-icon" data-preview-object="fountain" width="48" height="48"></canvas><span>분수<small>공원 장식</small></span></button>
+      <button class="tool" data-object="bench"><canvas class="tool-icon" data-preview-object="bench" width="48" height="48"></canvas><span>벤치<small>야외 시설</small></span></button>
+      <button class="tool" data-object="lamp" data-variant="street" data-placement-name="새 가로등"><canvas class="tool-icon" data-preview-object="lamp" data-preview-variant="street" width="48" height="48"></canvas><span>가로등<small>야외 조명</small></span></button>
+    </div>
+  </div>
 </div>
-      <div class="section-label" style="margin-top:19px">오브젝트 배치</div>
-      <div class="tool-grid">
-        <button class="tool" data-object="bookcase"><canvas class="tool-icon" data-preview-object="bookcase" width="48" height="48"></canvas><span>책장<small>단서 오브젝트</small></span></button>
-        <button class="tool" data-object="desk"><canvas class="tool-icon" data-preview-object="desk" width="48" height="48"></canvas><span>책상<small>조사 오브젝트</small></span></button>
-        <button class="tool" data-object="chair"><canvas class="tool-icon" data-preview-object="chair" width="48" height="48"></canvas><span>의자<small>교실 가구</small></span></button>
-        <button class="tool" data-object="painting"><canvas class="tool-icon" data-preview-object="painting" width="48" height="48"></canvas><span>액자<small>벽 장식</small></span></button>
-        <button class="tool" data-object="window"><canvas class="tool-icon" data-preview-object="window" width="48" height="48"></canvas><span>집 창문<small>벽 장식</small></span></button>
-        <button class="tool" data-object="bed"><canvas class="tool-icon" data-preview-object="bed" width="48" height="48"></canvas><span>침대<small>가구</small></span></button>
-        <button class="tool" data-object="sofa"><canvas class="tool-icon" data-preview-object="sofa" width="48" height="48"></canvas><span>소파<small>가구</small></span></button>
-        <button class="tool" data-object="table"><canvas class="tool-icon" data-preview-object="table" width="48" height="48"></canvas><span>원탁<small>가구</small></span></button>
-        <button class="tool" data-object="wardrobe"><canvas class="tool-icon" data-preview-object="wardrobe" width="48" height="48"></canvas><span>옷장<small>수납 가구</small></span></button>
-        <button class="tool" data-object="vase"><canvas class="tool-icon" data-preview-object="vase" width="48" height="48"></canvas><span>꽃병<small>실내 장식</small></span></button>
-        <button class="tool" data-object="clock"><canvas class="tool-icon" data-preview-object="clock" width="48" height="48"></canvas><span>벽시계<small>벽 장식</small></span></button>
-        <button class="tool" data-object="fireplace"><canvas class="tool-icon" data-preview-object="fireplace" width="48" height="48"></canvas><span>벽난로<small>가구</small></span></button>
-        <button class="tool" data-object="mirror"><canvas class="tool-icon" data-preview-object="mirror" width="48" height="48"></canvas><span>거울<small>벽 장식</small></span></button>
-        <button class="tool" data-object="lamp"><canvas class="tool-icon" data-preview-object="lamp" width="48" height="48"></canvas><span>램프<small>조명 장식</small></span></button>
-        <button class="tool" data-object="signpost"><canvas class="tool-icon" data-preview-object="signpost" width="48" height="48"></canvas><span>표지판<small>야외</small></span></button>
-        <button class="tool" data-object="well"><canvas class="tool-icon" data-preview-object="well" width="48" height="48"></canvas><span>우물<small>야외</small></span></button>
-        <button class="tool" data-object="campfire"><canvas class="tool-icon" data-preview-object="campfire" width="48" height="48"></canvas><span>모닥불<small>야외</small></span></button>
-        <button class="tool" data-object="rock"><canvas class="tool-icon" data-preview-object="rock" width="48" height="48"></canvas><span>바위<small>야외</small></span></button>
-        <button class="tool" data-object="bush"><canvas class="tool-icon" data-preview-object="bush" width="48" height="48"></canvas><span>덤불<small>야외</small></span></button>
-        <button class="tool" data-object="mailbox"><canvas class="tool-icon" data-preview-object="mailbox" width="48" height="48"></canvas><span>우체통<small>야외</small></span></button>
-        <button class="tool" data-object="tombstone"><canvas class="tool-icon" data-preview-object="tombstone" width="48" height="48"></canvas><span>묘비<small>야외</small></span></button>
-
-
-        <button class="tool" data-object="plant"><canvas class="tool-icon" data-preview-object="plant" width="48" height="48"></canvas><span>화분<small>실내 장식</small></span></button>
-        <button class="tool" data-object="statue"><canvas class="tool-icon" data-preview-object="statue" width="48" height="48"></canvas><span>석상<small>조형물</small></span></button>
-        <button class="tool" data-object="crate"><canvas class="tool-icon" data-preview-object="crate" width="48" height="48"></canvas><span>나무 상자<small>보관 오브젝트</small></span></button>
-
-        <button class="tool" data-object="blackboard"><canvas class="tool-icon" data-preview-object="blackboard" width="48" height="48"></canvas><span>칠판<small>벽 장식</small></span></button>
-        <button class="tool" data-object="tree"><canvas class="tool-icon" data-preview-object="tree" width="48" height="48"></canvas><span>나무<small>야외 장식</small></span></button>
-        <button class="tool" data-object="bench"><canvas class="tool-icon" data-preview-object="bench" width="48" height="48"></canvas><span>벤치<small>야외 가구</small></span></button>
-        <button class="tool" data-object="fountain"><canvas class="tool-icon" data-preview-object="fountain" width="48" height="48"></canvas><span>분수<small>공원 장식</small></span></button>
-        <button class="tool" data-object="flower"><canvas class="tool-icon" data-preview-object="flower" width="48" height="48"></canvas><span>꽃밭<small>야외 장식</small></span></button>
-
-
-      </div>
-      </div>
       
 
     </div>
@@ -1701,7 +1763,9 @@
     <div class="panel-body settings-panel" id="settingsPanel" hidden>
       <div class="section-label">게임 설정</div>
       <div class="field"><label for="projectTitleTop">프로젝트 이름</label><input id="projectTitleTop" value="폐관 후의 도서관" aria-label="프로젝트 이름"></div>
-
+      <div class="section-label" style="margin-top:17px">타일 그래픽</div>
+      <div class="tile-style-note">켜면 모든 맵의 물·자연 지형·용암 경계에 v5의 불규칙한 타일 모양을 적용합니다.</div>
+      <label class="tile-style-global"><input type="checkbox" id="v5TileStyleToggle"> <span>전체 타일에 v5 모양 적용</span></label>
       <div class="field"><label for="mapIntro">게임 시작 안내문 (모든 맵 공통)</label><textarea id="mapIntro" placeholder="게임을 시작할 때 나올 안내문"></textarea></div>
       <div class="field"><label for="startMapSelect">플레이 시작 맵</label><select id="startMapSelect"></select></div>
       <div class="section-label">엔딩 문구</div>
@@ -1762,7 +1826,16 @@
       <button class="template-card" data-example-map="manor"><span class="template-art">🏰</span><span><strong>저택 정원</strong><small>벽돌 광장, 분수, 대문이 있는 저택 앞마당</small></span></button>
       <button class="template-card" data-example-map="snowvillage"><span class="template-art">☃️</span><span><strong>눈 마을</strong><small>눈 덮인 길과 집, 대문, 얼음 연못이 있는 마을</small></span></button>
       <button class="template-card" data-example-map="readingroom"><span class="template-art">📖</span><span><strong>열람실</strong><small>긴 독서 테이블과 양쪽 서가가 있는 조용한 열람 공간</small></span></button>
-      <button class="template-card" data-example-map="archive"><span class="template-art">🗝️</span><span><strong>비밀 서고</strong><small>석재 벽과 잠긴 자료실, 암호 보관함이 있는 지하 서고</small></span></button>
+      <button class="template-card" data-example-map="science"><span class="template-art">🧪</span><span><strong>과학실</strong><small>실험대와 과학 교구, 교사가 있는 과학실</small></span></button>
+      <button class="template-card" data-example-map="hospital"><span class="template-art">🏥</span><span><strong>병원</strong><small>병실과 진료실, 의료진이 있는 병원</small></span></button>
+      <button class="template-card" data-example-map="police"><span class="template-art">🚓</span><span><strong>경찰서</strong><small>민원실과 수사 공간, 유치장이 있는 경찰서</small></span></button>
+      <button class="template-card" data-example-map="cafe"><span class="template-art">☕</span><span><strong>카페</strong><small>주문대와 테이블, 휴식 공간이 있는 카페</small></span></button>
+      <button class="template-card" data-example-map="subway"><span class="template-art">🚇</span><span><strong>지하철역</strong><small>승강장과 대합실, 안내 시설이 있는 역</small></span></button>
+      <button class="template-card" data-example-map="museum"><span class="template-art">🏛️</span><span><strong>박물관</strong><small>전시실과 유물, 조각상이 있는 박물관</small></span></button>
+      <button class="template-card" data-example-map="beach"><span class="template-art">🏖️</span><span><strong>해변 야영지</strong><small>모래사장과 바다, 야영 시설이 있는 해변</small></span></button>
+      <button class="template-card" data-example-map="mine"><span class="template-art">⛏️</span><span><strong>폐광</strong><small>바위 통로와 수정 광맥, 광부의 흔적이 있는 폐광</small></span></button>
+      <button class="template-card" data-example-map="farm"><span class="template-art">🚜</span><span><strong>농장</strong><small>밭과 헛간, 우물과 농기구가 있는 농장</small></span></button>
+      <button class="template-card" data-example-map="factory"><span class="template-art">🏭</span><span><strong>공장</strong><small>기계 설비와 자재, 제어 장치가 있는 공장</small></span></button>
 
     </div>
     <div class="template-actions"><button class="btn" id="cancelExampleMap">취소</button></div>
@@ -1783,7 +1856,16 @@
       <button class="template-card" data-map-template="manor"><span class="template-art">🏰</span><span><strong>저택 정원</strong><small>벽돌 광장, 분수, 대문이 있는 저택 앞마당</small></span></button>
       <button class="template-card" data-map-template="snowvillage"><span class="template-art">☃️</span><span><strong>눈 마을</strong><small>눈 덮인 길과 집, 대문, 얼음 연못이 있는 마을</small></span></button>
       <button class="template-card" data-map-template="readingroom"><span class="template-art">📖</span><span><strong>열람실</strong><small>긴 독서 테이블과 양쪽 서가가 있는 열람 공간</small></span></button>
-      <button class="template-card" data-map-template="archive"><span class="template-art">🗝️</span><span><strong>비밀 서고</strong><small>석재 벽과 잠긴 자료실, 암호 보관함이 있는 지하 서고</small></span></button>
+      <button class="template-card" data-map-template="science"><span class="template-art">🧪</span><span><strong>과학실</strong><small>실험대와 과학 교구, 교사가 있는 과학실</small></span></button>
+      <button class="template-card" data-map-template="hospital"><span class="template-art">🏥</span><span><strong>병원</strong><small>병실과 진료실, 의료진이 있는 병원</small></span></button>
+      <button class="template-card" data-map-template="police"><span class="template-art">🚓</span><span><strong>경찰서</strong><small>민원실과 수사 공간, 유치장이 있는 경찰서</small></span></button>
+      <button class="template-card" data-map-template="cafe"><span class="template-art">☕</span><span><strong>카페</strong><small>주문대와 테이블, 휴식 공간이 있는 카페</small></span></button>
+      <button class="template-card" data-map-template="subway"><span class="template-art">🚇</span><span><strong>지하철역</strong><small>승강장과 대합실, 안내 시설이 있는 역</small></span></button>
+      <button class="template-card" data-map-template="museum"><span class="template-art">🏛️</span><span><strong>박물관</strong><small>전시실과 유물, 조각상이 있는 박물관</small></span></button>
+      <button class="template-card" data-map-template="beach"><span class="template-art">🏖️</span><span><strong>해변 야영지</strong><small>모래사장과 바다, 야영 시설이 있는 해변</small></span></button>
+      <button class="template-card" data-map-template="mine"><span class="template-art">⛏️</span><span><strong>폐광</strong><small>바위 통로와 수정 광맥, 광부의 흔적이 있는 폐광</small></span></button>
+      <button class="template-card" data-map-template="farm"><span class="template-art">🚜</span><span><strong>농장</strong><small>밭과 헛간, 우물과 농기구가 있는 농장</small></span></button>
+      <button class="template-card" data-map-template="factory"><span class="template-art">🏭</span><span><strong>공장</strong><small>기계 설비와 자재, 제어 장치가 있는 공장</small></span></button>
     
     </div>
     <div class="template-actions"><button class="btn" id="cancelMapTemplate">취소</button></div>
@@ -1834,7 +1916,7 @@ const DOWNLOADED_CHARACTER_SHEETS = [
   'data:image/png;base64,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',
   'data:image/png;base64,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'
 ];
-const downloadedCharacterImages = DOWNLOADED_CHARACTER_SHEETS.map(src=>{const img=new Image();img.onload=()=>{if(typeof renderMap==='function')renderMap()};img.src=src;return img;});
+const downloadedCharacterImages = DOWNLOADED_CHARACTER_SHEETS.map(src=>{const img=new Image();img.onload=()=>{if(typeof renderMap==='function')renderMap();if(typeof drawPalettePreviews==='function')drawPalettePreviews()};img.src=src;return img;});
 
 const downloadedCharacterOptions=()=>Array.from({length:40},(_,i)=>{const id=`asset-${String(i).padStart(3,'0')}`;return `<option value="${id}">캐릭터 ${String(i+1).padStart(2,'0')}</option>`}).join('');
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -1843,6 +1925,12 @@ const defaultTileAppearance=()=>false;
 function normalizeTileAppearance(value){
   if(typeof value==='boolean')return value;
   return V5_TILE_STYLE_TYPES.some(type=>value?.[type]===true);
+}
+function randomCharacterSpriteStyle(excluded='',used=new Set()){
+  let choices=Array.from({length:40},(_,i)=>`asset-${String(i).padStart(3,'0')}`).filter(style=>style!==excluded&&!used.has(style));
+  if(!choices.length)choices=Array.from({length:40},(_,i)=>`asset-${String(i).padStart(3,'0')}`).filter(style=>style!==excluded);
+  if(!choices.length)choices=Array.from({length:40},(_,i)=>`asset-${String(i).padStart(3,'0')}`);
+  return choices[Math.floor(Math.random()*choices.length)];
 }
 function createDefaultProject(){
   const w=18,h=13,grid=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>(x===0||y===0||x===w-1||y===h-1)?'wall':'floor_darkwood'));
@@ -1954,7 +2042,19 @@ function ensureMaps(){
   if(!/^asset-\d{3}$/.test(project.playerSprite.spriteStyle||''))project.playerSprite.spriteStyle='asset-000';
   delete project.playerSprite.gender;delete project.playerSprite.ageGroup;
   const normalizeCharacters=objects=>(objects||[]).forEach(o=>{if(o.kind==='npc'||o.type==='npc'){if(!/^asset-\d{3}$/.test(o.spriteStyle||''))o.spriteStyle='asset-000';delete o.gender;delete o.ageGroup;}});
-  project.maps.forEach(m=>normalizeCharacters(m.objects));normalizeCharacters(project.objects);
+  project.maps.forEach(m=>{normalizeCharacters(m.objects);(m.objects||[]).forEach(o=>{if(o.kind==='lever')delete o.connections})});normalizeCharacters(project.objects);(project.objects||[]).forEach(o=>{if(o.kind==='lever')delete o.connections});
+  if((project.npcSpriteVersion||0)<1){
+    const usedSprites=new Set();
+    for(const map of project.maps||[])for(const object of map.objects||[])if(object.kind==='npc'||object.type==='npc'){
+      object.spriteStyle=randomCharacterSpriteStyle(object.spriteStyle||'',usedSprites);usedSprites.add(object.spriteStyle);
+    }
+    const activeMap=project.maps.find(m=>m.id===project.currentMapId);
+    const activeSprites=new Map((activeMap?.objects||[]).map(o=>[o.id,o.spriteStyle]));
+    for(const object of project.objects||[])if(object.kind==='npc'||object.type==='npc'){
+      object.spriteStyle=activeSprites.get(object.id)||randomCharacterSpriteStyle(object.spriteStyle||'',usedSprites);usedSprites.add(object.spriteStyle);
+    }
+    project.npcSpriteVersion=1;
+  }
 }
 function saveActiveMap(){
   ensureMaps();const m=project.maps.find(x=>x.id===project.currentMapId);if(!m)return;
@@ -1968,12 +2068,14 @@ function loadMap(id){
 }
 ensureMaps();
 let initialMapId=project.startMapId||project.currentMapId;
-let mode='edit',selectedTile='floor',selectedObjectId=null,placeKind='bookcase',placing=false,eraseMode=false,placingStart=false,selectionMode=true;
+let mode='edit',selectedTile='floor',selectedObjectId=null,placeKind='bookcase',placeVariant='default',placeNameOverride='',placing=false,eraseMode=false,placingStart=false,selectionMode=true;
 let player={x:project.start.x,y:project.start.y,direction:'down',walkUntil:0},inventory=[],journal=[],journalSeen=new Set(),opened={},runtimeObjectNames={},dialogPages=[],dialogPageIndex=0,elapsed=0,timer=null,characterAnimationTimer=null,clockStarted=false,won=false,failed=false,codeInput='',activePuzzle=null,undoStack=[],redoStack=[],lastMove=0,keysDown={},npcRuntime={},patrolEditObjectId=null;
+// Lever ON/OFF states are runtime-only and reset when a new play session starts.
+let leverStates=Object.create(null);
 const $=id=>document.getElementById(id);
 const canvas=$('gameCanvas');let ctx=canvas.getContext('2d');
-const objectGlyph={bed:'▭',sofa:'▬',table:'◯',fireplace:'▥',mirror:'◎',signpost:'➜',well:'◍',campfire:'▲',rock:'●',bush:'♣',mailbox:'✉',tombstone:'✝',window:'▦',bookcase:'▤',desk:'▰',painting:'▣',chest:'▣',door:'▥',npc:'♟',lamp:'♨',plant:'♣',statue:'♜',crate:'▧',chair:'▥',blackboard:'▰',tree:'♣',bench:'▰',fountain:'◉',flower:'✿',wardrobe:'▥',vase:'♜',clock:'◷',custom:'◇'};
-const objectColors={bed:'#6a8fc8',sofa:'#c4524a',table:'#b57a47',fireplace:'#7f858e',mirror:'#cfeaf2',signpost:'#b57a47',well:'#7f858e',campfire:'#e8893a',rock:'#7f858e',bush:'#4f9a50',mailbox:'#4a7fb5',tombstone:'#b9bcc0',window:'#8fc6e0',bookcase:'#9c7049',desk:'#95663f',painting:'#8d6270',chest:'#c08a42',door:'#75634f',npc:'#74a88d',lamp:'#e7bd65',plant:'#6a9b62',statue:'#a7a8aa',crate:'#a06b3e',chair:'#9d7048',blackboard:'#42644e',tree:'#58834a',bench:'#9d7048',fountain:'#629daf',flower:'#cb7c83',wardrobe:'#805a47',vase:'#658b91',clock:'#c29b5e',custom:'#8d9db7'};
+const objectGlyph={safe:'▣',lever:'⌇',keypad:'▦',radio:'▤',globe:'◍',piano:'▤',crystal:'◉',armor:'♜',altar:'▬',coffin:'▭',tent:'▲',haystack:'●',scarecrow:'✚',log:'▬',stump:'◯',mushroom:'♣',woodpile:'▦',bookpile:'▤',lectern:'◣',flag:'⚑',bed:'▭',sofa:'▬',table:'◯',fireplace:'▥',mirror:'◎',signpost:'➜',well:'◍',campfire:'▲',rock:'●',bush:'♣',mailbox:'✉',tombstone:'✝',window:'▦',bookcase:'▤',desk:'▰',painting:'▣',chest:'▣',door:'▥',npc:'♟',lamp:'♨',plant:'♣',statue:'♜',crate:'▧',chair:'▥',blackboard:'▰',tree:'♣',bench:'▰',fountain:'◉',flower:'✿',wardrobe:'▥',vase:'♜',clock:'◷',custom:'◇'};
+const objectColors={safe:'#7a8290',lever:'#9aa3ae',keypad:'#59606e',radio:'#a06b3e',globe:'#3a80c0',piano:'#2a2d38',crystal:'#6a9aef',armor:'#9aa3ae',altar:'#7f858e',coffin:'#7a4a2c',tent:'#e0d2b4',haystack:'#e8c452',scarecrow:'#4a6aa8',log:'#b57a47',stump:'#b57a47',mushroom:'#c4524a',woodpile:'#b57a47',bookpile:'#4a7fb5',lectern:'#d9a566',flag:'#c4524a',bed:'#6a8fc8',sofa:'#c4524a',table:'#b57a47',fireplace:'#7f858e',mirror:'#cfeaf2',signpost:'#b57a47',well:'#7f858e',campfire:'#e8893a',rock:'#7f858e',bush:'#4f9a50',mailbox:'#4a7fb5',tombstone:'#b9bcc0',window:'#8fc6e0',bookcase:'#9c7049',desk:'#95663f',painting:'#8d6270',chest:'#c08a42',door:'#75634f',npc:'#74a88d',lamp:'#e7bd65',plant:'#6a9b62',statue:'#a7a8aa',crate:'#a06b3e',chair:'#9d7048',blackboard:'#42644e',tree:'#58834a',bench:'#9d7048',fountain:'#629daf',flower:'#cb7c83',wardrobe:'#805a47',vase:'#658b91',clock:'#c29b5e',custom:'#8d9db7'};
 function safeText(s){return String(s??'')}
 function objectDisplayName(o){return runtimeObjectNames[o.id]??safeText(o.name)}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -1994,17 +2096,86 @@ const isFenceTile=t=>typeof t==='string'&&(t==='wall_fence'||t.startsWith('wall_
 const fenceBaseOf=t=>isFenceTile(t)&&t.includes(':')?t.slice(t.indexOf(':')+1):null;
 const terrainOf=t=>isFenceTile(t)?fenceBaseOf(t):t;
 const isMassWall=t=>isWallTile(t)&&!isFenceTile(t);
-const WALLMOUNT_KINDS=['window','door','painting','clock','mirror'];
+const WALLMOUNT_KINDS=['window','door','painting','clock','mirror','keypad','flag'];
 const wallPalOf=t=>WALL_PAL[isFenceTile(t)?'wall_fence':t]||WALL_PAL.wall;
 const wallHash=(x,y)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295};
 function wallStyleOf(){return 'face'}
 // Out-of-bounds counts as wall so outer walls read as one mass. Palette previews are isolated tiles.
-function faceWallAt(x,y){if(mode==='preview')return false;if(x<0||y<0||x>=project.w||y>=project.h)return true;return isMassWall(project.grid?.[y]?.[x])}
+function faceWallAt(x,y){if(mode==='preview')return false;if(x<0||y<0||x>=project.w||y>=project.h)return true;return isMassWall(currentGridTileAt(x,y))}
 function hasWallMount(x,y){return mode!=='preview'&&project.objects.some(o=>o.x===x&&o.y===y&&WALLMOUNT_KINDS.includes(o.kind))}
-function wallFaceTexture(t,p,rx,ry,rw,rh){
+// ===== Building exterior walls: office tower (glass), school (brick), apartment (concrete), shop (stucco + awning) =====
+const BUILDING_WALLS=['wall_office','wall_school','wall_apartment','wall_shop'];
+Object.assign(WALL_PAL,{
+  wall_office:{base:'#5f93b8',hi:'#86b8d8',shade:'#3a4a5a',edge:'#243240',grain:'#b8c4d0'},
+  wall_school:{base:'#b5624a',hi:'#c97a5e',shade:'#6a3428',edge:'#3a1c16',grain:'#e4dccb'},
+  wall_apartment:{base:'#cfcbc2',hi:'#e0dcd2',shade:'#8e8a82',edge:'#4a4a48',grain:'#9aa6b0'},
+  wall_shop:{base:'#ecd8b4',hi:'#f6e8cc',shade:'#a8946e',edge:'#5a4a30',grain:'#c44a40'}
+});
+const BUILDING_DOOR_COLORS={wall_office:['#5d7e9a','#bfe0f2','#2f4a60','#c9d0d8'],wall_school:['#7a4a2c','#c3a16d','#4a2e1c','#d8b25a'],wall_apartment:['#6f7a84','#aab6c0','#4a545c','#e0c25a'],wall_shop:['#7a5a38','#a8d8ec','#4a3620','#e8c25a']};
+function drawBuildingFacade(g,t,p,rx,ry,rw,rh,upper){
+  const tx=Math.floor(rx/TILE),ty=Math.floor(ry/TILE),hh=wallHash(tx*7+3,ty*11+5),H=wallHash,gh=rh-6;
+  if(t==='wall_office'){
+    ['#9ccbe6','#86b8d8','#74a8cc','#6298be'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(rx,ry+Math.floor(i*gh/4),rw,Math.ceil(gh/4)+1)});
+    for(let k=0;k<2;k++){const off=Math.floor(H(tx+k,ty+7)*rw);g.fillStyle='rgba(255,255,255,.2)';for(let yy=0;yy<gh;yy++){const xx=rx+((Math.floor(yy*.6)+off+k*20)%rw);g.fillRect(xx,ry+yy,3,1)}}
+    if(hh<.2){g.fillStyle='rgba(255,226,150,.82)';g.fillRect(rx+26,ry+3,20,gh-6);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(rx+26,ry+3,20,2)}
+    else if(hh<.34){g.fillStyle='rgba(255,226,150,.82)';g.fillRect(rx+3,ry+3,20,gh-6);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(rx+3,ry+3,20,2)}
+    g.fillStyle='#3a4a5a';g.fillRect(rx,ry,2,gh);g.fillRect(rx+23,ry,2,gh);g.fillStyle='#b8c4d0';g.fillRect(rx+2,ry,1,gh);g.fillRect(rx+25,ry,1,gh);
+    g.fillStyle='#c4c8ce';g.fillRect(rx,ry+gh,rw,6);g.fillStyle='#e4e8ec';g.fillRect(rx,ry+gh,rw,1);g.fillStyle='#8e949c';g.fillRect(rx,ry+gh+4,rw,2);
+  }else if(t==='wall_school'){
+    g.fillStyle='#b5624a';g.fillRect(rx,ry,rw,rh);
+    for(let r=0;r<Math.ceil(rh/6)+1;r++){const wy=ry+r*6,off=(r%2)*6;for(let k=-1;k<=4;k++){const bx=rx+k*12+off,h2=H(tx*5+k+2,ty*9+r);g.fillStyle=h2>.85?'#9a4e3a':h2>.5?'#bf6a52':'#b5624a';g.fillRect(bx+1,wy+1,10,4)}}
+    g.fillStyle='rgba(60,25,15,.25)';for(let r=0;r<Math.ceil(rh/6)+1;r++)g.fillRect(rx,ry+r*6,rw,1);
+    const wh=Math.max(14,rh-18),wx=rx+10,wy=ry+4;
+    g.fillStyle='#e4dccb';g.fillRect(wx-3,wy-3,34,3);
+    g.fillStyle='#f4efe4';g.fillRect(wx,wy,28,wh);g.fillStyle='#a8d8ec';g.fillRect(wx+2,wy+2,11,wh/2-2);g.fillRect(wx+15,wy+2,11,wh/2-2);g.fillRect(wx+2,wy+wh/2+1,11,wh/2-3);g.fillRect(wx+15,wy+wh/2+1,11,wh/2-3);
+    g.fillStyle='rgba(255,255,255,.55)';g.fillRect(wx+3,wy+3,3,2);g.fillRect(wx+16,wy+3,3,2);
+    g.fillStyle='#d8d0c0';g.fillRect(wx-3,wy+wh,34,3);g.fillStyle='#8a7a68';g.fillRect(wx-3,wy+wh+3,34,1);
+    if(upper){g.fillStyle='#e4dccb';g.fillRect(rx,ry+rh-3,rw,2);g.fillStyle='#9a8a78';g.fillRect(rx,ry+rh-1,rw,1)}
+    else{g.fillStyle='#e4dccb';g.fillRect(rx,ry+rh-5,rw,3);g.fillStyle='#9a8a78';g.fillRect(rx,ry+rh-2,rw,2)}
+  }else if(t==='wall_apartment'){
+    g.fillStyle='#cfcbc2';g.fillRect(rx,ry,rw,rh);g.fillStyle='rgba(0,0,0,.06)';g.fillRect(rx+47,ry,1,rh);g.fillRect(rx,ry+rh-8,rw,1);
+    for(let i=0;i<30;i++)if(H(tx*31+i,ty*7+3)>.8){g.fillStyle='rgba(120,110,100,.18)';g.fillRect(rx+Math.floor(H(i,tx)*46),ry+Math.floor(H(ty,i)*(rh-8)),2,1+(i%3))}
+    const wy=ry+4,wh=Math.max(14,rh-18);
+    [rx+5,rx+27].forEach((wx,i)=>{g.fillStyle='#6c7a86';g.fillRect(wx-1,wy-1,16,wh+2);g.fillStyle='#8db8d0';g.fillRect(wx,wy,14,wh);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(wx+1,wy+1,4,3);
+      const cur=['#e8b0a0','#f0e0a0','#a8c8e8','#d8d0c0'][Math.floor(H(tx*3+i,ty+9)*4)];if(H(tx+i,ty*5)>.4){g.fillStyle=cur;g.fillRect(wx,wy,5,wh);g.fillRect(wx+9,wy,5,wh)}});
+    if(hh>.45){g.fillStyle='#59636d';g.fillRect(rx+3,ry+rh-15,42,2);for(let k=0;k<14;k++)g.fillRect(rx+4+k*3,ry+rh-13,1,8);g.fillStyle='#9aa6b0';g.fillRect(rx+3,ry+rh-15,42,1)}
+    g.fillStyle='#b8b4aa';g.fillRect(rx,ry+rh-5,rw,3);g.fillStyle='#8e8a82';g.fillRect(rx,ry+rh-2,rw,2);
+  }else if(t==='wall_shop'&&upper){
+    g.fillStyle='#ecd8b4';g.fillRect(rx,ry,rw,rh);g.fillStyle='rgba(160,130,90,.14)';for(let i=0;i<22;i++){g.fillRect(rx+Math.floor(H(tx*17+i,ty)*46),ry+Math.floor(H(i,ty*3+tx)*(rh-6)),2,1)}
+    const wy=ry+5,wh=Math.max(14,rh-17);
+    [rx+5,rx+27].forEach(wx=>{g.fillStyle='#7a5a38';g.fillRect(wx-1,wy-1,16,wh+2);g.fillStyle='#a8d8ec';g.fillRect(wx,wy,14,wh);g.fillStyle='rgba(255,255,255,.4)';g.fillRect(wx+2,wy+2,3,wh-4);g.fillStyle='#5a8a5a';g.fillRect(wx-5,wy-1,4,wh+2);g.fillRect(wx+15,wy-1,4,wh+2);g.fillStyle='#3f6a44';for(let k=0;k<wh;k+=3){g.fillRect(wx-5,wy+k,4,1);g.fillRect(wx+15,wy+k,4,1)}g.fillStyle='#d8c8a8';g.fillRect(wx-2,wy+wh+1,18,2)});
+    g.fillStyle='#d6c19a';g.fillRect(rx,ry+rh-3,rw,2);g.fillStyle='#a8946e';g.fillRect(rx,ry+rh-1,rw,1);
+  }else if(t==='wall_shop'){
+    g.fillStyle='#ecd8b4';g.fillRect(rx,ry,rw,rh);g.fillStyle='rgba(160,130,90,.14)';for(let i=0;i<22;i++){g.fillRect(rx+Math.floor(H(tx*17+i,ty)*46),ry+Math.floor(H(i,ty*3+tx)*(rh-6)),2,1)}
+    for(let k=0;k<8;k++){g.fillStyle=k%2?'#f6efe0':'#c44a40';g.fillRect(rx+k*6,ry,6,9)}
+    g.fillStyle='#a63a32';for(let k=0;k<8;k+=2){g.fillRect(rx+k*6,ry+9,6,1)}g.fillStyle='rgba(0,0,0,.2)';g.fillRect(rx,ry+10,rw,2);
+    for(let k=0;k<8;k++){g.fillStyle=k%2?'#f6efe0':'#c44a40';g.beginPath();g.arc(rx+k*6+3,ry+9,3,0,Math.PI);g.fill()}
+    const wy=ry+14,wh=Math.max(10,rh-24);
+    g.fillStyle='#7a5a38';g.fillRect(rx+6,wy-1,36,wh+2);g.fillStyle='#a8d8ec';g.fillRect(rx+7,wy,34,wh);g.fillStyle='rgba(255,255,255,.4)';for(let k=0;k<3;k++)g.fillRect(rx+11+k*9,wy+1,2,wh-2);
+    g.fillStyle='#e8c25a';g.fillRect(rx+16,wy+wh-4,16,2);
+    g.fillStyle='#8a7a68';g.fillRect(rx,ry+rh-5,rw,3);g.fillStyle='#5a4a38';g.fillRect(rx,ry+rh-2,rw,2);
+  }
+}
+function drawBuildingRoof(g,t,px,y0,h,x,y){
+  const H=wallHash,S={wall_office:['#6b7178','#868c94','#575d64'],wall_school:['#8a3f35','#a85a4a','#6a2c26'],wall_apartment:['#7d7a74','#98948c','#625f5a'],wall_shop:['#5f7a70','#7a968a','#46605a']}[t];
+  g.save();g.beginPath();g.rect(px,y0,TILE,h);g.clip();g.fillStyle=S[0];g.fillRect(px,y0,TILE,h);
+  for(let i=0;i<46;i++){const hx=H(x*53+i,y*7+i*3);g.fillStyle=hx>.5?S[1]:S[2];g.fillRect(px+Math.floor(H(i+x,y)*46),y0+Math.floor(H(y+i,x*3)*Math.max(1,h-1)),1+(i%2),1)}
+  if(t==='wall_shop'){g.fillStyle=S[2];for(let k=0;k<8;k++)g.fillRect(px+k*6+5,y0,1,h)}
+  else{g.fillStyle=S[2];g.fillRect(px,y0,TILE,1);g.fillStyle=S[1];g.fillRect(px,y0+h-1,TILE,1)}
+  const hv=H(x*9+1,y*13+2);
+  if(h>=30&&hv>.62){
+    const ax=px+6+Math.floor(H(x,y*5)*16),ay=y0+6+Math.floor(H(y,x*5)*Math.max(1,h-24));
+    if(hv>.84){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(ax+2,ay+3,16,12);g.fillStyle='#3a3f46';g.fillRect(ax,ay,16,12);g.fillStyle='#b8c0c8';g.fillRect(ax,ay,16,2);g.fillStyle='#2a2e34';g.fillRect(ax+3,ay+4,10,7);g.fillStyle='#6a737c';g.fillRect(ax+7,ay+5,2,5);g.fillRect(ax+4,ay+7,8,2)}
+    else if(hv>.74){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(ax+2,ay+3,18,12);g.fillStyle='#c4c8ce';g.fillRect(ax,ay,18,12);g.fillStyle='#8ec0dc';g.fillRect(ax+2,ay+2,14,8);g.fillStyle='rgba(255,255,255,.5)';for(let k=0;k<3;k++)g.fillRect(ax+3+k*4,ay+2,2,8);g.fillStyle='#6a737c';g.fillRect(ax+8,ay+2,1,8)}
+    else{g.fillStyle='rgba(0,0,0,.25)';g.fillRect(ax+2,ay+8,16,5);[[0,2],[7,0],[13,3]].forEach(([dx,dy])=>{g.fillStyle='#9aa0a8';g.fillRect(ax+dx,ay+dy+2,4,9);g.fillStyle='#d4d8dc';g.fillRect(ax+dx,ay+dy+2,1,9);g.fillStyle='#5a6068';g.fillRect(ax+dx-1,ay+dy,6,3)})}
+  }
+  g.restore();
+}
+function wallFaceTexture(t,p,rx,ry,rw,rh,upper){
   const g=ctx;g.save();g.beginPath();g.rect(rx,ry,rw,rh);g.clip();g.fillStyle=p.base;g.fillRect(rx,ry,rw,rh);
   const rows=(bh,fn)=>{for(let r=Math.floor(ry/bh);r<=Math.floor((ry+rh-1)/bh);r++)fn(r,r*bh)};
   const H=wallHash;
+  if(BUILDING_WALLS.includes(t)){drawBuildingFacade(g,t,p,rx,ry,rw,rh,upper);g.restore();return}
   if(t==='wall_brick'){rows(12,(r,y)=>{const off=(r%2)*12;for(let k=Math.floor((rx-off)/24)-1;k<=Math.floor((rx+rw-off)/24)+1;k++){const bx=k*24+off;g.fillStyle=H(k,r)>.72?p.grain:p.hi;g.fillRect(bx+1,y+1,22,10);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(bx+1,y+1,22,1)}})}
   else if(t==='wall_stone'){rows(16,(r,y)=>{const off=(r%2)*12;for(let k=Math.floor((rx-off)/24)-1;k<=Math.floor((rx+rw-off)/24)+1;k++){const bx=k*24+off;g.fillStyle=H(k,r+9)>.6?p.grain:p.hi;g.fillRect(bx+1,y+1,22,14);g.fillStyle='rgba(255,255,255,.1)';g.fillRect(bx+1,y+1,22,2);if(H(k,r)>.6){g.fillStyle=p.shade;g.fillRect(bx+5,y+8,6,1)}}})}
   else if(t==='wall_wood'){rows(12,(r,y)=>{g.fillStyle=r%2?p.grain:p.hi;g.fillRect(rx,y,rw,11);g.fillStyle=p.shade;g.fillRect(rx,y+11,rw,1);const off=(r*14)%36;for(let k=Math.floor((rx-off)/36)-1;k<=Math.floor((rx+rw-off)/36)+1;k++)g.fillRect(k*36+off,y,1,11);g.fillStyle='rgba(0,0,0,.14)';for(let k=Math.floor(rx/24);k<=Math.floor((rx+rw)/24);k++)if(H(k,r)>.5)g.fillRect(k*24+4,y+4,10,1)})}
@@ -2018,20 +2189,21 @@ function wallFaceTexture(t,p,rx,ry,rw,rh){
 function drawFaceWallTile(x,y,t){
   const px=x*TILE,py=y*TILE,p=wallPalOf(t),g=ctx;
   const u=faceWallAt(x,y-1),d=faceWallAt(x,y+1),l=faceWallAt(x-1,y),r=faceWallAt(x+1,y);
-  const other=(xx,yy)=>mode!=='preview'&&xx>=0&&yy>=0&&xx<project.w&&yy<project.h&&isMassWall(project.grid?.[yy]?.[xx])&&project.grid[yy][xx]!==t;
+  const other=(xx,yy)=>mode!=='preview'&&xx>=0&&yy>=0&&xx<project.w&&yy<project.h&&isMassWall(currentGridTileAt(xx,yy))&&currentGridTileAt(xx,yy)!==t;
   const top=(y0,h)=>{
+    if(BUILDING_WALLS.includes(t)){drawBuildingRoof(g,t,px,y0,h,x,y);return}
     if(t==='wall_house'){g.save();g.beginPath();g.rect(px,y0,TILE,h);g.clip();g.fillStyle='#b6463e';g.fillRect(px,y0,TILE,h);for(let rw=Math.floor(y0/11);rw<=Math.floor((y0+h-1)/11);rw++){const ry=rw*11;g.fillStyle=rw%2?'#9c3a34':'#c4524a';g.fillRect(px,ry,TILE,10);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(px,ry,TILE,1);const off=(rw%2)*6;g.fillStyle='#8a312c';for(let kx=0;kx<5;kx++)g.fillRect(px+kx*12+off,ry,2,10)}g.restore();return}
     if(t==='wall_rock'){g.fillStyle='#6f6a62';g.fillRect(px,y0,TILE,h);g.fillStyle='#8a847a';for(let k=0;k<5;k++)if(wallHash(x*5+k,y+9)>.45)g.fillRect(px+k*10+2,y0+3+Math.floor(wallHash(k,y)*Math.max(1,h-8)),8,3);g.fillStyle='#5f8a4f';for(let k=0;k<3;k++)if(wallHash(x*3+k,y+4)>.55)g.fillRect(px+k*16+4,y0+Math.floor(wallHash(k+2,y)*Math.max(1,h-6)),6,4);return}
     g.fillStyle=p.shade;g.fillRect(px,y0,TILE,h);g.fillStyle=p.base;for(let k=0;k<4;k++)if(wallHash(x*4+k,y)>.5)g.fillRect(px+k*12+3,y0+4+Math.floor(wallHash(k,y)*Math.max(1,h-8)),6,2)};
   g.save();g.imageSmoothingEnabled=false;
-  if(d){
+  if(d&&!BUILDING_WALLS.includes(t)){
     top(py,TILE);
     g.fillStyle='rgba(255,255,255,.18)';if(!u)g.fillRect(px+2,py+2,TILE-4,3);if(!l)g.fillRect(px+2,py+2,3,TILE-4);if(!r)g.fillRect(px+TILE-5,py+2,3,TILE-4);
     g.fillStyle=p.edge;if(!u)g.fillRect(px,py,TILE,2);if(!l)g.fillRect(px,py,2,TILE);if(!r)g.fillRect(px+TILE-2,py,2,TILE);
   }else{
-    const cap=(u||(hasWallMount(x,y)&&t!=='wall_house'))?0:14;
-    wallFaceTexture(t,p,px,py+cap,TILE,TILE-cap);
-    g.fillStyle='rgba(0,0,0,.22)';g.fillRect(px,py+TILE-9,TILE,9);g.fillStyle=p.edge;g.fillRect(px,py+TILE-2,TILE,2);
+    const cap=(u||(hasWallMount(x,y)&&t!=='wall_house'&&!BUILDING_WALLS.includes(t)))?0:14;
+    wallFaceTexture(t,p,px,py+cap,TILE,TILE-cap,d);
+    if(!(d&&BUILDING_WALLS.includes(t))){g.fillStyle='rgba(0,0,0,.22)';g.fillRect(px,py+TILE-9,TILE,9);g.fillStyle=p.edge;g.fillRect(px,py+TILE-2,TILE,2)}
     if(cap){top(py,cap);g.fillStyle='rgba(255,255,255,.16)';g.fillRect(px+2,py+2,TILE-4,3);g.fillStyle=p.edge;g.fillRect(px,py,TILE,2);g.fillRect(px,py+cap,TILE,2);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(px,py+cap+2,TILE,3)}
     g.fillStyle=p.edge;if(!l)g.fillRect(px,py,2,TILE);if(!r)g.fillRect(px+TILE-2,py,2,TILE);
   }
@@ -2044,7 +2216,7 @@ function drawAutoWallTile(x,y,t){if(isFenceTile(t)){drawFenceTile(x,y);return}dr
 function drawWallFaceShadows(){
   if(wallStyleOf()!=='face'||mode==='preview')return;
   for(let y=1;y<project.h;y++)for(let x=0;x<project.w;x++){
-    if(isWallTile(project.grid[y]?.[x])||!isMassWall(project.grid[y-1]?.[x]))continue;
+    if(isWallTile(currentGridTileAt(x,y))||!isMassWall(currentGridTileAt(x,y-1)))continue;
     const px=x*TILE,py=y*TILE;ctx.fillStyle='rgba(20,10,10,.28)';ctx.fillRect(px,py,TILE,10);ctx.fillStyle='rgba(20,10,10,.14)';ctx.fillRect(px,py+10,TILE,5);
   }
 }
@@ -2053,7 +2225,7 @@ function drawWallMountWarnings(){
   if(wallStyleOf()!=='face'||mode!=='edit')return;
   for(const o of project.objects){
     if(o.kind==='door'||!WALLMOUNT_KINDS.includes(o.kind))continue;
-    if(!isMassWall(project.grid?.[o.y]?.[o.x])||!faceWallAt(o.x,o.y+1))continue;
+    if(!isMassWall(currentGridTileAt(o.x,o.y))||!faceWallAt(o.x,o.y+1))continue;
     const cx=o.x*TILE+TILE-9,cy=o.y*TILE+9;ctx.save();ctx.fillStyle='#f2c66d';ctx.strokeStyle='#2b2118';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#2b2118';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!',cx,cy+.5);ctx.restore();
   }
 }
@@ -2075,7 +2247,7 @@ function normalizeFenceBases(){
 }
 function fenceLinks(x,y){
   if(mode==='preview')return {l:false,r:false,u:false,d:false};
-  const at=(xx,yy)=>xx>=0&&yy>=0&&xx<project.w&&yy<project.h&&isWallTile(project.grid?.[yy]?.[xx]);
+  const at=(xx,yy)=>xx>=0&&yy>=0&&xx<project.w&&yy<project.h&&isWallTile(currentGridTileAt(xx,yy));
   return {l:at(x-1,y),r:at(x+1,y),u:at(x,y-1),d:at(x,y+1)};
 }
 function drawFenceTile(x,y){
@@ -2105,13 +2277,13 @@ function drawFenceTile(x,y){
 function resolveEntrance(o){
   const s=o.entranceStyle||'auto';if(s!=='auto')return s;
   if(mode==='preview')return 'door';
-  const t=project.grid?.[o.y]?.[o.x];
+  const t=currentGridTileAt(o.x,o.y);
   return isFenceTile(t)?'gate':t==='wall_rock'?'cave':'door';
 }
 function drawGateArt(o,x,y,open){
   const g=ctx,p=WALL_PAL.wall_fence,k=fenceLinks(o.x,o.y);
   const vertical=(k.u||k.d)&&!(k.l||k.r);
-  if(isWallTile(project.grid?.[o.y]?.[o.x]))drawFloor(o.x,o.y,fenceUnderlay(o.x,o.y));
+  if(isWallTile(currentGridTileAt(o.x,o.y)))drawFloor(o.x,o.y,fenceUnderlay(o.x,o.y));
   g.save();g.imageSmoothingEnabled=false;
   if(vertical){
     g.fillStyle='rgba(20,10,10,.22)';g.fillRect(x+12,y+10,26,4);g.fillRect(x+12,y+38,26,4);
@@ -2143,7 +2315,7 @@ function drawGateArt(o,x,y,open){
 }
 function drawCaveArt(o,x,y,open){
   const g=ctx;g.save();g.imageSmoothingEnabled=false;
-  if(!isMassWall(project.grid?.[o.y]?.[o.x])||mode==='preview'){
+  if(!isMassWall(currentGridTileAt(o.x,o.y))||mode==='preview'){
     g.fillStyle='#6f6a62';g.beginPath();g.moveTo(x+1,y+TILE);g.lineTo(x+3,y+18);g.lineTo(x+14,y+5);g.lineTo(x+24,y+2);g.lineTo(x+36,y+6);g.lineTo(x+45,y+18);g.lineTo(x+47,y+TILE);g.closePath();g.fill();
     g.fillStyle='#8a847a';g.beginPath();g.moveTo(x+9,y+16);g.lineTo(x+16,y+7);g.lineTo(x+26,y+4);g.lineTo(x+22,y+14);g.closePath();g.fill();
   }
@@ -2203,7 +2375,8 @@ function expandEdgeLine(id){
   renderAll();toast(added?`맵 끝 이동 칸 ${added}개를 추가했습니다`:'추가할 수 있는 칸이 없습니다');
 }
 function drawHouseDoor(o,x,y,p,open){
-  const g=ctx,WOOD='#8a6646',WOODL='#c3a16d',WOODD='#5a3f2a',GOLDH='#d8b25a',VOID='#16101c';
+  const DC=BUILDING_DOOR_COLORS[currentGridTileAt(o.x,o.y)]||null;
+  const g=ctx,WOOD=DC?DC[0]:'#8a6646',WOODL=DC?DC[1]:'#c3a16d',WOODD=DC?DC[2]:'#5a3f2a',GOLDH=DC?DC[3]:'#d8b25a',VOID='#16101c';
   g.save();g.imageSmoothingEnabled=false;
   g.fillStyle=p.edge;g.fillRect(x+7,y+16,34,32);g.fillStyle='#8f7f5c';g.fillRect(x+4,y+45,40,3);
   if(!open){
@@ -2218,20 +2391,20 @@ function drawHouseDoor(o,x,y,p,open){
 }
 // Entrance dispatcher for door objects. Returns false to use the original door art.
 function drawEntrance(o,x,y){
-  const style=resolveEntrance(o),open=mode==='play'&&!!opened[o.id];
+  const style=resolveEntrance(o),open=mode==='play'&&isDoorOpen(o);
   if(style==='gate'){drawGateArt(o,x,y,open);return true}
   if(style==='cave'){drawCaveArt(o,x,y,open);return true}
   if(style==='stairs'){drawStairsArt(o,x,y,open);return true}
   if(style==='edge'){drawEdgeMarker(o,x,y);return true}
-  if(wallStyleOf()==='face'&&mode!=='preview'&&project.grid?.[o.y]?.[o.x]==='wall_house'&&!faceWallAt(o.x,o.y+1)&&!faceWallAt(o.x,o.y-1)){drawHouseDoor(o,x,y,wallPalOf('wall_house'),open);return true}
+  if(wallStyleOf()==='face'&&mode!=='preview'&&(currentGridTileAt(o.x,o.y)==='wall_house'||BUILDING_WALLS.includes(currentGridTileAt(o.x,o.y)))&&!faceWallAt(o.x,o.y+1)&&!faceWallAt(o.x,o.y-1)){drawHouseDoor(o,x,y,wallPalOf(currentGridTileAt(o.x,o.y)),open);return true}
   return drawFaceWallDoor(o,x,y);
 }
 // Doors on a wall: front door on a face tile, edge-set door on a top-surface tile. Returns false to use the original door art.
 function drawFaceWallDoor(o,x,y){
   if(wallStyleOf()!=='face')return false;
-  if(!(mode==='preview'||isMassWall(project.grid?.[o.y]?.[o.x])))return false;
-  const t=mode==='preview'?'wall':project.grid[o.y][o.x],p=wallPalOf(t),open=mode==='play'&&!!opened[o.id],g=ctx;
-  const WOOD='#8a6646',WOODL='#c3a16d',WOODD='#5a3f2a',GOLDH='#d8b25a',VOID='#16101c';
+  if(!(mode==='preview'||isMassWall(currentGridTileAt(o.x,o.y))))return false;
+  const t=mode==='preview'?'wall':currentGridTileAt(o.x,o.y),p=wallPalOf(t),open=mode==='play'&&isDoorOpen(o),g=ctx;
+  const DC=BUILDING_DOOR_COLORS[t]||null,WOOD=DC?DC[0]:'#8a6646',WOODL=DC?DC[1]:'#c3a16d',WOODD=DC?DC[2]:'#5a3f2a',GOLDH=DC?DC[3]:'#d8b25a',VOID='#16101c';
   const panel=(a,b,w,h)=>{g.strokeStyle=WOODL;g.lineWidth=1;g.strokeRect(a+.5,b+.5,w-1,h-1);g.fillStyle='rgba(0,0,0,.14)';g.fillRect(a+1,b+h-3,w-2,2)};
   g.save();g.imageSmoothingEnabled=false;
   // Door seen from the front (wall with floor in front of it): the same design for every door function.
@@ -2622,12 +2795,44 @@ function drawBrickFloor(x,y){
   }
 }
 
-const SEAMLESS_FLOORS=['ice','lava','stone','marble','floor_tile','floor_darkwood','metal','rug'];
+const SEAMLESS_FLOORS=['ice','lava','stone','marble','floor_tile','floor_darkwood','floor','metal','rug'];
 function drawVariantTile(x,y,t){const v=Math.floor(wallHash(x*13+7,y*31+5)*12);ctx.drawImage(natureCanvas(t,v),x*TILE,y*TILE)}
 function floorTrim(x,y,t,col){
   if(mode==='preview'||!project.grid)return;
   const g=ctx,px=x*TILE,py=y*TILE,same=(dx,dy)=>{const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=project.w||yy>=project.h)return true;return project.grid[yy][xx]===t};
   g.fillStyle=col;if(!same(0,-1))g.fillRect(px,py,TILE,2);if(!same(0,1))g.fillRect(px,py+TILE-2,TILE,2);if(!same(-1,0))g.fillRect(px,py,2,TILE);if(!same(1,0))g.fillRect(px+TILE-2,py,2,TILE);
+}
+// Wooden floor boards: staggered planks with grain, knots, bevelled seams and nail heads. Aligned to the world grid, so tiles join seamlessly.
+function drawWoodFloor(x,y,kind){
+  const g=ctx,px=x*TILE,py=y*TILE,H=wallHash,dark=kind==='dark';
+  const PAL=dark?[['#5c3b28','#4a2e1f'],['#684330','#533524'],['#573826','#452a1c'],['#704a35','#5a3a28'],['#4f3222','#3d271a']]
+                :[['#cf9f66','#b98850'],['#d9ad72','#c3935a'],['#c79660','#b0804a'],['#e0b57c','#c99d64'],['#bf8d56','#a97a44']];
+  const SEAM=dark?'#2a170c':'#6f4a28',HI=dark?'rgba(255,220,180,.16)':'rgba(255,248,225,.42)',GRAIN=dark?'rgba(25,12,6,.4)':'rgba(120,74,32,.36)',NAIL=dark?'#9a7a5c':'#6a4624';
+  const LEN=dark?72:64,PH=16;
+  const dot=(cx,cy,rx,ry,c)=>{g.fillStyle=c;for(let dy=-ry;dy<=ry;dy++)for(let dx=-rx;dx<=rx;dx++)if((dx*dx)/(rx*rx)+(dy*dy)/(ry*ry)<=1.05)g.fillRect(cx+dx,cy+dy,1,1)};
+  for(let r=0;r<3;r++){
+    const R=y*3+r,wy=py+r*PH,off=Math.floor(H(R,11)*LEN);
+    for(let k=Math.floor((px-off)/LEN)-1;k<=Math.floor((px+TILE-off)/LEN)+1;k++){
+      const jx0=k*LEN+off,jx1=jx0+LEN,x0=Math.max(px,jx0),x1=Math.min(px+TILE,jx1);if(x1<=x0)continue;
+      const hh=H(k*7+3,R*13+5),pal=PAL[Math.floor(hh*PAL.length)%PAL.length],w=x1-x0;
+      g.fillStyle=pal[0];g.fillRect(x0,wy,w,PH);                       // plank
+      g.fillStyle=pal[1];g.fillRect(x0,wy+10,w,5);                      // shaded lower edge
+      g.fillStyle=HI;g.fillRect(x0,wy,w,1);                             // bevel highlight
+      g.fillStyle=SEAM;g.fillRect(x0,wy+PH-1,w,1);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(x0,wy+PH-2,w,1);   // seam between rows
+      for(let gi=0;gi<3;gi++){                                          // wavy grain lines
+        const seed=hh*100+gi*17,base=wy+3+gi*4+Math.floor(H(k+gi,R)*2);
+        g.fillStyle=GRAIN;
+        for(let xx=x0;xx<x1;xx++){const yy=base+Math.round(Math.sin(xx*.13+seed)*1.1+Math.sin(xx*.05+seed*.3)*1.2);if(H(xx*3+gi,R*7+k)>.14)g.fillRect(xx,yy,1,1)}
+      }
+      if(hh>.9){                                                        // knot
+        const kx=Math.min(x1-7,Math.max(x0+7,jx0+12+Math.floor(H(k,R+9)*(LEN-24)))),ky=wy+7+Math.floor(H(k+2,R)*3);
+        dot(kx,ky,4,3,dark?'#2f1a0e':'#8a5a30');dot(kx,ky,2,1,dark?'#4a2e1f':'#a8743c');g.fillStyle=SEAM;g.fillRect(kx,ky,1,1);
+      }
+      for(let xx=x0;xx<x1;xx++)if(H(xx*5+k,R*3+9)>.996){g.fillStyle=dark?'rgba(255,230,200,.25)':'rgba(255,255,240,.5)';g.fillRect(xx,wy+2+Math.floor(H(xx,R)*10),2,1)}   // scuffs
+      const end=(ex,left)=>{if(ex>=px&&ex<px+TILE){g.fillStyle=SEAM;g.fillRect(ex,wy,1,PH);g.fillStyle=HI;g.fillRect(left?ex+1:ex-1,wy+1,1,PH-2);const nx=left?ex+3:ex-3;g.fillStyle=NAIL;g.fillRect(nx,wy+4,1,1);g.fillRect(nx,wy+11,1,1)}};
+      end(jx0,true);end(jx1,false);
+    }
+  }
 }
 function drawFancyFloor(x,y,t){
   const g=ctx,px=x*TILE,py=y*TILE,H=wallHash;
@@ -2820,6 +3025,8 @@ function drawFloor(x,y,t){
     drawFancyFloor(x,y,t);
   }else if(t==='floor_darkwood'){
     drawFancyFloor(x,y,t);
+  }else if(t==='floor'){
+    drawWoodFloor(x,y,'oak');floorTrim(x,y,t,'#4a2e18');
   }else if(t==='floor_checker'){
     // 4×4 even checkerboard: each 48px tile is split into sixteen 12px squares.
     // The pattern continues seamlessly across neighbouring map tiles.
@@ -3058,6 +3265,169 @@ const NEWK={
 
 Object.assign(OBJ_DRAW,NEWK);
 const OBJ_DEFAULT_LABEL={lamp:'스탠드',statue:'로브 석상',painting:'풍경화',window:'네모 창',tree:'활엽수',plant:'화분',flower:'꽃밭',vase:'도자기',clock:'괘종시계',chair:'나무 의자',bench:'나무 벤치',crate:'나무 상자',bookcase:'나무 책장',desk:'나무 책상',chest:'나무 보관함'};
+const XDK={t:['#241830','#1d1220','#150e18','#0e0812'],o:'#08040c'};
+const XHAY={t:['#f6dc78','#e8c452','#c8982e','#8f6420'],o:'#5a3a14'};
+const XSTEEL={t:['#c9d0d8','#9aa3ae','#6a7380','#404854'],o:'#1d2230'};
+const XPANEL={t:['#8a93a1','#6f7886','#545c6a','#3c4350'],o:'#1d2230'};
+const XBRICK=OA.ramp('#b0594a','#4a1a1a'),XLEATHER=OA.ramp('#8a5a38','#3a1f12'),XDEAD=OA.ramp('#9a7a48','#3a2a10'),XDARKWD=OA.ramp('#4a2e20','#1a0e08');
+const XCORK={t:['#d8a868','#c8935a','#a8743c','#7a5028'],o:'#4a2e14'},XCUT={t:['#e8c088','#d9a566','#b57a47','#8a5a30'],o:'#4a2a14'},XBALL={t:['#e8f4ff','#a8d0ff','#6a9aef','#3a5ac0'],o:'#1f2a6a'};
+const XFLAME={t:['#fff7c8','#ffe08a','#ffb347','#e8893a'],o:'#7a2a1a'};
+const sofaArt=R=>b=>{b.box(5,10,38,16,R);b.box(8,22,32,12,R);b.box(3,18,8,20,R);b.box(37,18,8,20,R);b.rect(24,22,1,12,R.t[3],R.o);b.rect(13,12,22,2,R.t[0],R.o);b.box(7,38,5,6,WDK);b.box(36,38,5,6,WDK);b.box(14,26,8,3,LINEN)};
+const bushArt=(leaf,leafD,dots,dead)=>b=>{
+  if(dead){b.ell(24,34,15,6,XDEAD);[[12,30,24,14],[18,32,20,8],[30,32,34,12],[26,34,26,10],[22,34,12,20],[14,34,14,22],[34,34,36,22]].forEach(([x1,y1,x2,y2])=>{const n=14;for(let i=0;i<=n;i++){b.set(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n,'#6a4a22','#2a1808')}});[[14,22],[24,14],[36,22],[20,20],[30,12]].forEach(([x,y])=>{b.rect(x-1,y,3,1,'#6a4a22','#2a1808');b.rect(x,y-1,1,3,'#6a4a22','#2a1808')});return}
+  b.ell(24,32,17,11,leafD);b.ell(15,30,10,9,leaf);b.ell(33,30,10,9,leaf);b.ell(24,25,11,9,leaf);
+  dots.forEach(([x,y,c])=>b.rect(x,y,2,2,c,'#6a1f2a'));
+};
+const NEWK2={
+ safe:(b,open)=>{
+  b.box(8,9,32,34,XSTEEL);b.box(11,12,26,28,XPANEL);b.box(9,42,7,3,IRON);b.box(32,42,7,3,IRON);
+  if(!open){
+   b.ell(24,26,7,7,{t:['#f0f3f7','#cdd3dc','#99a2b0','#6a7381'],o:'#1d2230'});b.ell(24,26,4.2,4.2,{t:['#5a6372','#454d5b','#343b47','#262c36'],o:'#1d2230'});
+   b.rect(24,20,1,3,GOLD.t[1],GOLD.o);b.rect(24,30,1,3,'#2a303b','#2a303b');b.rect(18,26,3,1,'#2a303b','#2a303b');b.rect(28,26,3,1,'#2a303b','#2a303b');
+   b.box(31,18,4,16,GOLD);b.rect(32,20,1,12,GOLD.t[0],GOLD.o);
+   [[13,14],[34,14],[13,36],[34,36]].forEach(([x,y])=>b.rect(x,y,2,2,'#c9d0d8','#1d2230'));
+  }else{
+   b.rect(13,14,22,24,'#12151c','#0a0c10');b.box(15,31,18,6,GOLD);b.box(17,26,14,5,GOLD);b.box(19,22,10,4,WHITE);
+   b.poly([[8,9],[3,13],[3,40],[8,43]],XSTEEL);b.rect(5,22,2,6,GOLD.t[1],GOLD.o);
+  }
+ },
+ lever:(b,on)=>{
+  b.box(8,30,32,13,STONED);b.box(10,28,28,5,STONE);b.rect(14,31,20,4,'#10131a','#0a0c10');b.rect(22,32,4,6,IRON.t[2],IRON.o);
+  if(on){b.poly([[26,31],[22,31],[13,13],[17,11]],XSTEEL);b.ell(15,11,4.5,4.5,GREEN);b.rect(13,9,2,2,'#d9ffe0','#d9ffe0')}
+  else{b.poly([[22,31],[26,31],[35,13],[31,11]],XSTEEL);b.ell(33,11,4.5,4.5,RED);b.rect(31,9,2,2,'#ffd0d0','#ffd0d0')}
+  [[11,38],[35,38]].forEach(([x,y])=>b.rect(x,y,2,2,IRON.t[0],IRON.o));
+ },
+ keypad:b=>{
+  b.box(13,7,22,34,XSTEEL);b.box(15,9,18,30,{t:['#59606e','#454c59','#343a46','#262b35'],o:XSTEEL.o});
+  b.rect(17,11,14,7,'#14301f','#0a1a10');b.rect(19,13,3,3,'#7bf09a','#7bf09a');b.rect(24,13,3,3,'#7bf09a','#7bf09a');b.rect(29,15,2,1,'#7bf09a','#7bf09a');
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++)b.box(17+c*5,21+r*5,4,4,{t:['#e8edf3','#c4ccd6','#8f98a6','#5f6876'],o:'#1d2230'});
+  b.rect(30,38,2,1,RED.t[1],RED.o);
+ },
+ radio:b=>{
+  b.poly([[33,17],[35,17],[28,4],[26,4]],IRON);b.ell(27,4,1.5,1.5,RED);
+  b.box(7,16,34,26,WD);b.box(9,18,30,3,WDL);b.rect(11,23,15,14,'#2a1a10','#1a0e08');for(let i=0;i<5;i++)b.rect(12,24+i*3,13,1,WDL.t[1],WDL.o);
+  b.ell(33,27,5,5,{t:['#fff3c8','#f0d98a','#c8a84a','#8a6a22'],o:'#3a2a10'});b.rect(33,23,1,4,'#2a1636','#2a1636');
+  b.ell(31,37,2.5,2.5,BLK);b.ell(37,37,2.5,2.5,BLK);b.box(9,42,4,2,WDK);b.box(35,42,4,2,WDK);
+ },
+ globe:b=>{
+  b.box(15,40,18,4,WDK);b.rect(22,33,4,8,WDK.t[1],WDK.o);
+  b.ell(24,21,14,15,WD);b.ell(24,21,12,13,{t:['#7ac0e8','#5aa8d8','#3a80c0','#2a5aa0'],o:'#1f3a6a'});
+  b.ell(19,17,5,4,GREEN);b.ell(28,24,6,5,GREEN);b.ell(24,31,4,2,GREEN);b.ell(31,15,3,2,{t:['#e8d8a0','#d8c288','#b8a060','#8a7440'],o:'#4a3a1a'});b.rect(16,14,2,1,'#ffffff','#ffffff');
+ },
+ piano:b=>{
+  b.box(4,10,40,10,BLK);b.rect(6,12,36,2,'#6a7080','#6a7080');b.box(4,20,40,22,BLK);
+  b.rect(16,17,16,4,PAPER.t[1],PAPER.o);b.box(7,26,34,9,WHITE);for(let i=0;i<9;i++)b.rect(10+i*4,26,1,9,'#a8a8b0','#a8a8b0');
+  [0,1,3,4,5,7].forEach(i=>b.rect(9+i*4,26,3,5,'#14161c','#0a0c10'));
+  b.rect(6,36,36,2,BLK.t[0],BLK.o);b.box(6,42,5,3,BLK);b.box(37,42,5,3,BLK);
+ },
+ crystal:b=>{
+  b.box(14,38,20,6,STONED);b.box(16,35,16,4,STONE);b.rect(15,33,18,2,GOLD.t[1],GOLD.o);
+  b.ell(24,22,11,11,XBALL);b.ell(21,18,3,3,{t:['#ffffff','#ffffff','#cfe4ff','#cfe4ff'],o:'#cfe4ff'});b.rect(26,26,6,1,'#9ad0ff','#9ad0ff');b.rect(24,29,1,1,'#ffffff','#ffffff');
+  [[34,12],[12,14],[36,28]].forEach(([x,y])=>{b.rect(x,y,1,3,'#ffffff','#ffffff');b.rect(x-1,y+1,3,1,'#ffffff','#ffffff')});
+ },
+ armor:b=>{
+  b.box(14,40,20,4,STONED);b.box(21,34,6,7,XSTEEL);b.poly([[15,20],[33,20],[31,35],[17,35]],XSTEEL);b.rect(20,24,8,2,XSTEEL.t[3],XSTEEL.o);
+  b.ell(13,22,4,4,XSTEEL);b.ell(35,22,4,4,XSTEEL);b.ell(24,11,6.5,7,XSTEEL);b.rect(19,11,10,2,'#10131a','#10131a');b.rect(23,2,2,5,RED.t[1],RED.o);b.ell(24,4,3,2,RED);
+  b.rect(38,14,2,24,STONE.t[0],STONE.o);b.rect(35,27,8,2,GOLD.t[1],GOLD.o);
+ },
+ altar:b=>{
+  b.box(5,22,38,5,STONE);b.box(8,27,32,15,STONED);b.box(6,41,36,3,STONE);b.poly([[12,27],[36,27],[34,42],[14,42]],RED);
+  b.rect(23,30,2,9,GOLD.t[1],GOLD.o);b.rect(20,33,8,2,GOLD.t[1],GOLD.o);
+  b.box(10,14,3,8,WHITE);b.ell(11,12,2,3,XFLAME);b.box(35,14,3,8,WHITE);b.ell(36,12,2,3,XFLAME);b.box(18,16,12,6,RED);b.rect(19,17,10,1,PAPER.t[0],PAPER.o);
+ },
+ coffin:b=>{
+  b.poly([[16,5],[32,5],[40,16],[35,44],[13,44],[8,16]],WDK);b.poly([[18,8],[30,8],[36,17],[32,41],[16,41],[12,17]],WD);
+  b.rect(23,13,2,18,GOLD.t[1],GOLD.o);b.rect(19,17,10,2,GOLD.t[1],GOLD.o);[[17,10],[31,10],[14,38],[34,38]].forEach(([x,y])=>b.rect(x,y,2,2,GOLD.t[0],GOLD.o));
+ },
+ tent:b=>{
+  b.poly([[24,5],[45,41],[3,41]],{t:['#f0e6d0','#e0d2b4','#b8a684','#8a7a58'],o:'#4a3a1a'});b.poly([[24,5],[31,18],[17,18]],RED);
+  b.poly([[24,18],[33,41],[15,41]],XDK);b.rect(23,22,2,19,WD.t[1],WD.o);b.rect(24,2,1,4,WDK.t[1],WDK.o);b.rect(25,2,5,3,RED.t[1],RED.o);
+  [[3,40],[43,40]].forEach(([x,y])=>b.rect(x,y,3,3,WDK.t[1],WDK.o));
+ },
+ haystack:b=>{
+  b.ell(24,34,19,10,XHAY);b.ell(24,27,16,10,XHAY);b.ell(24,20,10,7,XHAY);
+  [[10,34,9],[24,32,10],[14,28,10],[27,25,9],[18,21,8],[28,17,5],[31,36,7],[7,30,5]].forEach(([x,y,w])=>{b.rect(x,y,w,1,XHAY.t[3],XHAY.o);b.rect(x+2,y+1,Math.max(2,w-4),1,XHAY.t[0],XHAY.o)});
+  b.rect(8,29,32,2,'#8a5a2a','#4a2a10');b.rect(15,18,18,2,'#8a5a2a','#4a2a10');
+ },
+ scarecrow:b=>{
+  b.box(22,12,4,32,WDK);b.box(8,19,32,4,WDK);b.poly([[16,19],[32,19],[31,35],[17,35]],{t:['#6a8ac8','#4a6aa8','#3a528a','#2a3a6a'],o:'#1a2440'});b.rect(21,24,6,6,'#c4a04a','#5a3a14');
+  b.ell(24,11,6,6,LINEN);b.rect(21,10,2,2,'#2a1636','#2a1636');b.rect(26,10,2,2,'#2a1636','#2a1636');b.rect(22,14,5,1,'#2a1636','#2a1636');
+  b.ell(24,6,10,2.5,WDK);b.box(19,0,10,7,WD);
+  [[5,20],[40,20],[19,35],[27,35]].forEach(([x,y])=>b.rect(x,y,3,5,XHAY.t[1],XHAY.o));
+ },
+ log:b=>{
+  b.box(5,26,38,14,WD);[[10,29],[20,32],[30,28],[24,36]].forEach(([x,y])=>b.rect(x,y,8,1,WDK.t[3],WDK.o));
+  b.ell(7,33,5,7,WDL);b.ell(7,33,3.2,5,XCUT);b.ell(7,33,1.2,2,WDK);b.rect(30,24,6,2,WDK.t[1],WDK.o);b.rect(18,26,6,2,'#6fa05a','#2a4a2a');
+ },
+ stump:b=>{
+  const fl=(c)=>({t:[c,c,c,c],o:WDK.o});
+  b.box(9,28,30,13,WDK);b.ell(24,41,15,4,WDK);
+  [[11,31,9],[16,30,10],[22,32,8],[28,30,9],[34,31,8],[13,36,4],[25,37,4],[32,36,4]].forEach(([x,y,h])=>b.rect(x,y,1,h,WD.t[1],WD.o));
+  b.ell(24,28,15,7,fl('#7a4a2c'));b.ell(24,28,13.4,6,fl('#ecc590'));b.ell(24,28,10.2,4.5,fl('#c18c52'));b.ell(24,28,8.6,3.8,fl('#e2b57a'));b.ell(24,28,5.4,2.4,fl('#c18c52'));b.ell(24,28,4,1.8,fl('#e2b57a'));b.ell(24,28,1.4,.9,fl('#8a5a30'));
+  b.ell(8,41,3,2,WDK);b.ell(40,41,3,2,WDK);b.rect(11,29,4,2,'#6fa05a','#2a4a2a');b.rect(34,28,3,2,'#6fa05a','#2a4a2a');
+ },
+ mushroom:b=>{
+  b.box(20,24,9,16,CREAM);b.rect(21,24,2,16,'#ffffff','#ffffff');b.ell(24,19,14,10,RED,(x,y)=>y<=24);b.rect(10,23,29,2,RED.t[2],RED.o);
+  b.ell(18,16,2.5,2.5,WHITE);b.ell(27,13,3,3,WHITE);b.ell(32,19,2,2,WHITE);b.ell(23,21,1.8,1.8,WHITE);
+  b.box(35,34,3,7,CREAM);b.ell(36,33,5,3.5,PINK,(x,y)=>y<=34);b.box(9,36,3,5,CREAM);b.ell(10,35,4,3,PINK,(x,y)=>y<=36);b.ell(36,32,1,1,WHITE);
+  [[14,41],[30,42],[40,41]].forEach(([x,y])=>b.rect(x,y,3,3,LEAF.t[1],LEAF.o));
+ },
+ woodpile:b=>{
+  b.box(6,40,36,4,WDK);
+  [[10,36],[19,36],[28,36],[37,36],[14.5,29],[23.5,29],[32.5,29],[19,22],[28,22]].forEach(([x,y])=>{b.ell(x,y,4.6,4.6,WD);b.ell(x,y,3,3,XCUT);b.ell(x,y,1.2,1.2,WDK)});
+ },
+ bookpile:b=>{
+  b.box(8,34,32,8,RED);b.rect(36,35,3,6,PAPER.t[0],PAPER.o);b.rect(14,36,2,4,GOLD.t[1],GOLD.o);
+  b.box(11,27,28,7,BLUE);b.rect(36,28,3,5,PAPER.t[0],PAPER.o);b.rect(16,29,2,3,GOLD.t[1],GOLD.o);
+  b.box(13,21,24,6,GREEN);b.rect(34,22,3,4,PAPER.t[0],PAPER.o);b.box(15,16,20,5,PURPLE);b.rect(32,17,3,3,PAPER.t[0],PAPER.o);b.rect(24,14,2,5,RED.t[1],RED.o);
+ },
+ lectern:b=>{
+  b.box(14,40,20,4,WDK);b.box(20,24,8,17,WD);b.poly([[8,12],[40,12],[35,26],[13,26]],WDL);
+  b.poly([[12,14],[24,15],[24,24],[15,24]],PAPER);b.poly([[24,15],[36,14],[33,24],[24,24]],PAPER);b.rect(24,15,1,9,WD.t[3],WD.o);
+  [[14,17,8],[14,20,7],[26,17,8],[26,20,6]].forEach(([x,y,w])=>b.rect(x,y,w,1,'#b49a64','#b49a64'));b.rect(8,12,32,2,WD.t[0],WD.o);
+ },
+ flag:b=>{
+  b.rect(12,5,24,3,GOLD.t[1],GOLD.o);b.ell(11,6,2,2,GOLD);b.ell(37,6,2,2,GOLD);b.poly([[14,8],[34,8],[34,38],[24,31],[14,38]],RED);
+  b.poly([[24,13],[29,20],[24,27],[19,20]],GOLD);b.rect(14,8,1,30,RED.t[0],RED.o);
+ }
+};
+const chestPirate=(b,open)=>{
+  const DW=OA.ramp('#5a3a28','#1a0e08');
+  b.box(6,26,36,17,DW);b.box(5,41,38,3,XDARKWD);b.rect(11,26,4,17,GOLD.t[1],GOLD.o);b.rect(33,26,4,17,GOLD.t[1],GOLD.o);
+  if(!open){b.ell(24,26,18,10,DW,(x,y)=>y<=26);b.rect(11,17,4,10,GOLD.t[1],GOLD.o);b.rect(33,17,4,10,GOLD.t[1],GOLD.o);b.rect(8,24,32,2,XDARKWD.t[2],XDARKWD.o)}
+  else{b.box(8,8,32,14,XDARKWD);b.rect(10,10,28,9,DW.t[2],XDARKWD.o);b.ell(24,26,16,4,{t:['#ffe9a0','#ffd66a','#f2c34a','#c8902a'],o:'#5a2a1a'});b.ell(20,24,4,2.5,GOLD);b.ell(29,24,5,3,GOLD);b.set(22,21,'#fff7c8','#fff7c8')}
+  b.box(20,27,8,9,GOLD);b.rect(23,30,2,3,'#2a1636','#2a1636');
+};
+const VAR2={
+ bed:{single:['1인용 침대',b=>{b.box(10,8,28,36,WD);b.box(10,4,28,9,WDL);b.box(12,18,24,23,BLUE);b.rect(12,26,24,3,BLUE.t[0],BLUE.o);b.box(15,13,18,8,WHITE);b.box(10,40,28,5,WD)}],
+  red:['붉은 침대',b=>{b.box(5,8,38,36,WD);b.box(5,4,38,9,WDL);b.box(8,18,32,23,RED);b.rect(8,26,32,3,RED.t[0],RED.o);b.rect(8,31,32,1,RED.t[3],RED.o);b.box(10,13,13,8,WHITE);b.box(25,13,13,8,WHITE);b.box(5,40,38,5,WD)}]},
+ sofa:{blue:['파란 소파',sofaArt(BLUE)],green:['초록 소파',sofaArt(GREEN)],leather:['가죽 소파',sofaArt(XLEATHER)]},
+ table:{square:['사각 탁자',b=>{b.poly([[8,14],[40,14],[44,24],[4,24]],WDL);b.box(4,24,40,5,WD);b.box(6,29,5,14,WDK);b.box(37,29,5,14,WDK);b.ell(18,19,5,2.5,WHITE);b.ell(31,19,4,2,WHITE);b.ell(24,17,2.5,3,GLASS)}],
+  cloth:['식탁보 원탁',b=>{b.box(21,28,6,14,WDK);b.ell(24,42,10,3,WDK);b.ell(24,25,20,8,{t:['#d8d0bc','#c8bfa8','#a89e84','#8a8068'],o:'#4a3a1a'});b.ell(24,22,20,8,WHITE);b.rect(8,26,32,1,'#c04a50','#c04a50');b.box(22,14,4,8,WHITE);b.ell(24,12,2,3,XFLAME)}]},
+ fireplace:{brick:['벽돌 벽난로',b=>{b.box(10,0,28,10,XBRICK);b.box(3,8,42,5,STONE);b.box(5,13,38,31,XBRICK);[17,24,31,38].forEach(y=>b.rect(5,y,38,1,XBRICK.t[3],XBRICK.o));b.rect(12,20,24,24,'#1a0f10','#10081a');b.poly([[16,40],[24,20],[32,40]],FIRE);b.poly([[19,40],[24,26],[29,40]],FIRE2);b.box(10,39,28,4,WDK)}],
+  stove:['장작 난로',b=>{b.box(21,2,6,17,IRON);b.box(10,15,28,5,IRON);b.box(12,19,24,22,BLK);b.rect(15,23,18,12,'#1a0f10','#10081a');b.poly([[19,34],[24,25],[29,34]],FIRE);b.poly([[21,34],[24,29],[27,34]],FIRE2);b.rect(15,23,18,1,BLK.t[0],BLK.o);b.box(13,40,4,5,BLK);b.box(31,40,4,5,BLK)}]},
+ blackboard:{whiteboard:['화이트보드',b=>{b.box(3,6,42,32,XSTEEL);b.box(6,9,36,24,WHITE);b.rect(10,14,18,1,BLUE.t[1],BLUE.o);b.rect(10,19,24,1,RED.t[1],RED.o);b.rect(10,24,12,1,GREEN.t[1],GREEN.o);b.box(8,34,32,3,IRON);b.box(6,38,4,6,IRON);b.box(38,38,4,6,IRON)}]},
+ rock:{boulder:['큰 바위',b=>{b.ell(24,30,18,14,STONED);b.ell(20,26,12,9,STONE);b.rect(14,22,5,1,STONE.t[0],STONE.o);b.rect(30,26,1,9,STONED.t[3],STONED.o);b.rect(30,34,5,1,STONED.t[3],STONED.o)}],
+  pebbles:['조약돌',b=>{[[14,36,6,4],[26,38,5,3.5],[34,35,4,3],[20,32,4,3],[30,31,3,2.5]].forEach(([x,y,rx,ry])=>b.ell(x,y,rx,ry,STONE))}],
+  mossy:['이끼 낀 바위',b=>{b.ell(19,34,14,10,STONED);b.ell(33,37,10,7,STONE);b.ell(16,31,8,6,STONE);b.ell(18,28,9,3.5,LEAF);b.ell(32,34,6,2.5,LEAFD);b.rect(12,32,3,2,LEAF.t[0],LEAF.o)}]},
+ bush:{flowering:['꽃 핀 덤불',bushArt(LEAF,LEAFD,[[14,28,'#f6a8c8'],[22,24,'#ffffff'],[32,27,'#f6a8c8'],[28,34,'#ffffff'],[18,35,'#f6a8c8']])],dead:['마른 덤불',bushArt(null,null,[],true)]},
+ campfire:{unlit:['꺼진 모닥불',b=>{b.ell(24,38,15,6,STONED);b.ell(24,37,11,4.5,{t:['#4a4a4a','#3a3a3a','#2a2a2a','#1a1a1a'],o:'#10080a'});[[12,36],[19,40],[29,40],[36,36],[24,42]].forEach(([x,y])=>b.ell(x,y,3,2.2,STONE));b.poly([[12,38],[38,34],[38,38],[12,42]],XDARKWD);b.poly([[12,34],[38,38],[38,42],[12,38]],WDK);b.rect(22,34,3,1,'#6a6a6a','#6a6a6a');b.rect(26,30,1,3,'#8a8a8a','#8a8a8a')}]},
+ signpost:{board:['게시판',b=>{b.box(12,24,4,20,WDK);b.box(32,24,4,20,WDK);b.box(6,8,36,24,WD);b.box(8,10,32,20,XCORK);[[10,12,8,7,PAPER],[20,12,8,9,'#cfe4ff'],[30,13,8,7,'#ffe9a0'],[12,22,9,7,'#ffd0d8'],[24,23,10,6,PAPER]].forEach(([x,y,w,h,c])=>{b.rect(x,y,w,h,typeof c==='string'?c:c.t[1],'#8a7a58');b.rect(x+3,y+1,2,1,RED.t[1],RED.o)})}]},
+ tree:{palm:['야자수',b=>{b.poly([[22,44],[27,44],[28,26],[25,16],[22,16],[24,28]],WDL);[[26,18],[28,24],[26,31],[24,38]].forEach(([x,y])=>b.rect(x-2,y,5,1,WDK.t[3],WDK.o));[[[24,15],[4,19],[1,29],[12,22],[24,19]],[[24,15],[44,19],[47,29],[36,22],[24,19]],[[24,14],[10,5],[3,9],[14,11],[24,17]],[[24,14],[38,5],[45,9],[34,11],[24,17]],[[24,13],[24,2],[20,6],[24,16]]].forEach(p=>b.poly(p,LEAF));b.ell(22,19,2.5,2.5,WDK);b.ell(27,20,2.5,2.5,WDK)}],
+  dead:['고목',b=>{b.poly([[19,44],[30,44],[28,26],[27,14],[22,14],[21,26]],XDARKWD);b.poly([[24,26],[12,18],[8,8],[10,8],[14,16],[24,22]],XDARKWD);b.poly([[26,22],[38,14],[40,6],[42,6],[40,16],[28,28]],XDARKWD);b.poly([[24,18],[20,6],[22,4],[26,16]],XDARKWD);b.ell(24,34,3,5,{t:['#2a1a10','#1a0e08','#10080a','#10080a'],o:'#10080a'})}]},
+ flower:{lavender:['라벤더',b=>{b.box(5,36,38,8,WD);b.rect(6,33,36,4,'#4a2a1a','#2a1008');[8,14,20,26,32,38].forEach((x,i)=>{b.rect(x,18+(i%2)*3,2,16,LEAFD.t[1],LEAFD.o);[0,1,2,3,4].forEach(k=>b.ell(x+1,12+(i%2)*3+k*2,1.6,1.4,PURPLE))})}],
+  rose:['장미',b=>{b.box(5,36,38,8,WD);b.rect(6,33,36,4,'#4a2a1a','#2a1008');b.ell(24,26,17,9,LEAFD);b.ell(16,26,9,7,LEAF);b.ell(32,26,9,7,LEAF);[[12,22],[20,18],[28,20],[36,24],[18,28],[30,30],[24,24]].forEach(([x,y])=>{b.ell(x,y,3.2,3.2,RED);b.rect(x,y,1,1,'#ffb0b8','#ffb0b8')})}]},
+ tombstone:{cross:['십자가 묘비',b=>{b.box(21,8,6,34,STONE);b.box(13,16,22,6,STONE);b.box(12,40,24,4,STONED);b.rect(22,10,1,28,STONE.t[0],STONE.o);[[10,38],[34,39],[22,43]].forEach(([x,y])=>b.rect(x,y,3,3,LEAF.t[1],LEAF.o))}],
+  round:['둥근 묘비',b=>{b.box(13,16,22,28,STONE);b.ell(24,16,11,9,STONE);b.rect(18,22,12,1,STONED.t[2],STONED.o);b.rect(18,26,12,1,STONED.t[2],STONED.o);b.rect(18,30,8,1,STONED.t[2],STONED.o);b.box(10,40,28,4,STONED);b.rect(14,38,5,2,'#6fa05a','#2a4a2a')}]},
+ wardrobe:{white:['흰 옷장',b=>{b.box(8,6,32,38,WHITE);b.box(6,3,36,5,WHITE);b.box(10,10,13,30,WHITE);b.box(25,10,13,30,WHITE);b.rect(12,12,9,10,'#cfc7b4','#8a8070');b.rect(27,12,9,10,'#cfc7b4','#8a8070');b.rect(12,25,9,12,'#cfc7b4','#8a8070');b.rect(27,25,9,12,'#cfc7b4','#8a8070');b.rect(20,23,2,5,GOLD.t[1],GOLD.o);b.rect(26,23,2,5,GOLD.t[1],GOLD.o)}],
+  dresser:['서랍장',b=>{b.box(8,16,32,28,WD);b.box(6,13,36,5,WDL);[20,27,34].forEach(y=>{b.rect(11,y,26,5,WDK.t[2],WDK.o);b.rect(22,y+2,4,1,GOLD.t[1],GOLD.o)});b.box(9,43,5,2,WDK);b.box(34,43,5,2,WDK);b.ell(18,11,3,3,{t:['#a8dcec','#7ab8d8','#4a88b8','#2a6898'],o:'#1f3a6a'});b.rect(18,7,1,4,LEAFD.t[1],LEAFD.o)}]},
+ fountain:{birdbath:['새 물그릇',b=>{b.box(16,40,16,4,STONED);b.box(21,26,6,14,STONE);b.ell(24,23,13,5,STONE);b.ell(24,22,10.5,3.5,WATER);b.rect(18,21,5,1,'#d8f2f8','#d8f2f8');b.ell(30,18,3,2.5,{t:['#a8c8e8','#7aa8d8','#4a78b0','#2a5088'],o:'#1a2a5a'});b.rect(32,17,2,1,'#e8a040','#e8a040')}]},
+ chest:{pirate:['해적 상자',chestPirate]},
+ mailbox:{red:['빨간 우체통',b=>{b.box(22,26,5,18,WDK);b.box(15,10,18,20,RED);b.ell(24,10,9,5,RED);b.rect(19,22,10,2,'#2a1636','#2a1636');b.rect(32,12,2,10,GOLD.t[1],GOLD.o);b.rect(32,12,6,3,GOLD.t[1],GOLD.o);b.box(18,41,12,3,STONED)}]}
+};
+Object.assign(OBJ_DRAW,NEWK2);
+Object.entries(VAR2).forEach(([k,v])=>{VAR[k]=Object.assign(VAR[k]||{},v)});
+Object.assign(OBJ_DEFAULT_LABEL,{wardrobe:'원목 옷장',fountain:'분수',bed:'2인용 침대',sofa:'붉은 소파',table:'원탁',fireplace:'석조 벽난로',blackboard:'칠판',rock:'작은 바위',bush:'덤불',campfire:'모닥불',signpost:'표지판',mailbox:'파란 우체통',tombstone:'묘비'});
 function variantsOf(kind){const list=[{id:'default',label:OBJ_DEFAULT_LABEL[kind]||'기본'}];Object.entries(VAR[kind]||{}).forEach(([id,v])=>list.push({id,label:v[0]}));return list}
 const sheetCache={};
 function objSheetV(kind,state,variant){
@@ -3073,15 +3443,17 @@ return {OBJ_DRAW,objSheet:objSheetV,variantsOf};
 
 function drawPixelObjectArt(kind,x,y,o={}){
   if(!OBJ_ART.OBJ_DRAW[kind])return false;
-  const g=ctx,rx=Math.round(x),ry=Math.round(y),open=kind==='chest'&&mode==='play'&&!!opened[o.id];
+  const g=ctx,rx=Math.round(x),ry=Math.round(y),open=(kind==='chest'||kind==='safe')&&mode==='play'&&!!opened[o.id];
+  const leverOn=kind==='lever'&&(mode==='play'?leverStateOf(o):o.initialOn===true);
+  const artState=kind==='lever'?(leverOn?'open':''):open?'open':'';
   g.save();g.imageSmoothingEnabled=false;
-  if(!['window','painting','door','mirror'].includes(kind)){
-    const wide=['bookcase','desk','crate','bench','blackboard','wardrobe','flower','chest','fountain','tree','bed','sofa','table','fireplace','well','campfire','rock','bush'].includes(kind);
+  if(!['window','painting','door','mirror','keypad','flag'].includes(kind)){
+    const wide=['bookcase','desk','crate','bench','blackboard','wardrobe','flower','chest','fountain','tree','bed','sofa','table','fireplace','well','campfire','rock','bush','piano','altar','coffin','tent','haystack','woodpile','bookpile','log'].includes(kind);
     g.fillStyle='rgba(17,24,32,.3)';g.beginPath();g.ellipse(rx+24,ry+43,wide?18:12,wide?4.5:3.5,0,0,Math.PI*2);g.fill();
   }
-  const glow=kind==='lamp'?['rgba(255,224,130,.38)',18]:(kind==='campfire'||kind==='fireplace')?['rgba(255,150,60,.34)',26]:null;
+  const lampOn=kind==='lamp'?isLampOn(o):true;const glow=kind==='lamp'&&lampOn?['rgba(255,224,130,.38)',18]:(kind==='campfire'||kind==='fireplace')?['rgba(255,150,60,.34)',26]:kind==='crystal'?['rgba(130,180,255,.32)',22]:null;
   if(glow){const gr=g.createRadialGradient(rx+24,ry+glow[1],2,rx+24,ry+glow[1],24);gr.addColorStop(0,glow[0]);gr.addColorStop(1,'rgba(255,200,100,0)');g.fillStyle=gr;g.fillRect(rx-4,ry-6,56,56)}
-  g.drawImage(OBJ_ART.objSheet(kind,open?'open':'',o.variant),rx,ry);
+  if(kind==='lamp'&&!lampOn)g.globalAlpha=.38;g.drawImage(OBJ_ART.objSheet(kind,artState,o.variant),rx,ry);g.globalAlpha=1;
   g.restore();return true;
 }
 function drawObject(o,selected=false){
@@ -3141,7 +3513,6 @@ function drawObject(o,selected=false){
     ctx.fillStyle='#c3a16d';ctx.fillRect(x+5,y+12,2,3);ctx.fillRect(x+5,y+TILE-15,2,3);
     ctx.restore();
   }else if(o.kind==='npc'||o.type==='npc'){
-    const outfits={librarian:{shirt:'#74a88d',coat:'#435c56',hair:'#514038',skin:'#d5aa83',legs:'#34404a',accent:'#c6a66e'},adventurer:{shirt:'#d09a58',coat:'#315a54',hair:'#51372b',skin:'#deb18a',legs:'#34404a',accent:'#d8bd82'},guard:{shirt:'#bd8f75',coat:'#70414a',hair:'#302c2b',skin:'#d8ad86',legs:'#343949',accent:'#e0bd72'},traveler:{shirt:'#cfaa62',coat:'#3b6171',hair:'#8d5639',skin:'#e0b78d',legs:'#303b49',accent:'#d8a94e'},scholar:{shirt:'#b7a0c5',coat:'#51476f',hair:'#aaa49a',skin:'#d9b99c',legs:'#343449',accent:'#d9c995'},merchant:{shirt:'#d7bc81',coat:'#59684c',hair:'#493a2f',skin:'#c9926e',legs:'#414039',accent:'#b76647'},student:{shirt:'#e0c16e',coat:'#3d526d',hair:'#49382f',skin:'#d8ad86',legs:'#343949',accent:'#a85347'},scientist:{shirt:'#dce2e0',coat:'#5c7380',hair:'#6c7778',skin:'#d9b99c',legs:'#3b4652',accent:'#7fb4c1'},ghost:{shirt:'#d8e7e8',coat:'#9bb8c0',hair:'#d8e7e8',skin:'#c9d9da',legs:'#a8c2c5',accent:'#eff7e9'},android:{shirt:'#8ac1c3',coat:'#3f6474',hair:'#526a70',skin:'#9ac7c4',legs:'#344956',accent:'#e6c46c'},chef:{shirt:'#eee7d5',coat:'#a84642',hair:'#49382f',skin:'#d8ad86',legs:'#3c3c45',accent:'#f2eee4'}};
     const style=/^asset-\d{3}$/.test(o.spriteStyle||'')?o.spriteStyle:'asset-000',idleWalk=(o.moveMode||'static')==='static'&&!!o.walkAnimation;drawCharacterSprite(x,y,o.direction||'down',mode==='play'&&!!(o.runtimeWalking||idleWalk),{},style)
   }else{
     ctx.fillStyle=c;ctx.fillRect(x+9,y+9,30,30);ctx.fillStyle='#d9c69e';ctx.fillRect(x+14,y+14,20,20);
@@ -3159,115 +3530,61 @@ function drawPalettePreviews(){
   try{
     mode='preview';
     document.querySelectorAll('[data-preview-tile]').forEach(preview=>{ctx=preview.getContext('2d');ctx.clearRect(0,0,48,48);drawFloor(0,0,preview.dataset.previewTile)});
-    document.querySelectorAll('[data-preview-object]').forEach(preview=>{ctx=preview.getContext('2d');ctx.clearRect(0,0,48,48);const kind=preview.dataset.previewObject,baseTile=['door','painting','window','mirror'].includes(kind)?'wall':'floor';if(project.grid?.[0])project.grid[0][0]=baseTile;drawFloor(0,0,baseTile);drawObject({id:'palette-preview',kind,type:kind==='npc'?'npc':'clue',name:'',x:0,y:0,solid:true,direction:'down',spriteStyle:'asset-000'},false)});
+    document.querySelectorAll('[data-preview-object]').forEach(preview=>{ctx=preview.getContext('2d');ctx.clearRect(0,0,48,48);const kind=preview.dataset.previewObject,baseTile=['door','painting','window','mirror'].includes(kind)?'wall':'floor';if(project.grid?.[0])project.grid[0][0]=baseTile;drawFloor(0,0,baseTile);drawObject({id:'palette-preview',kind,variant:preview.dataset.previewVariant||'default',type:kind==='npc'?'npc':'clue',name:'',x:0,y:0,solid:true,direction:'down',spriteStyle:'asset-000'},false)});
   }finally{if(project.grid?.[0]&&gridCell!==undefined)project.grid[0][0]=gridCell;ctx=gameCtx;mode=gameMode}
 }
-function drawCharacterSprite(x,y,direction='down',walking=false,palette={},style='player',gender='neutral',ageGroup='adult'){
-  // Downloaded 40-character pack: each 64×128 sheet contains 3 frames × 4 directions.
-  if(/^asset-\d{3}$/.test(style)){
-    const index=Number(style.slice(6)),img=downloadedCharacterImages[index];
-    if(img&&img.complete&&img.naturalWidth){
-      const row=({down:0,left:1,right:2,up:3})[direction]??0;
-      const frame=walking?Math.floor(Date.now()/140)%3:1;
-      const sx=frame*20,sy=row*32;
-      ctx.save();ctx.imageSmoothingEnabled=false;
-      ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x+24,y+44,10,3,0,0,Math.PI*2);ctx.fill();
-      ctx.beginPath();ctx.rect(x,y,TILE,TILE);ctx.clip();
-      // 20×32 원본 프레임을 30×48로 확대해 타일 중앙에 표시한다. 원본 시트의 프레임 간격은 20px이다.
-      ctx.drawImage(img,sx,sy,20,32,x+9,y,30,48);
-      ctx.restore();return;
-    }
-  }
-  ctx.save();const flip=direction==='right';ctx.translate(x+(flip?TILE:0),y);ctx.scale(flip?-1:1,1);
-  if(ageGroup==='child'){ctx.translate(24,48);ctx.scale(.9,.9);ctx.translate(-24,-48)}
-  const C={ink:'#242733',hair:ageGroup==='elder'?'#b7b6af':palette.hair||'#514038',hairHi:'#75604c',skin:palette.skin||'#d5aa83',skinShade:'#a9785d',shirt:palette.shirt||'#74a88d',coat:palette.coat||'#435c56',coatDark:'#344b47',coatHi:'#688477',pants:palette.legs||'#34404a',boot:'#292b33',gold:palette.accent||'#c6a66e'};
-  const R=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};
-  const P=(c,points)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fill()};
-  const phase=walking?Math.floor(Date.now()/150)%2:0,bob=walking&&phase?1:0,step=walking?(phase?2:-2):0;ctx.imageSmoothingEnabled=false;
-  if(style==='ghost'){
-    // Dedicated floating silhouette: no limbs or floor shadow are drawn.
-    P('#263d50',[[19,6+bob],[29,6+bob],[34,10+bob],[36,17+bob],[34,25+bob],[36,38+bob],[31,36+bob],[27,40+bob],[23,37+bob],[19,40+bob],[15,37+bob],[12,29+bob],[12,18+bob],[14,11+bob]]);
-    P('#d9e5e3',[[19,8+bob],[29,8+bob],[32,11+bob],[34,18+bob],[32,25+bob],[34,36+bob],[30,35+bob],[27,38+bob],[23,35+bob],[19,38+bob],[16,35+bob],[14,28+bob],[14,18+bob],[16,12+bob]]);
-    R('#a9c2c1',16,15+bob,3,9);R('#b6cccc',29,15+bob,2,8);R('#eef2e8',18,9+bob,5,2);
-    if(direction==='down'){R('#384754',19,17+bob,3,5);R('#384754',28,17+bob,3,5);R('#f2e6cc',20,17+bob,1,1);R('#f2e6cc',29,17+bob,1,1);R('#a9c2c1',23,24+bob,3,1)}
-    else if(direction==='left'||direction==='right'){R('#384754',18,17+bob,3,5);R('#f2e6cc',19,17+bob,1,1);R('#a9c2c1',14,24+bob,4,1)}
-    else{R('#d9e5e3',17,14+bob,13,12);R('#a9c2c1',20,12+bob,7,13)}
-    ctx.restore();return;
-  }
-  // A small ground shadow and short legs keep the character in the existing map scale.
-  ctx.fillStyle='#00000040';ctx.beginPath();ctx.ellipse(24,44,12,3,0,0,Math.PI*2);ctx.fill();
-  if(direction==='left'||direction==='right'){
-    R(C.ink,19,34+bob+step,7,8);R(C.ink,26,34+bob-step,6,7);R(C.pants,20,35+bob+step,5,6);R(C.pants,27,35+bob-step,4,5);R(C.boot,17,41+bob+step,9,3);R(C.boot,26,40+bob-step,8,3);
-    P(C.ink,[[17,22+bob],[29,21+bob],[35,24+bob],[36,35+bob],[31,38+bob],[17,37+bob],[13,33+bob]]);P(C.coat,[[19,23+bob],[29,22+bob],[33,25+bob],[33,34+bob],[30,36+bob],[18,35+bob],[16,32+bob]]);P(C.coatDark,[[18,25+bob],[22,24+bob],[21,34+bob],[17,33+bob]]);P(C.coatHi,[[29,24+bob],[32,25+bob],[32,32+bob],[30,34+bob]]);
-    P(C.shirt,[[20,24+bob],[25,24+bob],[27,33+bob],[19,34+bob]]);R(C.gold,21,24+bob,3,3);R('#806044',20,33+bob,10,2);R(C.gold,23,33+bob,3,2);
-    P(C.ink,[[13,25+bob],[19,25+bob],[18,34+bob],[15,37+bob],[12,35+bob]]);P(C.coat,[[14,26+bob],[18,26+bob],[17,33+bob],[15,35+bob]]);R(C.skin,13,34+bob,4,3);
-  }else{
-    R(C.ink,14,41+bob+step,11,4);R(C.ink,24,41+bob-step,11,4);R('#55514d',16,41+bob+step,5,2);R('#55514d',26,41+bob-step,5,2);R(C.pants,16,34+bob+step,8,8);R(C.pants,25,34+bob-step,8,8);
-    P(C.ink,[[14,22+bob],[18,20+bob],[30,20+bob],[35,24+bob],[36,35+bob],[32,39+bob],[14,38+bob],[11,34+bob]]);P(C.coat,[[15,23+bob],[19,21+bob],[29,21+bob],[33,24+bob],[34,34+bob],[31,37+bob],[15,36+bob],[13,33+bob]]);P(C.coatDark,[[15,25+bob],[18,23+bob],[18,35+bob],[14,34+bob]]);P(C.coatHi,[[29,23+bob],[32,25+bob],[32,33+bob],[30,35+bob]]);
-    if(direction==='down'){P(C.shirt,[[19,23+bob],[29,23+bob],[31,34+bob],[17,34+bob]]);P(C.coat,[[19,22+bob],[24,26+bob],[29,22+bob],[27,29+bob],[21,29+bob]]);R(C.gold,23,29+bob,3,3);R('#806044',17,34+bob,14,2);R(C.gold,22,34+bob,4,2)}
-    else{R(C.coatDark,17,25+bob,14,10);R(C.coatHi,19,25+bob,2,9);R(C.gold,22,34+bob,5,2);R('#806044',17,35+bob,14,2)}
-    P(C.ink,[[10,24+bob+step],[15,24+bob+step],[17,33+bob+step],[15,37+bob+step],[11,35+bob+step]]);P(C.coat,[[11,25+bob+step],[15,25+bob+step],[16,33+bob+step],[14,35+bob+step],[12,34+bob+step]]);R(C.skin,11,33+bob+step,5,3);
-    P(C.ink,[[31,24+bob-step],[36,25+bob-step],[38,34+bob-step],[35,37+bob-step],[31,34+bob-step]]);P(C.coat,[[32,25+bob-step],[35,26+bob-step],[36,34+bob-step],[34,35+bob-step],[32,33+bob-step]]);R(C.skin,33,33+bob-step,5,3);
-  }
-  // Head silhouette and coherent four-direction hair shapes.
-  P(C.ink,[[19,4+bob],[29,4+bob],[33,7+bob],[35,12+bob],[34,20+bob],[30,25+bob],[18,25+bob],[14,21+bob],[12,15+bob],[13,10+bob],[15,6+bob]]);
-  if(direction==='down'){
-    P(C.skin,[[19,7+bob],[29,7+bob],[32,10+bob],[33,16+bob],[30,22+bob],[18,22+bob],[15,19+bob],[15,11+bob]]);R(C.skin,13,13+bob,3,5);R(C.skin,32,13+bob,3,5);
-    P(C.hair,[[13,15+bob],[13,9+bob],[16,6+bob],[20,4+bob],[29,5+bob],[33,9+bob],[35,15+bob],[31,12+bob],[29,14+bob],[26,11+bob],[22,13+bob],[19,10+bob],[16,15+bob]]);R(C.hairHi,16,8+bob,4,1);R(C.hairHi,21,6+bob,5,1);R(C.hairHi,28,7+bob,3,1);
-    if(gender==='female'){R(C.hair,14,13+bob,3,8);R(C.hair,32,13+bob,3,8)}
-    R('#47382f',18,14+bob,4,2);R('#47382f',27,14+bob,4,2);R(C.ink,19,16+bob,2,3);R(C.ink,28,16+bob,2,3);R('#e7e5d8',19,16+bob,1,1);R('#e7e5d8',28,16+bob,1,1);R(C.skinShade,23,19+bob,2,2);R('#80594e',22,22+bob,4,1);
-  }else if(direction==='up'){
-    P(C.hair,[[13,15+bob],[13,9+bob],[16,6+bob],[20,4+bob],[29,5+bob],[33,9+bob],[35,15+bob],[34,21+bob],[30,25+bob],[18,25+bob],[14,21+bob]]);R(C.hairHi,17,7+bob,5,1);R(C.hairHi,23,6+bob,6,1);R('#3e332f',14,12+bob,3,8);R('#3e332f',32,12+bob,3,8);R(C.hairHi,19,10+bob,2,9);R(C.hair,26,9+bob,2,10);
-    if(gender==='female'){R(C.hair,14,18+bob,4,6);R(C.hair,31,18+bob,4,6)}
-  }else{
-    // Profile with a short front fringe and a connected temple sideburn down to the ear line.
-    P(C.skin,[[20,10+bob],[28,10+bob],[31,12+bob],[31,17+bob],[28,21+bob],[22,23+bob],[18,21+bob],[17,18+bob],[17,14+bob],[18,11+bob]]);
-    P(C.hair,[[18,5+bob],[29,5+bob],[33,8+bob],[35,12+bob],[35,17+bob],[33,21+bob],[30,23+bob],[27,23+bob],[27,20+bob],[30,18+bob],[32,15+bob],[31,12+bob],[28,10+bob],[23,9+bob],[21,10+bob],[19,13+bob],[18,14+bob],[15,14+bob],[14,12+bob],[14,10+bob],[15,7+bob]]);
-    P(C.hairHi,[[18,6+bob],[28,6+bob],[31,8+bob],[27,8+bob],[23,8+bob],[20,9+bob],[17,11+bob],[15,12+bob],[16,9+bob]]);
-    // Bridge fringe and side lock so no skin gap remains between hair sections.
-    P(C.hair,[[18,9+bob],[22,8+bob],[26,9+bob],[29,12+bob],[29,15+bob],[27,15+bob],[25,12+bob],[22,11+bob],[19,13+bob]]);
-    // Reduce the front fringe slightly; retain one clear eye and a small profile nose.
-    P(C.hair,[[15,9+bob],[18,9+bob],[20,11+bob],[19,13+bob],[17,14+bob],[14,12+bob]]);
-    // Temple-to-ear sideburn is attached to the cap, not a separate ear shape.
-    P(C.hair,[[27,10+bob],[31,10+bob],[33,13+bob],[33,18+bob],[31,21+bob],[28,22+bob],[27,19+bob],[30,17+bob],[31,13+bob]]);
-    // Add a connected cheek-side lock that fills the ear area without creating a separate bump.
-    P(C.hair,[[23,9+bob],[27,10+bob],[30,13+bob],[30,17+bob],[28,21+bob],[26,22+bob],[25,20+bob],[27,17+bob],[27,14+bob],[24,12+bob]]);R(C.hairHi,25,11+bob,3,1);
-    if(gender==='female'){R(C.hair,30,15+bob,4,8)}
-    R(C.ink,19,16+bob,2,2);R('#e7e5d8',19,16+bob,1,1);
-  }
-  // Preserve NPC/player role variation with small costume details in the same palette.
-  if(style==='adventurer'||style==='player'){if(direction==='down'||direction==='up'){R('#7d4739',14,25+bob,3,9);R('#7d4739',31,25+bob,3,9)}else R('#7d4739',29,26+bob,4,9);R(C.gold,18,34+bob,12,2)}
-  if(style==='guard'){R(C.gold,14,6+bob,20,3);R('#9f4145',21,5+bob,6,3);R(C.gold,17,23+bob,14,2)}
-  if(style==='traveler'){R(C.gold,13,22+bob,22,3);R('#8d593b',30,25+bob,5,10)}
-  if(style==='scholar'){ctx.strokeStyle=C.gold;ctx.lineWidth=1.5;if(direction==='down'){ctx.strokeRect(17,13+bob,6,5);ctx.strokeRect(25,13+bob,6,5)}else if(direction==='left'||direction==='right')ctx.strokeRect(18,13+bob,5,4)}
-  if(style==='merchant'){R('#453834',14,22+bob,20,2);R(C.gold,18,25+bob,4,2);R('#8e493b',31,28+bob,5,7)}
-  if(style==='student'){R(C.gold,10,24+bob,4,11);R('#ead9ad',27,28+bob,7,7);R('#a45246',29,30+bob,3,4)}
-  if(style==='scientist'){ctx.strokeStyle=C.gold;ctx.lineWidth=2;if(direction==='down'){ctx.strokeRect(17,13+bob,6,5);ctx.strokeRect(25,13+bob,6,5)}else R(C.gold,18,26+bob,12,3)}
-  if(style==='android'){R(C.gold,20,13+bob,8,4);R(C.gold,22,3+bob,4,3);R('#c3e1d7',21,14+bob,2,2)}
-  if(style==='chef'){R('#f3eee2',15,3+bob,18,4);R('#f3eee2',18,0+bob,5,5);R('#f3eee2',25,0+bob,5,5)}
+function drawCharacterSprite(x,y,direction='down',walking=false,palette={},style='asset-000'){
+  // 업로드된 40종 캐릭터 스프라이트만 사용한다. 구형 픽셀 캐릭터·유령·직업별 의상 렌더링은 제거했다.
+  const match=/^asset-(\d{3})$/.exec(style||'');
+  const index=match?Number(match[1]):0;
+  const img=downloadedCharacterImages[index]||downloadedCharacterImages[0];
+  if(!img||!img.complete||!img.naturalWidth)return;
+  const row=({down:0,left:1,right:2,up:3})[direction]??0;
+  const frame=walking?Math.floor(Date.now()/140)%3:1;
+  const sx=frame*20,sy=row*32;
+  ctx.save();ctx.imageSmoothingEnabled=false;
+  ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x+24,y+44,10,3,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.rect(x,y,TILE,TILE);ctx.clip();
+  ctx.drawImage(img,sx,sy,20,32,x+9,y,30,48);
   ctx.restore();
 }
 function drawPlayer(){
   const x=player.x*TILE,y=player.y*TILE,walking=Date.now()<(player.walkUntil||0);
-  const appearance=project.playerSprite||{};if((appearance.spriteStyle||'player')!=='ghost'){ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(x+24,y+43,13,5,0,0,Math.PI*2);ctx.fill()}
-  drawCharacterSprite(x,y,player.direction||appearance.direction||'down',walking,appearance.palette||{},appearance.spriteStyle||'player',appearance.gender||'neutral',appearance.ageGroup||'adult');
+  const appearance=project.playerSprite||{};
+  drawCharacterSprite(x,y,player.direction||appearance.direction||'down',walking,{},appearance.spriteStyle||'asset-000');
 }
 function isNpc(o){return o?.kind==='npc'||o?.type==='npc'}
 function objectCell(o){const r=mode==='play'&&isNpc(o)?npcRuntime[o.id]:null;return r?{x:r.x,y:r.y}:o}
 function initNpcRuntime(){npcRuntime={};for(const o of project.objects.filter(isNpc)){npcRuntime[o.id]={x:o.x,y:o.y,direction:o.direction||'down',homeX:o.x,homeY:o.y,nextMoveAt:Date.now()+500+Math.random()*900,walkUntil:0,pathIndex:0,pathStep:1}}}
+function leverObjectKey(mapId,objectId){return `${mapId}::${objectId}`}
+function hasOwn(obj,key){return Object.prototype.hasOwnProperty.call(obj,key)}
+function leverStateOf(o,mapId=project.currentMapId){const key=leverObjectKey(mapId,o.id);return hasOwn(leverStates,key)?!!leverStates[key]:o.initialOn===true}
+function isDoorOpen(o){return !!opened[o.id]}
+function isLampOn(o){return true}
+function getGridTileAt(mapId,x,y){
+  if(mapId===project.currentMapId)return project.grid?.[y]?.[x];
+  return project.maps?.find(m=>m.id===mapId)?.grid?.[y]?.[x];
+}
+function currentGridTileAt(x,y){return getGridTileAt(project.currentMapId,x,y)}
+function setLeverState(mapId,lever,on){leverStates[leverObjectKey(mapId,lever.id)]=!!on}
+function initializeLeverRuntime(){
+  leverStates=Object.create(null);
+  for(const map of project.maps||[])for(const lever of map.objects||[])if(lever.kind==='lever')setLeverState(map.id,lever,lever.initialOn===true);
+}
+function clearLeverRuntime(){leverStates=Object.create(null)}
 function isWallTile(tile){return tile==='wall'||String(tile||'').startsWith('wall_')}
 function isBlockingTile(tile){return isWallTile(tile)||['water','lava'].includes(tile)}
 function sameMapDoorAt(x,y){return project.objects.find(o=>(o.type==='door'||o.kind==='door')&&o.doorMode==='same'&&!o.mapLinkId&&o.x===x&&o.y===y)||null}
-function isSameMapDoorOpenAt(x,y){const door=sameMapDoorAt(x,y);return !!(door&&opened[door.id])}
-function isBlockedTerrainAt(x,y){const tile=project.grid?.[y]?.[x];return isBlockingTile(tile)&&!(isWallTile(tile)&&isSameMapDoorOpenAt(x,y))}
-function canNpcStep(npc,x,y){if(x<=0||y<=0||x>=project.w-1||y>=project.h-1||isBlockedTerrainAt(x,y))return false;if((player.x===x&&player.y===y))return false;return !project.objects.some(o=>{if(o.id===npc.id)return false;const p=objectCell(o);return p.x===x&&p.y===y&&o.solid&&((o.type==='chest'||o.kind==='chest')||!opened[o.id])})}
+function isSameMapDoorOpenAt(x,y){const door=sameMapDoorAt(x,y);return !!(door&&isDoorOpen(door))}
+function isBlockedTerrainAt(x,y){const tile=currentGridTileAt(x,y);return isBlockingTile(tile)&&!(isWallTile(tile)&&isSameMapDoorOpenAt(x,y))}
+function canNpcStep(npc,x,y){if(x<=0||y<=0||x>=project.w-1||y>=project.h-1||isBlockedTerrainAt(x,y))return false;if((player.x===x&&player.y===y))return false;return !project.objects.some(o=>{if(o.id===npc.id)return false;const p=objectCell(o);return p.x===x&&p.y===y&&o.solid&&((o.type==='chest'||o.kind==='chest')||((o.kind==='door'||o.type==='door')?!isDoorOpen(o):!opened[o.id]))})}
 function stepNpcMovement(){const now=Date.now();let moved=false;for(const o of project.objects.filter(isNpc)){const r=npcRuntime[o.id];if(!r)continue;const mode=o.moveMode||'static';if(mode==='static'||now<r.nextMoveAt)continue;let target=null;
   if(mode==='random'){const radius=Math.max(1,Math.min(12,Number(o.moveRadius)||3)),candidates=[[0,-1],[1,0],[0,1],[-1,0]].map(([dx,dy])=>({x:r.x+dx,y:r.y+dy,dx,dy})).filter(p=>Math.abs(p.x-r.homeX)+Math.abs(p.y-r.homeY)<=radius&&canNpcStep(o,p.x,p.y));if(candidates.length)target=candidates[Math.floor(Math.random()*candidates.length)];r.nextMoveAt=now+850+Math.random()*1000;
   }else if(mode==='patrol'){const path=Array.isArray(o.patrolPath)?o.patrolPath:[];if(path.length){let goal=path[Math.min(r.pathIndex,path.length-1)],dx=goal.x-r.x,dy=goal.y-r.y;if(!dx&&!dy){if(o.patrolStyle==='pingpong'&&path.length>1){if(r.pathIndex===path.length-1)r.pathStep=-1;else if(r.pathIndex===0)r.pathStep=1;r.pathIndex+=r.pathStep}else r.pathIndex=(r.pathIndex+1)%path.length;goal=path[r.pathIndex];dx=goal.x-r.x;dy=goal.y-r.y}const dirs=Math.abs(dx)>=Math.abs(dy)?[[Math.sign(dx),0],[0,Math.sign(dy)]]:[[0,Math.sign(dy)],[Math.sign(dx),0]];for(const [sx,sy] of dirs){if(sx||sy){const x=r.x+sx,y=r.y+sy;if(canNpcStep(o,x,y)){target={x,y,dx:sx,dy:sy};break}}}r.nextMoveAt=now+650;}}
   if(target){r.x=target.x;r.y=target.y;r.direction=target.dx<0?'left':target.dx>0?'right':target.dy<0?'up':'down';r.walkUntil=now+300;moved=true}
  }return moved}
-function wallAt(x,y,material){const v=project.grid?.[y]?.[x];return isWallTile(v)&&(material===undefined||v===material);}
-function wallConnectionMask(x,y){const material=project.grid?.[y]?.[x];return {up:wallAt(x,y-1,material),right:wallAt(x+1,y,material),down:wallAt(x,y+1,material),left:wallAt(x-1,y,material)}}
+function wallAt(x,y,material){const v=currentGridTileAt(x,y);return isWallTile(v)&&(material===undefined||v===material);}
+function wallConnectionMask(x,y){const material=currentGridTileAt(x,y);return {up:wallAt(x,y-1,material),right:wallAt(x+1,y,material),down:wallAt(x,y+1,material),left:wallAt(x-1,y,material)}}
 function getDoorOrientation(o){
   const n=wallConnectionMask(o.x,o.y);
   const horizontal=(n.left?1:0)+(n.right?1:0),vertical=(n.up?1:0)+(n.down?1:0);
@@ -3279,7 +3596,7 @@ function renderMap(){
   if(mode==='edit')renderSettingsObjectList();
   if(!project||!ctx)return;
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  for(let y=0;y<project.h;y++)for(let x=0;x<project.w;x++)drawFloor(x,y,project.grid[y][x]||'floor');
+  for(let y=0;y<project.h;y++)for(let x=0;x<project.w;x++)drawFloor(x,y,currentGridTileAt(x,y)||'floor');
   drawWallFaceShadows();drawLavaGlow();
   // Warm ceiling light pools and subtle vignette.
   for(const p of [{x:4,y:5},{x:10,y:5}]){
@@ -3290,8 +3607,8 @@ function renderMap(){
   drawWallMountWarnings();
   if(mode==='edit'){
     const sx=project.start.x*TILE+24,sy=project.start.y*TILE+24;
-    ctx.save();const appearance=project.playerSprite||{};if((appearance.spriteStyle||'player')!=='ghost'){ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(sx,sy+19,12,4,0,0,Math.PI*2);ctx.fill()}
-    drawCharacterSprite(project.start.x*TILE,project.start.y*TILE,appearance.direction||'down',false,appearance.palette||{},appearance.spriteStyle||'player',appearance.gender||'neutral',appearance.ageGroup||'adult');
+    ctx.save();const appearance=project.playerSprite||{};
+    drawCharacterSprite(project.start.x*TILE,project.start.y*TILE,appearance.direction||'down',false,{},appearance.spriteStyle||'asset-000');
     ctx.strokeStyle='#f2c66d';ctx.lineWidth=2;ctx.setLineDash([3,2]);ctx.strokeRect(project.start.x*TILE+1,project.start.y*TILE+1,TILE-2,TILE-2);ctx.setLineDash([]);
     ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#fff0c7';ctx.font='bold 10px sans-serif';ctx.fillText('START',sx+14,sy-12);ctx.restore();
   }
@@ -3310,7 +3627,7 @@ function applyEditorSnapshot(snapshot){project=clone(snapshot);ensureMaps();sele
 function setSelectionMode(){selectionMode=true;placing=false;placingStart=false;eraseMode=false;$('selectTool').classList.add('active');$('paintTool').classList.remove('active');$('startPointTool').classList.remove('active');$('eraseTool').classList.remove('active');document.querySelectorAll('.tool[data-object],.tile-choice').forEach(b=>b.classList.remove('active'));}
 function setStartPlacement(enabled){selectionMode=false;placingStart=enabled;placing=false;eraseMode=false;$('selectTool').classList.remove('active');$('startPointTool').classList.toggle('active',enabled);$('paintTool').classList.toggle('active',!enabled);$('eraseTool').classList.remove('active');document.querySelectorAll('.tool[data-object],.tile-choice').forEach(b=>b.classList.remove('active'));if(enabled)toast('맵에서 시작 위치를 놓을 칸을 클릭하세요. 다시 눌러 배치 모드를 끝냅니다.');}
 function setTileTool(tile){selectionMode=false;selectedTile=tile;placing=false;placingStart=false;eraseMode=false;$('selectTool').classList.remove('active');$('startPointTool').classList.remove('active');document.querySelectorAll('.tile-choice').forEach(b=>b.classList.toggle('active',b.dataset.tile===tile));document.querySelectorAll('.tool[data-object]').forEach(b=>b.classList.remove('active'));$('paintTool').classList.add('active');$('eraseTool').classList.remove('active');}
-function setObjectTool(kind){selectionMode=false;placeKind=kind;placing=true;placingStart=false;eraseMode=false;$('selectTool').classList.remove('active');$('startPointTool').classList.remove('active');document.querySelectorAll('.tool[data-object]').forEach(b=>b.classList.toggle('active',b.dataset.object===kind));document.querySelectorAll('.tile-choice').forEach(b=>b.classList.remove('active'));$('paintTool').classList.remove('active');$('eraseTool').classList.remove('active');}
+function setObjectTool(kind,variant='default',placementName=''){selectionMode=false;placeKind=kind;placeVariant=variant||'default';placeNameOverride=placementName||'';placing=true;placingStart=false;eraseMode=false;$('selectTool').classList.remove('active');$('startPointTool').classList.remove('active');document.querySelectorAll('.tool[data-object]').forEach(b=>b.classList.toggle('active',b.dataset.object===kind&&(b.dataset.variant||'default')===placeVariant));document.querySelectorAll('.tile-choice').forEach(b=>b.classList.remove('active'));$('paintTool').classList.remove('active');$('eraseTool').classList.remove('active');}
 function doorWallCell(x,y){
   return x>=0&&y>=0&&x<project.w&&y<project.h?{x,y}:null;
 }
@@ -3345,8 +3662,8 @@ function handleEditorCell(cell){
     if(hit){toast('이미 오브젝트가 있는 칸입니다. 선택 모드에서 편집하세요.');return}
     pushUndo();
     const id='o'+Date.now();
-    const actualKind=placeKind;const base={id,kind:actualKind,name:({bookcase:'새 책장',desk:'새 책상',painting:'새 액자',window:'새 창문',bed:'새 침대',sofa:'새 소파',table:'새 원탁',fireplace:'새 벽난로',mirror:'새 거울',signpost:'새 표지판',well:'새 우물',campfire:'새 모닥불',rock:'새 바위',bush:'새 덤불',mailbox:'새 우체통',tombstone:'새 묘비',chest:'새 보관함',door:'새 문',npc:'새 인물',lamp:'새 램프',plant:'새 화분',statue:'새 석상',crate:'새 나무 상자',chair:'새 의자',blackboard:'새 칠판',tree:'새 나무',bench:'새 벤치',fountain:'새 분수',flower:'새 꽃밭',wardrobe:'새 옷장',vase:'새 꽃병',clock:'새 벽시계'})[placeKind]||'새 오브젝트',x:placeCell.x,y:placeCell.y,type:placeKind==='chest'?'chest':placeKind==='door'?'door':placeKind==='npc'?'npc':'clue',description:placeKind==='door'?'':'이 오브젝트를 조사했을 때 표시할 내용을 입력하세요.',solid:!['painting','window','mirror','flower','clock'].includes(placeKind),code:placeKind==='chest'?'1234':'',reward:placeKind==='chest'?'열쇠':'',direction:'down',spriteStyle:'asset-000',walkAnimation:false,moveMode:'static',moveRadius:3,patrolPath:[],patrolStyle:'loop',found:false};
-    project.objects.push(base);selectedObjectId=id;renderInspector();renderMap();toast('오브젝트를 배치했습니다. 속성을 편집하세요.');return;
+    const actualKind=placeKind;const base={id,kind:actualKind,name:(placeNameOverride||({bookcase:'새 책장',desk:'새 책상',painting:'새 액자',window:'새 창문',bed:'새 침대',sofa:'새 소파',table:'새 원탁',fireplace:'새 벽난로',mirror:'새 거울',signpost:'새 표지판',well:'새 우물',campfire:'새 모닥불',rock:'새 바위',bush:'새 덤불',mailbox:'새 우체통',tombstone:'새 묘비',safe:'새 금고',lever:'새 레버',keypad:'새 키패드',radio:'새 라디오',globe:'새 지구본',piano:'새 피아노',crystal:'새 수정구',armor:'새 갑옷',altar:'새 제단',coffin:'새 관',tent:'새 텐트',haystack:'새 건초더미',scarecrow:'새 허수아비',log:'새 통나무',stump:'새 그루터기',mushroom:'새 버섯',woodpile:'새 장작더미',bookpile:'새 책 더미',lectern:'새 독서대',flag:'새 깃발',chest:'새 보관함',door:'새 문',npc:'새 인물',lamp:'새 램프',plant:'새 화분',statue:'새 석상',crate:'새 나무 상자',chair:'새 의자',blackboard:'새 칠판',tree:'새 나무',bench:'새 벤치',fountain:'새 분수',flower:'새 꽃밭',wardrobe:'새 옷장',vase:'새 꽃병',clock:'새 벽시계'})[placeKind]||'새 오브젝트'),x:placeCell.x,y:placeCell.y,type:(placeKind==='chest'||placeKind==='safe')?'chest':placeKind==='door'?'door':placeKind==='npc'?'npc':'clue',description:placeKind==='door'?'':'이 오브젝트를 조사했을 때 표시할 내용을 입력하세요.',solid:!['painting','window','mirror','flower','clock','keypad','flag'].includes(placeKind),code:(placeKind==='chest'||placeKind==='safe')?'1234':'',reward:(placeKind==='chest'||placeKind==='safe')?'열쇠':'',direction:'down',spriteStyle:actualKind==='npc'?`asset-${String(Math.floor(Math.random()*40)).padStart(3,'0')}`:'asset-000',walkAnimation:false,moveMode:'static',moveRadius:3,patrolPath:[],patrolStyle:'loop',found:false};
+    if(placeVariant!=='default')base.variant=placeVariant;project.objects.push(base);selectedObjectId=id;renderInspector();renderMap();toast('오브젝트를 배치했습니다. 속성을 편집하세요.');return;
   }
   if(hit&&eraseMode){pushUndo();project.objects=project.objects.filter(o=>o.id!==hit.id);selectedObjectId=null;renderInspector();renderMap();toast('오브젝트를 삭제했습니다.');return}
   pushUndo();
@@ -3393,12 +3710,17 @@ canvas.addEventListener('pointerup',endEditorPointer);
 canvas.addEventListener('pointercancel',endEditorPointer);
 
 let inspectorUndoSnapshot=null,inspectorEditDirty=false,objectClipboard=null;
-function isInspectorInput(el){return !!el?.matches?.('#objName,#objVariant,#objShowName,#objType,#objComplete,#objRequiredItem,#objEntrance,#objCode,#objReward,#objSolid,#objMapLink,#objDoorMode,#objDoorDirection,#objDoorState,#npcDirection,#npcSpriteStyle,#npcWalkAnimation,#npcMoveMode,#npcMoveRadius,#npcPatrolStyle,#playerSpriteStyle,#playerDirection,[data-dialog-page],[data-branch-field],[data-branch-message-page],[data-outcome-field]')}
+function isInspectorInput(el){return !!el?.matches?.('#objName,#objVariant,#objShowName,#objType,#objComplete,#objRequiredItem,#objEntrance,#objCode,#objReward,#objSolid,#objMapLink,#objDoorMode,#objDoorDirection,#objDoorState,#npcDirection,#npcSpriteStyle,#npcWalkAnimation,#npcMoveMode,#npcMoveRadius,#npcPatrolStyle,#playerSpriteStyle,#playerDirection,#leverInitialState,#leverOneWay,#leverOnMessage,#leverOffMessage,[data-dialog-page],[data-branch-field],[data-branch-message-page],[data-outcome-field]')}
 function finishInspectorEdit(){if(inspectorEditDirty&&inspectorUndoSnapshot){undoStack.push(inspectorUndoSnapshot);if(undoStack.length>50)undoStack.shift();redoStack=[]}inspectorUndoSnapshot=null;inspectorEditDirty=false}
 function applyInspectorObjectValues(){
   if(selectedObjectId==='__player__'){const old=project.playerSprite||{};project.playerSprite={...old,spriteStyle:$('playerSpriteStyle').value,direction:$('playerDirection').value};delete project.playerSprite.gender;delete project.playerSprite.ageGroup;renderMap();return}
   const current=project.objects.find(x=>x.id===selectedObjectId);if(!current)return;
   current.name=$('objName').value.trim();if($('objVariant')){const vv=$('objVariant').value;if(vv==='default')delete current.variant;else current.variant=vv}if($('objShowName').checked)current.showName=true;else delete current.showName;current.type=$('objType').value;current.completeOnInteract=$('objComplete').checked;
+  if(current.kind==='lever'){
+    current.initialOn=$('leverInitialState')?.value==='on';
+    current.oneWay=$('leverOneWay')?.checked===true;
+    current.onMessage=$('leverOnMessage')?.value||'';current.offMessage=$('leverOffMessage')?.value||'';
+  }
   current.dialogPages=Array.from($('dialogPageEditor').querySelectorAll('[data-dialog-page]')).map(input=>input.value);current.description=current.dialogPages.join('\n');
   if(current.type==='door'){
     const es0=$('objEntrance').value;current.requiredItem=$('objRequiredItem').value.trim();
@@ -3409,13 +3731,13 @@ function applyInspectorObjectValues(){
   current.code=$('objCode').value.trim();current.reward=$('objReward').value.trim();current.solid=$('objSolid').checked;current.mapLinkId=current.type==='door'&&$('objDoorMode').value!=='map'?null:($('objMapLink').value||null);
   current.branches=Array.from($('branchList').querySelectorAll('.branch-row')).map(row=>{const messagePages=Array.from(row.querySelectorAll('[data-branch-message-page]')).map(input=>input.value);return {condition:row.querySelector('[data-branch-field="condition"]').value,value:row.querySelector('[data-branch-field="value"]').value.trim(),message:messagePages.join('\n'),messagePages,outcomes:Array.from(row.querySelectorAll('.branch-outcome')).map(outcome=>({action:outcome.querySelector('[data-outcome-field="action"]').value,reward:outcome.querySelector('[data-outcome-field="reward"]').value.trim(),newName:outcome.querySelector('[data-outcome-field="newName"]').value.trim()}))}});
   if(current.kind==='npc'||current.type==='npc'){current.direction=$('npcDirection').value;current.spriteStyle=$('npcSpriteStyle').value;delete current.gender;delete current.ageGroup;current.walkAnimation=$('npcWalkAnimation').checked;current.moveMode=$('npcMoveMode').value;current.moveRadius=clampInt($('npcMoveRadius').value,1,12);current.patrolStyle=$('npcPatrolStyle').value}
-  current.kind=current.type==='chest'?'chest':current.type==='door'?'door':current.type==='npc'?'npc':current.kind;
+  current.kind=(current.type==='chest'&&current.kind!=='safe')?'chest':current.type==='door'?'door':current.type==='npc'?'npc':current.kind;
   renderMap();renderIncomingEntrances();
 }
 function bindInspectorAutoApply(wrap){
   if(wrap.dataset.autoApplyBound)return;wrap.dataset.autoApplyBound='true';
   wrap.addEventListener('focusin',e=>{if(isInspectorInput(e.target)){inspectorUndoSnapshot=editorSnapshot();inspectorEditDirty=false}});
-  const update=e=>{if(!isInspectorInput(e.target))return;applyInspectorObjectValues();inspectorEditDirty=true;if(e.target.matches('[data-branch-field],[data-outcome-field]'))syncBranchEditorUI(wrap)};
+  const update=e=>{if(!isInspectorInput(e.target))return;if(e.target.matches('[data-branch-field="condition"]')){const value=e.target.closest('.branch-row')?.querySelector('[data-branch-field="value"]');if(value)value.value=''}applyInspectorObjectValues();inspectorEditDirty=true;if(e.target.matches('[data-branch-field],[data-outcome-field]'))syncBranchEditorUI(wrap)};
   wrap.addEventListener('input',update);wrap.addEventListener('change',update);
   wrap.addEventListener('focusout',e=>{if(isInspectorInput(e.target))finishInspectorEdit()});
 }
@@ -3424,17 +3746,21 @@ function renderObjectDialoguePages(o){return objectDialoguePages(o).map((page,i)
 function branchMessagePages(b){return Array.isArray(b.messagePages)&&b.messagePages.length?b.messagePages:[safeText(b.message)]}
 function renderBranchMessagePages(b){const pages=branchMessagePages(b);return `<div class="branch-message-pages">${pages.map((page,i)=>`<div class="dialog-edit-page"><div class="branch-row-head"><span>페이지 ${i+1}</span><button class="btn danger" type="button" data-delete-branch-message-page="${i}" ${pages.length<=1?'disabled':''}>삭제</button></div><textarea data-branch-message-page="${i}" placeholder="비워 두면 기본 조사 문구를 보여줍니다">${escapeHtml(page)}</textarea></div>`).join('')}</div><button class="btn" type="button" data-add-branch-message-page>＋ 페이지 추가</button>`}
 function renderBranchRows(o){
+  saveActiveMap();
   const branches=Array.isArray(o.branches)?o.branches:[];
   if(!branches.length)return '<div class="branch-note">분기를 추가하지 않으면 기존 오브젝트 동작을 사용합니다.</div>';
   return branches.map((b,i)=>{
     const canSolvePuzzle=o.type==='chest'||o.kind==='chest';let condition=b.condition||'always';if(condition==='puzzleSolved'&&!canSolvePuzzle)condition='always';
+    const leverOptions=(project.maps||[]).flatMap(map=>(map.objects||[]).filter(v=>v.kind==='lever').map(v=>({value:leverObjectKey(map.id,v.id),label:`${map.name||'맵'} · ${v.name||'레버'}`})));
+    const leverCondition=condition==='leverOn'||condition==='leverOff';
+    const valueOptions=leverOptions.map(v=>`<option value="${escapeAttr(v.value)}" ${b.value===v.value?'selected':''}>${escapeHtml(v.label)}</option>`).join('');
     const outcomes=Array.isArray(b.outcomes)?b.outcomes:(b.action?[{action:b.action,reward:b.reward,newName:b.newName}]:[{action:'dialog'}]);
     const firstAlways=branches.findIndex(x=>(x.condition||'always')==='always'),shadowed=firstAlways>=0&&i>firstAlways,blocksSystem=(condition==='always')&&(o.type==='door'||o.type==='chest'||o.kind==='chest');
     const warn=shadowed?'<div class="branch-note">위의 "그 외 모든 경우" 분기가 먼저 실행되므로 이 분기는 실행되지 않습니다.</div>':blocksSystem?'<div class="branch-note">이 분기가 항상 실행되어 문 잠금, 맵 이동, 암호 입력 같은 기본 동작은 실행되지 않습니다.</div>':'';
-    return `<div class="branch-row" data-branch-index="${i}"><div class="branch-row-head"><span>분기 ${i+1}</span><button class="btn" type="button" data-move-branch="${i}:-1" ${i===0?'disabled':''} title="위로">↑</button><button class="btn" type="button" data-move-branch="${i}:1" ${i===branches.length-1?'disabled':''} title="아래로">↓</button><button class="btn danger" type="button" data-delete-branch="${i}">삭제</button></div>${warn}<div class="field"><label>조건</label><select data-branch-field="condition"><option value="hasItem" ${condition==='hasItem'?'selected':''}>아이템을 가지고 있음</option><option value="missingItem" ${condition==='missingItem'?'selected':''}>아이템을 가지고 있지 않음</option><option value="clueCount" ${condition==='clueCount'?'selected':''}>단서를 일정 개수 이상 찾음</option>${canSolvePuzzle?`<option value="puzzleSolved" ${condition==='puzzleSolved'?'selected':''}>이 오브젝트의 암호가 풀림</option>`:''}<option value="always" ${condition==='always'?'selected':''}>그 외 모든 경우</option></select></div><div class="field branch-value-field"><label data-branch-value-label>조건 값</label><input data-branch-field="value" value="${escapeAttr(b.value||'')}" placeholder="예: 황동 열쇠"></div><div class="field branch-outcomes"><label>실행할 결과</label>${outcomes.map((result,j)=>`<div class="branch-outcome" data-outcome-index="${j}"><div class="branch-row-head"><span>결과 ${j+1}</span><button class="btn danger" type="button" data-delete-outcome="${j}" ${outcomes.length<=1?'disabled':''}>삭제</button></div><div class="field"><select data-outcome-field="action"><option value="dialog" ${(!result.action||result.action==='dialog')?'selected':''}>대사 / 안내 표시</option><option value="giveItem" ${result.action==='giveItem'?'selected':''}>아이템 지급</option><option value="setName" ${result.action==='setName'?'selected':''}>오브젝트 표시 이름 변경</option><option value="complete" ${result.action==='complete'?'selected':''}>게임 완료</option><option value="fail" ${result.action==='fail'?'selected':''}>게임 실패</option></select></div><div class="field outcome-name-field"><label>변경할 표시 이름</label><input data-outcome-field="newName" value="${escapeAttr(result.newName||'')}" placeholder="예: 잠금 해제된 문"></div><div class="field outcome-reward-field"><label>지급할 아이템 이름</label><input data-outcome-field="reward" value="${escapeAttr(result.reward||'')}" placeholder="예: 교실 열쇠"></div></div>`).join('')}<button class="btn" type="button" data-add-outcome>＋ 결과 추가</button></div><div class="field branch-message-field"><label>조건이 맞을 때 표시할 내용</label>${renderBranchMessagePages(b)}</div></div>`
+    return `<div class="branch-row" data-branch-index="${i}"><div class="branch-row-head"><span>분기 ${i+1}</span><button class="btn" type="button" data-move-branch="${i}:-1" ${i===0?'disabled':''} title="위로">↑</button><button class="btn" type="button" data-move-branch="${i}:1" ${i===branches.length-1?'disabled':''} title="아래로">↓</button><button class="btn danger" type="button" data-delete-branch="${i}">삭제</button></div>${warn}<div class="field"><label>조건</label><select data-branch-field="condition"><option value="hasItem" ${condition==='hasItem'?'selected':''}>아이템을 가지고 있음</option><option value="missingItem" ${condition==='missingItem'?'selected':''}>아이템을 가지고 있지 않음</option><option value="clueCount" ${condition==='clueCount'?'selected':''}>단서를 일정 개수 이상 찾음</option>${canSolvePuzzle?`<option value="puzzleSolved" ${condition==='puzzleSolved'?'selected':''}>이 오브젝트의 암호가 풀림</option>`:''}<option value="leverOn" ${condition==='leverOn'?'selected':''}>특정 레버가 ON 상태</option><option value="leverOff" ${condition==='leverOff'?'selected':''}>특정 레버가 OFF 상태</option><option value="always" ${condition==='always'?'selected':''}>그 외 모든 경우</option></select></div><div class="field branch-value-field"><label data-branch-value-label>조건 값</label>${leverCondition?`<select data-branch-field="value"><option value="">레버 선택</option>${valueOptions}</select>`:`<input data-branch-field="value" value="${escapeAttr(b.value||'')}" placeholder="예: 황동 열쇠">`}</div><div class="field branch-outcomes"><label>실행할 결과</label>${outcomes.map((result,j)=>`<div class="branch-outcome" data-outcome-index="${j}"><div class="branch-row-head"><span>결과 ${j+1}</span><button class="btn danger" type="button" data-delete-outcome="${j}" ${outcomes.length<=1?'disabled':''}>삭제</button></div><div class="field"><select data-outcome-field="action"><option value="dialog" ${(!result.action||result.action==='dialog')?'selected':''}>대사 / 안내 표시</option><option value="giveItem" ${result.action==='giveItem'?'selected':''}>아이템 지급</option><option value="setName" ${result.action==='setName'?'selected':''}>오브젝트 표시 이름 변경</option><option value="complete" ${result.action==='complete'?'selected':''}>게임 완료</option><option value="fail" ${result.action==='fail'?'selected':''}>게임 실패</option></select></div><div class="field outcome-name-field"><label>변경할 표시 이름</label><input data-outcome-field="newName" value="${escapeAttr(result.newName||'')}" placeholder="예: 잠금 해제된 문"></div><div class="field outcome-reward-field"><label>지급할 아이템 이름</label><input data-outcome-field="reward" value="${escapeAttr(result.reward||'')}" placeholder="예: 교실 열쇠"></div></div>`).join('')}<button class="btn" type="button" data-add-outcome>＋ 결과 추가</button></div><div class="field branch-message-field"><label>조건이 맞을 때 표시할 내용</label>${renderBranchMessagePages(b)}</div></div>`
   }).join('');
 }
-function syncBranchEditorUI(wrap){wrap.querySelectorAll('.branch-row').forEach(row=>{const condition=row.querySelector('[data-branch-field="condition"]').value,valueWrap=row.querySelector('.branch-value-field'),value=row.querySelector('[data-branch-field="value"]'),label=row.querySelector('[data-branch-value-label]');valueWrap.style.display=['hasItem','missingItem','clueCount'].includes(condition)?'':'none';value.type=condition==='clueCount'?'number':'text';value.min='0';value.placeholder=condition==='clueCount'?'예: 3':'예: 황동 열쇠';label.textContent=condition==='clueCount'?'필요 단서 수':'아이템 이름';let needsMessage=false;row.querySelectorAll('.branch-outcome').forEach(outcome=>{const action=outcome.querySelector('[data-outcome-field="action"]').value;outcome.querySelector('.outcome-name-field').style.display=action==='setName'?'':'none';outcome.querySelector('.outcome-reward-field').style.display=action==='giveItem'?'':'none';if(action==='dialog'||action==='giveItem'||action==='complete'||action==='fail')needsMessage=true});row.querySelector('.branch-message-field').style.display=needsMessage?'':'none'})}
+function syncBranchEditorUI(wrap){wrap.querySelectorAll('.branch-row').forEach(row=>{const condition=row.querySelector('[data-branch-field="condition"]').value,valueWrap=row.querySelector('.branch-value-field'),label=row.querySelector('[data-branch-value-label]'),needsValue=['hasItem','missingItem','clueCount','leverOn','leverOff'].includes(condition),isLeverCondition=condition==='leverOn'||condition==='leverOff';let value=row.querySelector('[data-branch-field="value"]');valueWrap.style.display=needsValue?'':'none';if(isLeverCondition&&value?.tagName!=='SELECT'){value?.remove();value=document.createElement('select');value.dataset.branchField='value';value.innerHTML='<option value="">레버 선택</option>'+(project.maps||[]).flatMap(map=>(map.objects||[]).filter(v=>v.kind==='lever').map(v=>`<option value="${escapeAttr(leverObjectKey(map.id,v.id))}">${escapeHtml(map.name||'맵')} · ${escapeHtml(v.name||'레버')}</option>`)).join('');valueWrap.appendChild(value)}else if(!isLeverCondition&&value?.tagName!=='INPUT'){const previous=value?.value||'';value?.remove();value=document.createElement('input');value.dataset.branchField='value';value.value=previous;valueWrap.appendChild(value)}if(value?.tagName==='INPUT'){value.type=condition==='clueCount'?'number':'text';value.min='0';value.placeholder=condition==='clueCount'?'예: 3':'예: 황동 열쇠'}label.textContent=condition==='clueCount'?'필요 단서 수':isLeverCondition?'판정할 레버':'아이템 이름';let needsMessage=false;row.querySelectorAll('.branch-outcome').forEach(outcome=>{const action=outcome.querySelector('[data-outcome-field="action"]').value;outcome.querySelector('.outcome-name-field').style.display=action==='setName'?'':'none';outcome.querySelector('.outcome-reward-field').style.display=action==='giveItem'?'':'none';if(action==='dialog'||action==='giveItem'||action==='complete'||action==='fail')needsMessage=true});row.querySelector('.branch-message-field').style.display=needsMessage?'':'none'})}
 
 function objectVariantField(o){const list=OBJ_ART.variantsOf(o.kind);if(list.length<2)return '';return `<div class="field"><label>모양</label><select id="objVariant">${list.map(v=>`<option value="${escapeAttr(v.id)}" ${(o.variant||'default')===v.id?'selected':''}>${escapeHtml(v.label)}</option>`).join('')}</select></div>`}
 function renderInspectorInner(){
@@ -3448,6 +3774,7 @@ function renderInspectorInner(){
       <div class="field"><label>오브젝트 이름</label><input id="objName" value="${escapeAttr(o.name)}"></div>
       ${objectVariantField(o)}
       <div class="field"><label><input id="objShowName" type="checkbox" ${o.showName?'checked':''} style="width:auto;vertical-align:middle"> 화면에 이름 표시</label></div>
+      ${o.kind==='lever'?`<div class="field" id="leverSettingsField"><label>초기 상태</label><select id="leverInitialState"><option value="off">OFF (꺼짐)</option><option value="on">ON (켜짐)</option></select><label style="margin-top:8px"><input id="leverOneWay" type="checkbox" ${o.oneWay?'checked':''} style="width:auto;vertical-align:middle"> 한 번 작동하면 다시 끌 수 없음</label><label style="margin-top:8px">ON 안내 문구</label><textarea id="leverOnMessage" placeholder="레버를 당기자 장치가 작동했다.">${escapeHtml(o.onMessage??'레버를 당기자 장치가 작동했다.')}</textarea><label>OFF 안내 문구</label><textarea id="leverOffMessage" placeholder="레버를 원래 위치로 되돌렸다.">${escapeHtml(o.offMessage??'레버를 원래 위치로 되돌렸다.')}</textarea></div>`:''}
       <div class="field"><label>이벤트 유형</label><select id="objType"><option value="clue">단서 조사</option><option value="chest">암호 상자</option><option value="door">잠긴 문 / 출구</option><option value="npc">인물 대화</option><option value="complete">게임 완료</option></select></div>
       <div class="field" id="completeField"><label><input id="objComplete" type="checkbox" ${o.completeOnInteract||o.type==="complete"?"checked":""} style="width:auto;vertical-align:middle"> 조사 성공 시 게임 완료 처리</label></div>
       <div class="field" id="requiredItemField" style="${o.type==="door"?"":"display:none"}"><label>필요 아이템 (문 잠금 해제)</label><input id="objRequiredItem" value="${escapeAttr(o.requiredItem||'')}" placeholder="예: 황동 열쇠 (맵 끝 이동 칸은 비우면 잠금 없음)"></div>
@@ -3467,11 +3794,13 @@ function renderInspectorInner(){
   bindInspectorAutoApply(wrap);
   syncBranchEditorUI(wrap);
   $('objType').value=o.type||'clue';$('objEntrance').value=o.entranceStyle||'auto';if($('expandEdgeBtn'))$('expandEdgeBtn').onclick=()=>expandEdgeLine(o.id);
+  if($('leverInitialState'))$('leverInitialState').value=o.initialOn===true?'on':'off';
   $('npcDirection').value=o.direction||'down';
   $('npcSpriteStyle').value=/^asset-\d{3}$/.test(o.spriteStyle||'')?o.spriteStyle:'asset-000';
   $('npcMoveMode').value=o.moveMode||'static';$('npcPatrolStyle').value=o.patrolStyle||'loop';
   const syncInspectorFields=()=>{
-    const type=$('objType').value,isDoor=type==='door',isChest=type==='chest';
+    const type=$('objType').value,isDoor=type==='door',isChest=type==='chest',isLever=o.kind==='lever';
+    if(isLever){$('objType').closest('.field').style.display='none';$('completeField').style.display='none';$('dialogPageEditor').closest('.field').style.display='none';$('branchList').closest('.field').style.display='none';$('codeField').style.display='none';$('rewardField').style.display='none';$('entranceField').style.display='none';$('doorModeField').style.display='none';$('mapLinkField').style.display='none';$('sameMapDoorSettings').style.display='none';$('npcMotionField').style.display='none';$('inspectorNote').textContent='레버를 조사하면 ON/OFF 상태가 전환됩니다. 다른 오브젝트의 조건별 분기에서 이 레버의 상태를 판정할 수 있습니다.';return}
     wrap.querySelectorAll('[data-branch-field="condition"]').forEach(select=>{let option=select.querySelector('option[value="puzzleSolved"]');if(isChest&&!option){option=document.createElement('option');option.value='puzzleSolved';option.textContent='이 오브젝트의 암호가 풀림';select.insertBefore(option,select.querySelector('option[value="always"]'))}else if(!isChest&&option){if(select.value==='puzzleSolved')select.value='always';option.remove()}});
     $('completeField').style.display=['clue','npc','door','chest'].includes(type)?'':'none';
     $('requiredItemField').style.display=isDoor?'':'none';$('entranceField').style.display=isDoor?'':'none';
@@ -3486,6 +3815,7 @@ function renderInspectorInner(){
   };
   $('objType').onchange=()=>{syncInspectorFields();applyInspectorObjectValues()};$('objDoorMode').onchange=()=>{syncInspectorFields();applyInspectorObjectValues()};$('npcMoveMode').onchange=()=>{syncInspectorFields();applyInspectorObjectValues()};syncInspectorFields();
   $('patrolEditBtn').onclick=()=>{patrolEditObjectId=patrolEditObjectId===o.id?null:o.id;setSelectionMode();renderInspector();renderMap();if(patrolEditObjectId)toast('맵을 클릭해 순찰 지점을 차례로 추가하세요.')};$('patrolClearBtn').onclick=()=>{pushUndo();o.patrolPath=[];patrolEditObjectId=null;renderInspector();renderMap();toast('순찰 경로를 지웠습니다.')};
+
   $('addEventBranch').onclick=()=>{finishInspectorEdit();pushUndo();o.branches=Array.isArray(o.branches)?o.branches:[];o.branches.push({condition:'always',value:'',message:'',outcomes:[{action:'dialog',reward:'',newName:''}]});renderInspector();renderMap()};
   wrap.querySelectorAll('[data-move-branch]').forEach(btn=>btn.onclick=()=>{finishInspectorEdit();const [i,d]=btn.dataset.moveBranch.split(':').map(Number),arr=o.branches||[],j=i+d;if(j<0||j>=arr.length)return;pushUndo();[arr[i],arr[j]]=[arr[j],arr[i]];renderInspector();renderMap()});
   wrap.querySelectorAll('[data-delete-branch]').forEach(btn=>btn.onclick=()=>{finishInspectorEdit();pushUndo();o.branches=(o.branches||[]).filter((_,i)=>i!==Number(btn.dataset.deleteBranch));renderInspector();renderMap()});
@@ -3561,7 +3891,7 @@ function findLinkedEntrance(destination,sourceMapId,fromDoor){
 function faceDoorFromArrival(destination,arrival){const door=destination.objects.find(o=>o.id===arrival.doorId);if(!door)return'down';const toward=door.x<arrival.x?'left':door.x>arrival.x?'right':door.y<arrival.y?'up':'down';return door.entranceStyle==='edge'?{left:'right',right:'left',up:'down',down:'up'}[toward]:toward}
 function findMapArrival(destination,sourceMapId,fromDoor){
   const entry=findLinkedEntrance(destination,sourceMapId,fromDoor);
-  const canStand=(x,y)=>x>0&&y>0&&x<destination.w-1&&y<destination.h-1&&!isBlockingTile(destination.grid?.[y]?.[x])&&!destination.objects.some(o=>o.x===x&&o.y===y&&o.solid);
+  const canStand=(x,y)=>x>0&&y>0&&x<destination.w-1&&y<destination.h-1&&!isBlockingTile(getGridTileAt(destination.id,x,y))&&!destination.objects.some(o=>o.x===x&&o.y===y&&o.solid);
   if(entry){
     let dirs=[[0,-1],[1,0],[0,1],[-1,0]];
     if(entry.x===0)dirs=[[1,0],[0,-1],[0,1],[-1,0]];else if(entry.x===destination.w-1)dirs=[[-1,0],[0,-1],[0,1],[1,0]];else if(entry.y===0)dirs=[[0,1],[-1,0],[1,0],[0,-1]];else if(entry.y===destination.h-1)dirs=[[0,-1],[-1,0],[1,0],[0,1]];
@@ -3643,6 +3973,7 @@ function renderAll(){
 }
 function updateCanvasTag(){const mapNo=Math.max(1,project.maps.findIndex(m=>m.id===project.currentMapId)+1),mapName=project.mapName||project.maps.find(m=>m.id===project.currentMapId)?.name||'현재 맵';$('canvasTag').textContent=window.__ESCAPE_STANDALONE&&mode==='play'?mapName:`MAP ${String(mapNo).padStart(2,'0')} / ${mode==='edit'?'EDIT':'PLAY'}`}
 function setMode(next){
+  if(next==='edit')clearLeverRuntime();
   mode=next;if(mode==='play')setStartPlacement(false);document.body.classList.toggle('play-mode',mode==='play');
   $('editModeBtn').classList.toggle('active',mode==='edit');$('playModeBtn').classList.toggle('active',mode==='play');
   updateCanvasTag();
@@ -3660,7 +3991,7 @@ function resetGame(){
     project.grid=clone(first.grid);project.start=clone(first.start);project.objects=clone(first.objects);
     project.subtitle=first.subtitle;project.entryMessage=first.entryMessage||'';
   }
-  player={x:project.start.x,y:project.start.y,direction:project.playerSprite?.direction||'down',walkUntil:0};initNpcRuntime();inventory=[];journal=[];journalSeen=new Set();opened={};doorTransit=null;project.objects.filter(o=>(o.type==='door'||o.kind==='door')&&o.doorMode==='same'&&o.doorState==='initialOpen').forEach(o=>opened[o.id]=true);runtimeObjectNames={};elapsed=0;won=false;failed=false;clockStarted=false;activePuzzle=null;codeInput='';
+  player={x:project.start.x,y:project.start.y,direction:project.playerSprite?.direction||'down',walkUntil:0};initNpcRuntime();inventory=[];journal=[];journalSeen=new Set();opened={};doorTransit=null;project.objects.filter(o=>(o.type==='door'||o.kind==='door')&&o.doorMode==='same'&&o.doorState==='initialOpen').forEach(o=>opened[o.id]=true);initializeLeverRuntime();runtimeObjectNames={};elapsed=0;won=false;failed=false;clockStarted=false;activePuzzle=null;codeInput='';
   $('introText').innerHTML=escapeHtml(project.intro||'이 방을 탈출하라.').replace(/\n/g,'<br>');
   $('dialogOverlay').hidden=true;$('puzzleOverlay').hidden=true;$('winOverlay').hidden=true;$('failOverlay').hidden=true;
   renderGameSidebar();$('timerValue').textContent='00:00';renderMap();
@@ -3684,7 +4015,7 @@ function renderGameSidebar(){
 function isBlocked(x,y){
   if(x<0||y<0||x>=project.w||y>=project.h)return true;
   if(isBlockedTerrainAt(x,y))return true;
-  return project.objects.some(o=>{const p=objectCell(o);return p.x===x&&p.y===y&&o.solid&&((o.type==='chest'||o.kind==='chest')||!opened[o.id])});
+  return project.objects.some(o=>{const p=objectCell(o);return p.x===x&&p.y===y&&o.solid&&((o.type==='chest'||o.kind==='chest')||((o.kind==='door'||o.type==='door')?!isDoorOpen(o):!opened[o.id]))});
 }
 function sameMapDoorEntryAllowed(door,dx,dy){
   const direction=door.doorDirection||'both';
@@ -3701,11 +4032,11 @@ function move(dir){
   }
   if(project.objects.some(o=>{if(o.kind!=='door'||o.entranceStyle!=='edge')return false;const c=objectCell(o);return c.x===nx&&c.y===ny})){player.walkUntil=0;renderMap();interact();return}
   const enteringDoor=sameMapDoorAt(nx,ny);
-  if(enteringDoor&&opened[enteringDoor.id]&&!sameMapDoorEntryAllowed(enteringDoor,d[0],d[1])){player.walkUntil=0;renderMap();return;}
+  if(enteringDoor&&isDoorOpen(enteringDoor)&&!sameMapDoorEntryAllowed(enteringDoor,d[0],d[1])){player.walkUntil=0;renderMap();return;}
   if(!isBlocked(nx,ny)){
     const previousDoor=sameMapDoorAt(player.x,player.y);
     player.x=nx;player.y=ny;player.walkUntil=Date.now()+260;scheduleCharacterAnimation();
-    if(enteringDoor&&opened[enteringDoor.id]&&(enteringDoor.doorDirection||'both')!=='both')doorTransit={id:enteringDoor.id,exitX:nx+d[0],exitY:ny+d[1]};
+    if(enteringDoor&&isDoorOpen(enteringDoor)&&(enteringDoor.doorDirection||'both')!=='both')doorTransit={id:enteringDoor.id,exitX:nx+d[0],exitY:ny+d[1]};
     else if(doorTransit&&doorTransit.exitX===nx&&doorTransit.exitY===ny)doorTransit=null;
     if(previousDoor&&previousDoor.doorState==='autoClose'){opened[previousDoor.id]=false;doorTransit=null;}
   }else player.walkUntil=0;
@@ -3717,6 +4048,11 @@ function eventBranchMatches(branch,o){
   if(branch.condition==='missingItem')return !!value&&!inventory.includes(value);
   if(branch.condition==='clueCount')return journal.length>=Math.max(0,parseInt(value,10)||0);
   if(branch.condition==='puzzleSolved')return (o.type==='chest'||o.kind==='chest')&&!!opened[o.id];
+  if(branch.condition==='leverOn'||branch.condition==='leverOff'){
+    const parts=value.split('::'),mapId=parts.shift(),leverId=parts.join('::');
+    const map=project.maps.find(m=>m.id===mapId),lever=map?.objects?.find(v=>v.id===leverId&&v.kind==='lever');
+    if(!lever)return false;const on=leverStateOf(lever,mapId);return branch.condition==='leverOn'?on:!on;
+  }
   return branch.condition==='always';
 }
 function applyEndingTexts(){
@@ -3768,12 +4104,23 @@ function unlockDoor(o){
   if(o.completeOnInteract){finishObjectEvent(o);return true;}
   return true;
 }
+function activateLever(lever){
+  const mapId=project.currentMapId,current=leverStateOf(lever,mapId);
+  if(lever.oneWay&&current){const message=safeText(lever.onMessage||'').trim();if(message)showDialog(lever.name,message);return}
+  const next=lever.oneWay?true:!current;
+  setLeverState(mapId,lever,next);
+  renderMap();
+  const message=safeText(next?(lever.onMessage??'레버를 당기자 장치가 작동했다.'):(lever.offMessage??'레버를 원래 위치로 되돌렸다.')).trim();
+  if(message)showDialog(lever.name,message);
+  return true;
+}
 function interact(){
   if(mode!=='play'||!clockStarted||won||failed)return;
   const step={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[player.direction]||[0,1],frontX=player.x+step[0],frontY=player.y+step[1];
   const o=project.objects.find(item=>{const p=objectCell(item);return p.x===frontX&&p.y===frontY});if(!o)return;
   const completeEvent=o.completeOnInteract||o.type==='complete';
   const finishGame=(message)=>finishObjectEvent(o,message);
+  if(o.kind==='lever'){activateLever(o);return}
   const branch=(o.branches||[]).find(b=>eventBranchMatches(b,o));
   if(branch&&!(o.type==='door'&&safeText(o.code).trim())&&!(o.type==='door'&&o.doorMode==='same')){runObjectBranch(o,branch);return}
   if(o.type==='chest'){
@@ -3888,9 +4235,9 @@ function resetAllSettings(){
 function closeMapTemplateDialog(){$('mapTemplateDialog').hidden=true}
 function buildTemplateMap(template,id,number){
   const w=15,h=11;
-  const outdoor=['playground','park','village','forest','lakeside','manor','snowvillage'].includes(template),baseTile=template==='snowvillage'?'snow':'grass',grid=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>!outdoor&&(x===0||y===0||x===w-1||y===h-1)?'wall':outdoor?baseTile:'floor'));
+  const outdoor=['playground','park','village','forest','lakeside','manor','snowvillage','beach','farm'].includes(template),baseTile=template==='snowvillage'?'snow':'grass',grid=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>!outdoor&&(x===0||y===0||x===w-1||y===h-1)?'wall':outdoor?baseTile:'floor'));
   const objects=[];let objectNo=0;
-  const add=(kind,name,x,y,extra={})=>objects.push({id:`${id}_o${++objectNo}`,kind,name,x,y,type:kind==='npc'?'npc':'clue',description:extra.description||`${name}을(를) 살펴봤다.`,solid:kind!=='flower',direction:'down',spriteStyle:'asset-000',moveMode:'static',...extra});
+  const add=(kind,name,x,y,extra={})=>objects.push({id:`${id}_o${++objectNo}`,kind,name,x,y,type:kind==='npc'?'npc':'clue',description:extra.description||`${name}을(를) 살펴봤다.`,solid:kind!=='flower',direction:'down',spriteStyle:kind==='npc'?randomCharacterSpriteStyle():'asset-000',moveMode:'static',...extra});
   const put=(x0,y0,x1,y1,t)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(grid[y]&&grid[y][x]!==undefined)grid[y][x]=t};
   const one=(x,y,t)=>put(x,y,x,y,t);
   const door=(nm,x,y,extra={})=>add('door',nm,x,y,{type:'door',solid:true,requiredItem:'열쇠',description:`${nm}이다. 열쇠가 있어야 열 수 있다.`,...extra});
@@ -3899,7 +4246,7 @@ function buildTemplateMap(template,id,number){
   if(template==='classroom'){
     name='교실';subtitle='책상과 칠판이 놓인 교실';intro='교실을 살펴보고 원하는 이벤트와 단서를 추가하세요.';entryMessage='교실 안으로 들어왔다. 선생님과 교실을 살펴보자.';start={x:7,y:9};
     add('blackboard','교실 칠판',7,1,{solid:true,description:'수업 내용이 적힌 칠판이다.'});add('desk','교탁',7,2,{solid:true});
-    add('npc','선생님',7,3,{spriteStyle:'scientist',description:'교실을 둘러보며 단서를 찾아보라고 한다.'});
+    add('npc','선생님',7,3,{description:'교실을 둘러보며 단서를 찾아보라고 한다.'});
     for(const y of [5,7])for(const x of [3,6,9,12]){add('desk','학생 책상',x,y,{solid:true});add('chair','학생 의자',x,y+1,{solid:true})}
   }else if(template==='playground'){
     name='운동장';subtitle='학교 운동장';intro='운동장을 탐험하고 오브젝트를 배치하세요.';entryMessage='넓은 운동장에 도착했다.';start={x:7,y:9};
@@ -3962,13 +4309,58 @@ one(1,4,'wall_fence');one(2,4,'wall_fence');one(3,4,'wall_fence');one(4,4,'wall_
     [[6,5],[8,5],[6,8],[8,8]].forEach(([x,y])=>add('chair','열람 의자',x,y,{solid:true}));
     add('lamp','스탠드',10,3,{solid:false});add('plant','화분',1,1);add('plant','화분',13,1);add('npc','사서',10,9,{description:'필요한 자료가 있으면 서가 번호를 확인하라고 안내한다.'});
     put(6,1,9,1,'rug');put(6,9,9,9,'rug');
-  }else if(template==='archive'){
-    name='비밀 서고';subtitle='잠긴 자료실과 오래된 보관함';intro='비밀 서고의 기록과 보관함을 조사하세요. 잠긴 문과 암호 퍼즐을 연결해 볼 수 있습니다.';entryMessage='두꺼운 석재 벽으로 둘러싸인 비밀 서고다.';start={x:7,y:9};
-    for(let y=2;y<=7;y+=2){add('bookcase','고문헌 서가',2,y,{solid:true});add('bookcase','고문헌 서가',11,y,{solid:true});}
-    put(6,2,8,8,'marble');put(7,2,7,8,'rug');
-    add('desk','기록 보관대',5,3,{solid:true,description:'보관 기록에 숫자 네 개가 적혀 있다. 순서를 잘 살펴보자.'});
-    add('chest','암호 보관함',10,8,{type:'chest',solid:true,code:'1357',reward:'서고 열쇠',description:'오래된 숫자 자물쇠가 달린 보관함이다.'});
-    door('잠긴 서고 문',7,0,{requiredItem:'서고 열쇠'});add('lamp','벽 조명',4,8,{solid:false});add('lamp','벽 조명',10,3,{solid:false});add('crate','자료 상자',4,6,{solid:true});
+  }else if(template==='science'){
+    name='과학실';subtitle='실험대와 과학 교구가 놓인 과학실';intro='실험대와 과학 교구를 살펴보고 과학실에 숨겨진 단서를 찾아보세요.';entryMessage='실험 기구가 정리된 과학실에 들어섰다.';start={x:7,y:9};
+    put(2,2,12,2,'rug');put(2,5,12,5,'rug');
+    add('blackboard','과학실 칠판',7,1,{description:'오늘의 실험 주제가 적힌 칠판이다.'});
+    add('desk','교사용 실험대',7,3,{solid:true,description:'실험 안내서와 기록지가 놓여 있는 교사용 실험대다.'});
+    for(const x of [3,6,9,12]){add('table','학생 실험대',x,6,{solid:true,description:'실험 도구를 올려놓고 관찰할 수 있는 실험대다.'});add('chair','실험 의자',x,7,{solid:true});}
+    add('globe','지구본',2,3,{description:'지구의 모형을 나타낸 지구본이다.'});add('radio','실험용 측정기',12,3,{description:'작동 여부를 확인해야 하는 측정 장치다.'});
+    add('bookcase','과학 도서장',2,9,{solid:true});add('clock','벽시계',12,9,{solid:false});add('plant','창가 화분',1,1,{solid:false});
+    add('npc','과학 교사',7,4,{description:'실험 순서를 확인하고 안전 수칙을 지키라고 안내한다.'});
+  }else if(template==='hospital'){
+    name='병원';subtitle='병실과 진료실이 있는 병원';intro='병실과 진료실을 둘러보고 의료 기록과 장비에 숨겨진 단서를 찾아보세요.';entryMessage='소독약 냄새가 희미하게 풍기는 병원에 들어섰다.';start={x:7,y:9};
+    put(1,1,13,9,'floor_tile');put(1,1,13,1,'wall_plaster');put(1,1,1,9,'wall_plaster');put(13,1,13,9,'wall_plaster');
+    put(7,2,7,7,'wall_plaster');one(7,5,'floor_tile');
+    add('bed','병실 침대',3,3,{solid:true});add('bed','병실 침대',3,6,{solid:true});add('desk','간호사 데스크',10,3,{solid:true});add('chair','간호사 의자',10,4,{solid:true});
+    add('radio','심전도 측정기',5,3,{description:'환자의 상태를 확인하는 의료 장비다.'});add('wardrobe','의약품 보관장',11,7,{solid:true});add('lamp','진료용 조명',5,7,{variant:'table',solid:false});add('clock','벽시계',12,2,{solid:false});add('plant','대기실 화분',2,8,{solid:false});add('mirror','진료실 거울',9,7,{solid:false});
+    add('npc','간호사',8,8,{description:'병실 기록을 확인해 달라고 부탁한다.'});door('병원 출입문',7,1,{requiredItem:'출입 카드'});
+  }else if(template==='police'){
+    name='경찰서';subtitle='민원실과 수사실, 유치장이 있는 경찰서';intro='민원실과 수사실을 조사하고 잠긴 보관함과 유치장의 단서를 찾아보세요.';entryMessage='경찰서 내부의 분주한 발걸음 소리가 들린다.';start={x:7,y:9};
+    put(1,1,13,9,'floor_checker');put(1,1,13,1,'wall_office');put(1,1,1,9,'wall_office');put(13,1,13,9,'wall_office');
+    put(10,2,10,8,'wall_metal');one(10,5,'floor_checker');put(2,6,6,6,'rug');
+    add('desk','민원 접수대',4,3,{solid:true});add('chair','민원 의자',4,4,{solid:true});add('desk','수사관 책상',8,3,{solid:true});add('chair','수사관 의자',8,4,{solid:true});add('bookcase','사건 기록 보관장',2,2,{solid:true});add('flag','경찰서 깃발',12,2,{solid:false});
+    add('safe','증거물 금고',8,7,{description:'중요한 증거물이 보관된 금고다.'});add('keypad','유치장 출입 장치',11,5,{description:'유치장 출입을 통제하는 번호 입력 장치다.'});add('radio','무전기',6,2,{solid:false});add('npc','수사관',6,8,{description:'사건 기록과 증거 목록을 대조하고 있다.'});door('유치장 문',10,5,{requiredItem:'유치장 열쇠'});
+  }else if(template==='cafe'){
+    name='카페';subtitle='주문대와 테이블이 놓인 아늑한 카페';intro='카페의 주문대와 손님 공간을 살펴보고 메뉴판과 물건에 숨겨진 단서를 찾아보세요.';entryMessage='갓 내린 커피 향이 가득한 카페에 들어섰다.';start={x:7,y:9};
+    put(1,1,13,9,'floor_darkwood');put(1,1,13,1,'wall_brick');put(1,1,1,9,'wall_brick');put(13,1,13,9,'wall_brick');put(2,2,6,2,'rug');put(8,7,12,7,'rug');
+    add('desk','주문 카운터',4,2,{solid:true});add('radio','커피 머신',3,3,{description:'커피를 추출하는 기계다.'});add('table','창가 테이블',9,3,{solid:true});add('chair','창가 의자',9,4,{solid:true});add('table','중앙 테이블',5,6,{solid:true});add('chair','중앙 의자',5,7,{solid:true});add('sofa','소파 좌석',10,8,{solid:true});add('table','낮은 테이블',11,9,{solid:true});
+    add('painting','카페 그림',7,1,{solid:false});add('plant','대형 화분',2,8,{solid:false});add('lamp','테이블 조명',8,5,{variant:'table',solid:false});add('clock','벽시계',12,2,{solid:false});add('blackboard','오늘의 메뉴',6,1,{solid:false});add('npc','카페 직원',6,3,{description:'오늘의 추천 메뉴와 영업시간을 알려준다.'});windows([[2,1],[11,1]]);
+  }else if(template==='subway'){
+    name='지하철역';subtitle='대합실과 승강장이 이어진 지하철역';intro='역 안내판과 승강장 시설을 살펴보고 통제실과 연결된 단서를 찾아보세요.';entryMessage='열차가 지나가는 진동이 바닥에서 느껴진다.';start={x:7,y:9};
+    put(1,1,13,9,'metal');put(1,1,13,1,'wall_metal');put(1,1,1,9,'wall_metal');put(13,1,13,9,'wall_metal');put(2,3,12,3,'marble');put(2,7,12,7,'marble');put(2,5,12,5,'floor_checker');
+    add('bench','승강장 의자',3,4,{solid:true});add('bench','대합실 의자',11,4,{solid:true});add('clock','열차 시계',7,1,{solid:false});add('signpost','역 안내 표지판',4,2,{description:'노선과 출구 방향이 적힌 안내 표지판이다.'});add('lamp','승강장 조명',9,2,{variant:'street'});add('desk','역무원 데스크',3,8,{solid:true});add('radio','역무원 무전기',4,8,{solid:false});add('crate','보관 상자',11,8,{solid:true});add('npc','역무원',6,8,{description:'열차 운행과 출구 위치를 안내한다.'});door('역무실 문',2,8,{requiredItem:'역무실 카드'});
+  }else if(template==='museum'){
+    name='박물관';subtitle='유물과 조각상이 전시된 박물관';intro='전시실의 유물과 안내 자료를 조사하고 특별 전시관의 비밀을 찾아보세요.';entryMessage='넓고 조용한 박물관 전시실에 들어섰다.';start={x:7,y:9};
+    put(1,1,13,9,'marble');put(1,1,13,1,'wall_stone');put(1,1,1,9,'wall_stone');put(13,1,13,9,'wall_stone');put(3,3,11,3,'rug');put(3,7,11,7,'rug');put(7,4,7,6,'brick');
+    add('statue','중앙 조각상',7,5,{description:'박물관 중앙에 전시된 오래된 조각상이다.'});add('armor','갑옷 전시품',3,4,{solid:true});add('crystal','수정 전시품',11,4,{description:'유리 진열장 안에서 희미하게 빛나는 수정이다.'});add('painting','풍경화',4,2,{solid:false});add('painting','초상화',10,2,{solid:false});add('bookcase','전시 자료실',2,8,{solid:true});add('desk','안내 데스크',7,8,{solid:true});add('chair','안내 의자',8,8,{solid:true});add('lamp','전시 조명',5,6,{variant:'street'});add('npc','박물관 안내원',6,9,{description:'전시실별 관람 순서를 안내한다.'});door('특별 전시실 문',7,1,{requiredItem:'특별 전시실 열쇠'});
+  }else if(template==='beach'){
+    name='해변 야영지';subtitle='모래사장과 바닷가 야영지';intro='해변과 야영 시설을 둘러보고 조난 신호와 야영 도구를 찾아보세요.';entryMessage='파도 소리가 들리는 해변 야영지에 도착했다.';start={x:7,y:10};
+    put(1,1,13,4,'sand');put(1,1,13,1,'water');put(9,2,13,4,'water');put(2,7,12,8,'dirt');put(7,5,7,8,'path');
+    add('tent','야영 텐트',3,5,{solid:true});add('campfire','모닥불',6,6,{description:'불씨가 남아 있는 야영지의 모닥불이다.'});add('log','통나무 의자',5,7,{solid:true});add('crate','구조 장비 상자',11,7,{solid:true});add('signpost','해변 안내판',2,2,{solid:false});add('bush','해변 관목',12,9);add('tree','야자수',2,9);add('tree','야자수',13,6);add('flower','해변 꽃',4,9,{solid:false});add('bench','전망 벤치',9,9);add('npc','해변 관리인',8,8,{description:'밀물 시간과 안전한 해변 구역을 알려준다.'});
+  }else if(template==='mine'){
+    name='폐광';subtitle='수정 광맥과 오래된 갱도가 있는 폐광';intro='어두운 갱도와 광물 보관 구역을 조사하고 갱도 안쪽의 장치를 찾아보세요.';entryMessage='오래된 광산 안에서 물방울 떨어지는 소리가 들린다.';start={x:7,y:9};
+    put(1,1,13,9,'stone');put(1,1,13,1,'wall_rock');put(1,1,1,9,'wall_rock');put(13,1,13,9,'wall_rock');
+    put(2,2,5,3,'moss');put(9,6,12,8,'dirt');put(6,4,8,4,'path');put(7,4,7,8,'path');
+    add('crystal','수정 광맥',3,2,{description:'바위 틈에서 여러 색의 수정이 자라고 있다.'});add('crystal','푸른 수정',11,7,{description:'희미한 푸른빛을 내는 수정이다.'});add('rock','무너진 바위',4,6,{solid:true});add('rock','바위 더미',10,3,{solid:true});add('crate','광석 운반 상자',3,8,{solid:true});add('woodpile','갱도 지지목',11,2,{solid:true});add('lamp','광부 랜턴',6,5,{variant:'lantern',solid:false});add('lever','갱도 승강기 레버',8,8,{description:'갱도 승강기를 조작하는 레버다.',initialOn:false});add('safe','광산 사무실 금고',12,8,{description:'광산 관리 기록이 보관된 금고다.'});add('npc','광부',6,9,{description:'안쪽 갱도에서 이상한 소리가 난다고 말한다.'});door('폐쇄된 갱도',7,1,{requiredItem:'갱도 출입 열쇠'});
+  }else if(template==='farm'){
+    name='농장';subtitle='밭과 헛간이 있는 작은 농장';intro='농장 밭과 헛간 주변을 살펴보고 수확물과 농기구에 숨겨진 단서를 찾아보세요.';entryMessage='바람에 흔들리는 작물 사이로 농장 길이 보인다.';start={x:7,y:10};
+    put(3,3,11,7,'dirt');put(3,3,11,3,'path');put(7,4,7,9,'path');put(1,1,4,1,'wall_fence');put(10,1,13,1,'wall_fence');put(1,2,1,8,'wall_fence');put(13,2,13,8,'wall_fence');
+    put(5,2,9,2,'wall_wood');add('door','헛간 문',7,2,{type:'door',solid:true,requiredItem:'헛간 열쇠',description:'농기구가 보관된 헛간 문이다.'});add('haystack','건초 더미',3,8,{solid:true});add('haystack','건초 더미',11,8,{solid:true});add('scarecrow','허수아비',5,5,{solid:true});add('well','우물',10,5,{solid:true});add('woodpile','장작 더미',2,9,{solid:true});add('mailbox','우편함',12,9,{solid:false});add('tree','과수나무',2,3);add('tree','과수나무',12,3);add('bush','밭 가장자리 덤불',2,6);add('flower','들꽃',4,9,{solid:false});add('npc','농부',8,8,{description:'최근 수확한 작물과 사라진 농기구에 관해 이야기한다.'});
+  }else if(template==='factory'){
+    name='공장';subtitle='기계 설비와 제어 장치가 있는 공장';intro='생산 설비와 제어 장치를 살펴보고 공장 내부 시스템을 복구할 단서를 찾아보세요.';entryMessage='기계가 멈춘 공장에 경고등만 희미하게 깜빡인다.';start={x:7,y:9};
+    put(1,1,13,9,'metal');put(1,1,13,1,'wall_metal');put(1,1,1,9,'wall_metal');put(13,1,13,9,'wall_metal');put(2,3,12,3,'floor_checker');put(2,7,12,7,'floor_checker');put(7,4,7,6,'brick');
+    add('crate','부품 상자',3,2,{solid:true});add('crate','자재 상자',11,2,{solid:true});add('table','조립 작업대',4,5,{solid:true});add('radio','제어 단말기',10,5,{description:'공장 설비의 작동 상태를 확인하는 단말기다.'});add('lever','전력 제어 레버',8,8,{description:'생산 설비의 전력을 제어하는 레버다.',initialOn:false});add('safe','설계도 보관 금고',3,8,{solid:true});add('lamp','천장 작업등',6,2,{variant:'street'});add('clock','공장 시계',12,4,{solid:false});add('chair','작업 의자',5,6,{solid:true});add('npc','공장 기술자',9,9,{description:'전력 제어 장치와 생산 설비의 상태를 점검하고 있다.'});door('제어실 문',7,1,{requiredItem:'제어실 카드'});
   }
   return {w,h,grid,objects,name,subtitle,intro,entryMessage,start};
 }
@@ -4002,7 +4394,7 @@ function createMapFromTemplate(template){
   const m={id,name:d.name,w:d.w,h:d.h,grid:d.grid,start:d.start,objects:d.objects,subtitle:d.subtitle,intro:d.intro,entryMessage:d.entryMessage};
   saveActiveMap();project.maps.push(m);closeMapTemplateDialog();loadMap(id);$('mapName').value=m.name;toast(`${d.name} 템플릿 맵을 추가했습니다.`);
 }
-const EXAMPLE_LABELS={library:'기본 맵',empty:'빈 방',classroom:'교실',playground:'운동장',park:'공원',village:'마을',forest:'숲속 동굴',lakeside:'호숫가',manor:'저택 정원',snowvillage:'눈 마을',readingroom:'열람실',archive:'비밀 서고'};
+const EXAMPLE_LABELS={library:'기본 맵',empty:'빈 방',classroom:'교실',playground:'운동장',park:'공원',village:'마을',forest:'숲속 동굴',lakeside:'호숫가',manor:'저택 정원',snowvillage:'눈 마을',readingroom:'열람실',science:'과학실',hospital:'병원',police:'경찰서',cafe:'카페',subway:'지하철역',museum:'박물관',beach:'해변 야영지',mine:'폐광',farm:'농장',factory:'공장'};
 function openExampleDialog(){if(mode==='play'){toast('편집 모드에서 예시 맵을 고르세요.');return}$('exampleMapDialog').hidden=false}
 function closeExampleDialog(){$('exampleMapDialog').hidden=true}
 function applyExampleMap(key){
@@ -4019,7 +4411,8 @@ function bindEvents(){
     pushUndo();project.v5TileStyleEnabled=e.currentTarget.checked===true;
     terrainBlendCache.clear();renderMap();scheduleRecoverySave();
   });
-  document.querySelectorAll('[data-object]').forEach(b=>b.addEventListener('click',()=>setObjectTool(b.dataset.object)));
+  document.querySelectorAll('[data-object-category]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.objectCategory;document.querySelectorAll('[data-object-category]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});document.querySelectorAll('[data-object-category-content]').forEach(p=>p.hidden=p.dataset.objectCategoryContent!==key)}));
+  document.querySelectorAll('[data-object]').forEach(b=>b.addEventListener('click',()=>setObjectTool(b.dataset.object,b.dataset.variant||'default',b.dataset.placementName||'')));
   $('editModeBtn').onclick=()=>setMode('edit');$('playModeBtn').onclick=()=>setMode('play');
   $('projectTitleTop').addEventListener('input',e=>{project.title=e.target.value;$('stageTitle').textContent=project.title;$('introTitle').textContent=project.title});
   $('mapSelect').onchange=e=>{if(mode==='play'){toast('편집 모드에서 맵을 전환하세요.');e.target.value=project.currentMapId;return}loadMap(e.target.value)};
