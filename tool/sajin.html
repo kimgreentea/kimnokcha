@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이미지 일괄 크롭</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5f8;--panel:#fff;--line:#e2e7ed;--text:#202833;--muted:#707b89;
+  --accent:#315f9e;--accent-soft:#edf4ff;--dark:#202a36;--success:#18794e;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)
+}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px}
+button,input,select{font:inherit}
+button,.file-picker{
+  border:1px solid #d6dce4;background:#fff;border-radius:9px;padding:9px 12px;
+  cursor:pointer;color:#26313d;transition:background .15s,border-color .15s,transform .15s
+}
+button:hover,.file-picker:hover{background:#f0f4f8;border-color:#bdc8d5}
+button:active,.file-picker:active{transform:translateY(1px)}
+button.primary{background:var(--dark);color:#fff;border-color:var(--dark)}
+button.primary:hover{background:#344457}
+button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+header{
+  min-height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;justify-content:space-between;padding:10px 22px;gap:12px;
+  position:sticky;top:0;z-index:10
+}
+h1{font-size:18px;line-height:1.2;margin:0;font-weight:750;letter-spacing:-.3px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.muted{color:var(--muted);font-size:12px}
+main{
+  max-width:1580px;margin:0 auto;padding:18px;display:grid;
+  grid-template-columns:minmax(285px,340px) minmax(0,1fr);gap:16px;align-items:start
+}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+.side{
+  padding:14px;display:flex;flex-direction:column;gap:12px;
+  height:calc(100vh - 96px);min-height:540px;max-height:1000px;
+  position:sticky;top:78px
+}
+.side-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.side-head strong{font-size:14px}
+.grid-tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid-tools label{font-size:11px;color:#5f6b79}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:auto;padding:2px;align-content:start;flex:1;min-height:130px}
+.thumb{
+  border:2px solid transparent;border-radius:10px;padding:4px;cursor:pointer;min-width:0;
+  position:relative;background:#f6f8fa;transition:border-color .12s,background .12s
+}
+.thumb:hover{background:#f0f4f8}
+.thumb.active{border-color:var(--accent);background:var(--accent-soft)}
+.thumb img{
+  width:100%;aspect-ratio:1;object-fit:contain;display:block;border-radius:6px;
+  background:linear-gradient(45deg,#e9edf2 25%,transparent 25%,transparent 75%,#e9edf2 75%),
+             linear-gradient(45deg,#e9edf2 25%,#f5f7f9 25%,#f5f7f9 75%,#e9edf2 75%);
+  background-size:12px 12px;background-position:0 0,6px 6px
+}
+.thumb .nm{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px;color:#46515e}
+.thumb .check{position:absolute;top:8px;left:8px;width:17px;height:17px;accent-color:var(--accent);z-index:1}
+.thumb .done{
+  position:absolute;right:7px;top:7px;background:var(--success);color:#fff;
+  border-radius:20px;font-size:9px;padding:2px 5px
+}
+.side-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.file-picker{
+  display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;
+ min-height:39px
+}
+.file-picker input{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
+  font-size:100px
+}
+.batch-panel{border-top:1px solid #edf0f3;padding-top:12px}
+.section-title{font-size:12px;font-weight:750;margin-bottom:9px}
+.batchbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f7f8fa;padding:9px 10px;border-radius:9px}
+.small{font-size:11px;color:#4f5b68}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);vertical-align:-1px}
+.batch-options{display:flex;flex-wrap:wrap;gap:9px;margin:9px 0}
+.batch-status{font-size:11px;color:var(--muted);min-height:16px;margin-top:5px}
+.editor{padding:16px;display:flex;flex-direction:column;gap:13px;min-height:calc(100vh - 96px)}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.editor-head strong{font-size:15px;word-break:break-all}
+.editor-head .muted{margin-top:3px}
+.nav-buttons{display:flex;gap:7px}
+.canvas-wrap{
+  background:#171c23;border-radius:12px;min-height:320px;height:clamp(320px,55vh,650px);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+  touch-action:none;isolation:isolate
+}
+canvas{max-width:100%;max-height:100%;display:block;touch-action:none}
+.canvas-empty{color:#b8c1cc;text-align:center;padding:28px;font-size:13px}
+.canvas-hint{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.settings{
+  display:grid;grid-template-columns:minmax(170px,.9fr) minmax(230px,1.1fr);
+  gap:12px;background:#f7f8fa;border:1px solid #edf0f3;border-radius:11px;padding:12px
+}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:11px;color:#657180;font-weight:650}
+.ratio-inputs{display:grid;grid-template-columns:1fr 14px 1fr;align-items:center;gap:7px}
+.ratio-inputs span{text-align:center;color:#8993a0;font-size:12px}
+.field input,.field select{
+  width:100%;min-width:0;border:1px solid #d7dde4;border-radius:8px;padding:9px 10px;
+  background:#fff;color:var(--text);outline:none
+}
+.field input:focus,.field select:focus{border-color:#7799c7;box-shadow:0 0 0 3px rgba(49,95,158,.1)}
+.size-inputs{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:7px}
+.field-help{font-size:10px;color:#7e8996;line-height:1.35}
+.editor-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.output-info{font-size:11px;color:#687483;margin-left:auto;text-align:right}
+.note{
+  border-top:1px solid #edf0f3;padding-top:10px;color:#77818d;font-size:11px;line-height:1.55
+}
+@media(max-width:900px){
+  main{grid-template-columns:1fr}
+  .side{position:static;height:auto;min-height:0;max-height:430px}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:235px}
+  .editor{min-height:0}
+  .canvas-wrap{height:48vh;min-height:280px}
+}
+@media(max-width:560px){
+  header{padding:9px 11px;align-items:flex-start}
+  h1{font-size:16px;padding-top:8px}
+  .top-actions{gap:5px}
+  .top-actions button{padding:8px;font-size:11px}
+  main{padding:9px;gap:10px}
+  .side,.editor{padding:11px;border-radius:12px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:200px}
+  .settings{grid-template-columns:1fr 1fr;gap:9px;padding:10px}
+  .canvas-wrap{height:43vh;min-height:230px}
+  .canvas-hint{font-size:10px}
+  .output-info{width:100%;margin-left:0;text-align:left}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1></h1>
+  <div class="top-actions">
+    <button id="downloadOneTop" disabled>현재 사진 다운로드</button>
+    <button class="primary" id="downloadAll" disabled>전체 사진 다운로드</button>
+  </div>
+</header>
+
+<main>
+  <aside class="panel side">
+    <div class="side-head">
+      <strong>사진 목록 <span id="count" class="muted">0개</span></strong>
+      <button id="deletePhotos" disabled>전체 삭제</button>
+    </div>
+    <div class="side-actions">
+      <label class="file-picker">+ 사진 추가
+        <input id="fileInput" type="file" accept="image/*" multiple aria-label="사진 파일 선택">
+      </label>
+    </div>
+    <div class="grid-tools">
+      <label><input type="checkbox" id="selectAll"> 전체 선택</label>
+      <span class="muted" id="selectedCount">선택 0개</span>
+    </div>
+    <div class="grid" id="grid">
+      <div class="canvas-empty"></div>
+    </div>
+
+    <section class="batch-panel">
+      <div class="section-title">일괄 적용</div>
+      <div class="batchbox">
+        <label class="small"><input type="radio" name="batchTarget" value="all" checked> 전체 사진</label>
+        <label class="small"><input type="radio" name="batchTarget" value="selected"> 선택한 사진</label>
+      </div>
+      <div class="batch-options">
+        <label class="small"><input type="checkbox" id="applyRatio" checked> 비율</label>
+        <label class="small"><input type="checkbox" id="applyPosition" checked> 크롭 위치</label>
+        <label class="small"><input type="checkbox" id="applySize"> 용량 제한</label>
+      </div>
+      <button id="applyBatch" class="primary" style="width:100%">현재 설정 일괄 적용</button>
+      <div id="batchStatus" class="batch-status"></div>
+    </section>
+  </aside>
+
+  <section class="panel editor">
+    <div class="editor-head">
+      <div>
+        <strong id="currentName">사진을 선택하세요</strong>
+        <div class="muted" id="currentInfo">사진을 추가한 뒤 목록에서 편집할 사진을 선택하세요.</div>
+      </div>
+      <div class="nav-buttons">
+        <button id="prevBtn" disabled>← 이전</button>
+        <button id="nextBtn" disabled>다음 →</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="canvas-empty"></div>
+      <canvas id="canvas" hidden></canvas>
+    </div>
+
+    <div class="canvas-hint muted">
+
+    </div>
+
+    <div class="settings">
+      <div class="field">
+        <label for="ratioPreset">크롭 비율</label>
+        <select id="ratioPreset">
+          <option value="source">원본 사진 비율</option>
+          <option value="1:1">1:1</option>
+
+          <option value="3:4">3:4</option>
+          <option value="4:3">4:3</option>
+
+          <option value="9:16">9:16</option>
+          <option value="16:9">16:9</option>
+          <option value="free">자유 비율</option>
+        </select>
+        <div class="ratio-inputs">
+          <input id="ratioW" type="number" min="0.0001" step="any" value="4" aria-label="가로 비율">
+          <span>:</span>
+          <input id="ratioH" type="number" min="0.0001" step="any" value="3" aria-label="세로 비율">
+        </div>
+        <div class="field-help" id="ratioHelp"></div>
+      </div>
+      <div class="field">
+        <label>용량 제한</label>
+        <div class="size-inputs">
+          <input id="maxSize" type="number" min="1" step="any" placeholder="제한 없음" aria-label="최대 파일 용량">
+          <select id="sizeUnit" aria-label="용량 단위">
+            <option value="KB">KB</option>
+            <option value="MB" selected>MB</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="editor-actions">
+      <button id="centerBtn" disabled>중앙 정렬</button>
+      <button id="resetBtn" disabled>초기화</button>
+      <span class="output-info" id="outputInfo"></span>
+    </div>
+
+
+  </section>
+</main>
+
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const state = { items: [], active: null, drag: null, hoverHandle: null };
+const canvas = $('canvas');
+const ctx = canvas.getContext('2d');
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function gcd(a, b) {
+  a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+  while (b) [a, b] = [b, a % b];
+  return a || 1;
+}
+function ratioParts(width, height) {
+  const a = Math.round(width), b = Math.round(height), divisor = gcd(a, b);
+  if (divisor > 1) return { rw: a / divisor, rh: b / divisor };
+  return { rw: Number((width / height).toFixed(6)), rh: 1 };
+}
+
+function activeItem() {
+  return state.items.find(item => item.id === state.active) || null;
+}
+function makeId() {
+  return (crypto.randomUUID && crypto.randomUUID()) ||
+    Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+function createItem(img, file, url) {
+  const sourceRatio = ratioParts(img.naturalWidth, img.naturalHeight);
+  return {
+    id: makeId(), file, img, srcUrl: url, name: file.name,
+    rw: sourceRatio.rw, rh: sourceRatio.rh, ratioMode: 'source',
+    zoom: 1, px: .5, py: .5,
+    maxBytes: null, selected: false, done: false, outputInfo: ''
+  };
+}
+function cropGeometry(item) {
+  const iw = item.img.naturalWidth, ih = item.img.naturalHeight;
+  const ratio = item.rw / item.rh;
+  let cw, ch;
+  if (iw / ih > ratio) { ch = ih; cw = ih * ratio; }
+  else { cw = iw; ch = iw / ratio; }
+  cw /= item.zoom; ch /= item.zoom;
+  const cx = item.px * iw, cy = item.py * ih;
+  const x = clamp(cx - cw / 2, 0, iw - cw);
+  const y = clamp(cy - ch / 2, 0, ih - ch);
+  return { x, y, w: cw, h: ch, iw, ih };
+}
+function outputDimensions(item) {
+  const g = cropGeometry(item);
+  const width = Math.max(1, Math.round(g.w));
+  return { width, height: Math.max(1, Math.round(g.h)) };
+}
+function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes}B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)}KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)}MB`;
+}
+function maxBytesFromInputs() {
+  const value = Number($('maxSize').value);
+  if (!Number.isFinite(value) || value <= 0 || $('maxSize').value.trim() === '') return null;
+  return value * ($('sizeUnit').value === 'MB' ? 1024 * 1024 : 1024);
+}
+function syncInputs(item) {
+  $('ratioPreset').value = item.ratioMode || 'free';
+  $('ratioW').value = Number(item.rw.toFixed ? item.rw.toFixed(5) : item.rw);
+  $('ratioH').value = Number(item.rh.toFixed ? item.rh.toFixed(5) : item.rh);
+  const isFree = item.ratioMode === 'free';
+  $('ratioW').disabled = !isFree;
+  $('ratioH').disabled = !isFree;
+  $('ratioHelp').textContent = isFree
+    ? ''
+    : '';
+  if (item.maxBytes == null) {
+    $('maxSize').value = '';
+    $('sizeUnit').value = 'MB';
+  } else if (item.maxBytes >= 1024 * 1024) {
+    $('sizeUnit').value = 'MB';
+    $('maxSize').value = (item.maxBytes / (1024 * 1024)).toFixed(2).replace(/\.?0+$/, '');
+  } else {
+    $('sizeUnit').value = 'KB';
+    $('maxSize').value = (item.maxBytes / 1024).toFixed(1).replace(/\.?0+$/, '');
+  }
+}
+function updateThumbnail(item) {
+  const holder = $('grid').querySelector(`[data-id="${CSS.escape(item.id)}"]`);
+  if (!holder) return;
+  const image = holder.querySelector('img');
+  const g = cropGeometry(item);
+  const maxSide = 180, ratio = item.rw / item.rh;
+  let width = maxSide, height = Math.max(1, Math.round(width / ratio));
+  if (height > maxSide) { height = maxSide; width = Math.max(1, Math.round(height * ratio)); }
+  const preview = document.createElement('canvas');
+  preview.width = width; preview.height = height;
+  preview.getContext('2d').drawImage(item.img, g.x, g.y, g.w, g.h, 0, 0, width, height);
+  image.src = preview.toDataURL('image/jpeg', .76);
+  image.style.aspectRatio = `${item.rw} / ${item.rh}`;
+  image.style.objectFit = 'contain';
+  const badge = holder.querySelector('.done');
+  if (badge) badge.textContent = item.outputInfo || '완료';
+}
+function render() {
+  const current = activeItem();
+  $('count').textContent = `${state.items.length}개`;
+  $('selectedCount').textContent = `선택 ${state.items.filter(item => item.selected).length}개`;
+  $('downloadAll').disabled = state.items.length === 0;
+  const selectedTotal = state.items.filter(item => item.selected).length;
+  $('selectAll').checked = state.items.length > 0 && selectedTotal === state.items.length;
+  $('deletePhotos').disabled = state.items.length === 0;
+  $('deletePhotos').textContent = selectedTotal ? `선택 삭제 (${selectedTotal})` : '전체 삭제';
+
+  const grid = $('grid');
+  grid.replaceChildren();
+  if (!state.items.length) {
+    const empty = document.createElement('div');
+    empty.className = 'canvas-empty'; empty.textContent = '';
+    grid.appendChild(empty);
+  }
+  for (const item of state.items) {
+    const el = document.createElement('div');
+    el.className = 'thumb' + (item.id === state.active ? ' active' : '');
+    el.dataset.id = item.id;
+    el.innerHTML = `<input class="check" type="checkbox" aria-label="사진 선택"><img alt="크롭 미리보기"><div class="nm"></div>${item.done ? '<span class="done"></span>' : ''}`;
+    const checkbox = el.querySelector('.check');
+    checkbox.checked = item.selected;
+    el.querySelector('.nm').textContent = item.name;
+    if (item.done) el.querySelector('.done').textContent = item.outputInfo || '완료';
+    checkbox.addEventListener('click', event => {
+      event.stopPropagation();
+      item.selected = event.target.checked;
+      $('selectedCount').textContent = `선택 ${state.items.filter(entry => entry.selected).length}개`;
+      $('selectAll').checked = state.items.length > 0 && state.items.every(entry => entry.selected);
+      const selectedTotal = state.items.filter(entry => entry.selected).length;
+      $('deletePhotos').textContent = selectedTotal ? `선택 삭제 (${selectedTotal})` : '전체 삭제';
+    });
+    el.addEventListener('click', () => { state.active = item.id; render(); });
+    grid.appendChild(el);
+    updateThumbnail(item);
+  }
+
+  const hasCurrent = !!current;
+  $('prevBtn').disabled = !hasCurrent || state.items.indexOf(current) === 0;
+  $('nextBtn').disabled = !hasCurrent || state.items.indexOf(current) === state.items.length - 1;
+  $('downloadOneTop').disabled = !hasCurrent;
+  $('centerBtn').disabled = !hasCurrent;
+  $('resetBtn').disabled = !hasCurrent;
+  $('currentName').textContent = hasCurrent ? current.name : '사진을 선택하세요';
+  $('currentInfo').textContent = hasCurrent
+    ? `${current.img.naturalWidth.toLocaleString()} × ${current.img.naturalHeight.toLocaleString()}px`
+    : '';
+
+  if (!hasCurrent) {
+    canvas.hidden = true;
+    if (!$('canvasWrap').querySelector('.canvas-empty')) {
+      $('canvasWrap').innerHTML = '<div class="canvas-empty"></div>';
+    }
+    $('outputInfo').textContent = '';
+    return;
+  }
+  $('canvasWrap').replaceChildren(canvas);
+  canvas.hidden = false;
+  syncInputs(current);
+  draw();
+}
+function draw() {
+  const item = activeItem();
+  if (!item) return;
+  const wrap = $('canvasWrap');
+  const maxW = Math.max(1, wrap.clientWidth - 24);
+  const maxH = Math.max(1, wrap.clientHeight - 24);
+  const scale = Math.min(maxW / item.img.naturalWidth, maxH / item.img.naturalHeight, 1);
+  canvas.width = Math.max(1, Math.round(item.img.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(item.img.naturalHeight * scale));
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(item.img, 0, 0, canvas.width, canvas.height);
+
+  const g = cropGeometry(item), s = canvas.width / g.iw;
+  const x = g.x * s, y = g.y * s, w = g.w * s, h = g.h * s;
+  ctx.fillStyle = 'rgba(0,0,0,.57)';
+  ctx.fillRect(0, 0, canvas.width, y);
+  ctx.fillRect(0, y, x, h);
+  ctx.fillRect(x + w, y, canvas.width - x - w, h);
+  ctx.fillRect(0, y + h, canvas.width, canvas.height - y - h);
+
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+  ctx.strokeStyle = 'rgba(255,255,255,.52)'; ctx.lineWidth = 1;
+  for (let i = 1; i < 3; i++) {
+    ctx.beginPath(); ctx.moveTo(x + w * i / 3, y); ctx.lineTo(x + w * i / 3, y + h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y + h * i / 3); ctx.lineTo(x + w, y + h * i / 3); ctx.stroke();
+  }
+  const handles = [['nw', x, y], ['ne', x + w, y], ['sw', x, y + h], ['se', x + w, y + h]];
+  for (const [name, hx, hy] of handles) {
+    const hovered = state.hoverHandle === name;
+    ctx.beginPath(); ctx.arc(hx, hy, hovered ? 9 : 6, 0, Math.PI * 2);
+    ctx.fillStyle = hovered ? '#82b5ff' : '#fff'; ctx.fill();
+    ctx.lineWidth = hovered ? 3 : 1.5; ctx.strokeStyle = hovered ? '#173d70' : '#315f9e'; ctx.stroke();
+  }
+
+  const dim = outputDimensions(item);
+  const sizeText = item.maxBytes == null ? '' : ``;
+  $('outputInfo').textContent = ``;
+  updateThumbnail(item);
+}
+function getCanvasPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left) * canvas.width / rect.width,
+    y: (event.clientY - rect.top) * canvas.height / rect.height
+  };
+}
+function getHandleAt(point, item) {
+  const g = cropGeometry(item), s = canvas.width / g.iw;
+  const x = g.x * s, y = g.y * s, w = g.w * s, h = g.h * s;
+  const handles = [['nw', x, y], ['ne', x + w, y], ['sw', x, y + h], ['se', x + w, y + h]];
+  for (const [name, hx, hy] of handles) {
+    if (Math.hypot(point.x - hx, point.y - hy) <= 18) return name;
+  }
+  return null;
+}
+function updateHover(event) {
+  if (state.drag || !activeItem()) return;
+  const handle = getHandleAt(getCanvasPoint(event), activeItem());
+  if (handle === state.hoverHandle) return;
+  state.hoverHandle = handle;
+  canvas.style.cursor = !handle ? 'grab' :
+    (handle === 'nw' || handle === 'se' ? 'nwse-resize' : 'nesw-resize');
+  draw();
+}
+function updateFromInputs() {
+  const item = activeItem();
+  if (!item) return;
+  const rw = Number($('ratioW').value), rh = Number($('ratioH').value);
+  if ($('ratioPreset').value === 'free' && rw > 0 && rh > 0) {
+    item.rw = rw; item.rh = rh; item.ratioMode = 'free';
+  }
+  item.maxBytes = maxBytesFromInputs();
+  item.done = false; item.outputInfo = '';
+  draw();
+}
+function applyRatioPreset(value) {
+  const item = activeItem();
+  if (!item) return;
+  if (value === 'source') {
+    const sourceRatio = ratioParts(item.img.naturalWidth, item.img.naturalHeight);
+    item.rw = sourceRatio.rw;
+    item.rh = sourceRatio.rh;
+    item.ratioMode = 'source';
+  } else if (value === 'free') {
+    item.ratioMode = 'free';
+  } else {
+    const [rw, rh] = value.split(':').map(Number);
+    item.rw = rw; item.rh = rh; item.ratioMode = value;
+  }
+  item.done = false; item.outputInfo = '';
+  syncInputs(item); draw();
+}
+$('ratioPreset').addEventListener('change', event => applyRatioPreset(event.target.value));
+$('ratioW').addEventListener('change', updateFromInputs);
+$('ratioH').addEventListener('change', updateFromInputs);
+$('maxSize').addEventListener('change', updateFromInputs);
+$('sizeUnit').addEventListener('change', () => {
+  const item = activeItem();
+  if (!item || item.maxBytes == null) { updateFromInputs(); return; }
+  const unit = $('sizeUnit').value;
+  const divisor = unit === 'MB' ? 1024 * 1024 : 1024;
+  $('maxSize').value = (item.maxBytes / divisor).toFixed(unit === 'MB' ? 2 : 1).replace(/\.?0+$/, '');
+  draw();
+});
+
+function setCropRect(item, x, y, width, height, updateFreeRatio) {
+  const iw = item.img.naturalWidth, ih = item.img.naturalHeight;
+  x = clamp(x, 0, iw - width);
+  y = clamp(y, 0, ih - height);
+  if (updateFreeRatio) {
+    item.rw = width / height;
+    item.rh = 1;
+  }
+  const ratio = item.rw / item.rh;
+  const maxWidth = Math.min(iw, ih * ratio);
+  item.zoom = maxWidth / width;
+  item.px = (x + width / 2) / iw;
+  item.py = (y + height / 2) / ih;
+}
+function moveCrop(dx, dy) {
+  const item = activeItem();
+  if (!item) return;
+  item.px = clamp(item.px + dx / item.img.naturalWidth, 0, 1);
+  item.py = clamp(item.py + dy / item.img.naturalHeight, 0, 1);
+  item.done = false; item.outputInfo = '';
+  draw();
+}
+canvas.addEventListener('pointerdown', event => {
+  const item = activeItem();
+  if (!item) return;
+  const point = getCanvasPoint(event);
+  const handle = getHandleAt(point, item);
+  const g = cropGeometry(item);
+  const imagePoint = {
+    x: point.x * item.img.naturalWidth / canvas.width,
+    y: point.y * item.img.naturalHeight / canvas.height
+  };
+  canvas.setPointerCapture(event.pointerId);
+  if (handle) {
+    const anchors = {
+      nw: [g.x + g.w, g.y + g.h],
+      ne: [g.x, g.y + g.h],
+      sw: [g.x + g.w, g.y],
+      se: [g.x, g.y]
+    };
+    const [anchorX, anchorY] = anchors[handle];
+    const draggedCorners = {
+      nw: [g.x, g.y], ne: [g.x + g.w, g.y],
+      sw: [g.x, g.y + g.h], se: [g.x + g.w, g.y + g.h]
+    };
+    const [cornerX, cornerY] = draggedCorners[handle];
+    state.drag = {
+      mode: 'resize', handle, anchorX, anchorY,
+      cornerX, cornerY, pointerStartX: imagePoint.x, pointerStartY: imagePoint.y, clientStartX: event.clientX, clientStartY: event.clientY,
+      signX: handle.includes('w') ? -1 : 1,
+      signY: handle.includes('n') ? -1 : 1,
+      ratio: item.rw / item.rh,
+      free: item.ratioMode === 'free'
+    };
+    canvas.style.cursor = (handle === 'nw' || handle === 'se') ? 'nwse-resize' : 'nesw-resize';
+  } else {
+    state.drag = {
+      mode: 'move', startX: imagePoint.x, startY: imagePoint.y, clientStartX: event.clientX, clientStartY: event.clientY,
+      px: item.px, py: item.py
+    };
+    canvas.style.cursor = 'grabbing';
+  }
+});
+canvas.addEventListener('pointermove', event => {
+  if (!state.drag) { updateHover(event); return; }
+  const item = activeItem(), drag = state.drag;
+  const rect = canvas.getBoundingClientRect();
+  if (drag.mode === 'move') {
+    const imagePoint = {
+      x: (event.clientX - rect.left) * item.img.naturalWidth / rect.width,
+      y: (event.clientY - rect.top) * item.img.naturalHeight / rect.height
+    };
+    item.px = clamp(drag.px + (imagePoint.x - drag.startX) / item.img.naturalWidth, 0, 1);
+    item.py = clamp(drag.py + (imagePoint.y - drag.startY) / item.img.naturalHeight, 0, 1);
+  } else {
+    // The opposite corner is the anchor. Only the actively dragged corner moves.
+    const pointerX = drag.cornerX + (event.clientX - drag.clientStartX) * item.img.naturalWidth / rect.width;
+    const pointerY = drag.cornerY + (event.clientY - drag.clientStartY) * item.img.naturalHeight / rect.height;
+    const availableW = drag.signX > 0 ? item.img.naturalWidth - drag.anchorX : drag.anchorX;
+    const availableH = drag.signY > 0 ? item.img.naturalHeight - drag.anchorY : drag.anchorY;
+    let width, height;
+    if (drag.free) {
+      const dxFromAnchor = clamp(drag.signX * (pointerX - drag.anchorX), 1, Math.max(1, availableW));
+      const dyFromAnchor = clamp(drag.signY * (pointerY - drag.anchorY), 1, Math.max(1, availableH));
+      width = dxFromAnchor; height = dyFromAnchor;
+    } else {
+      const ratio = drag.ratio;
+      const projectedW = drag.signX * (pointerX - drag.anchorX);
+      const projectedH = drag.signY * (pointerY - drag.anchorY);
+      let desiredH = (ratio * projectedW + projectedH) / (ratio * ratio + 1);
+      const maxH = Math.min(availableH, availableW / ratio);
+      desiredH = clamp(desiredH, Math.min(2, maxH), maxH);
+      height = desiredH; width = desiredH * ratio;
+    }
+    const movedX = drag.anchorX + drag.signX * width;
+    const movedY = drag.anchorY + drag.signY * height;
+    const x = Math.min(drag.anchorX, movedX);
+    const y = Math.min(drag.anchorY, movedY);
+    setCropRect(item, x, y, width, height, drag.free);
+  }
+  item.done = false; item.outputInfo = '';
+  if (drag.free) {
+    $('ratioW').value = Number(item.rw.toFixed(5));
+    $('ratioH').value = Number(item.rh.toFixed(5));
+  }
+  draw();
+});
+function endPointer() {
+  if (!state.drag) return;
+  state.drag = null;
+  state.hoverHandle = null;
+  canvas.style.cursor = 'grab';
+  draw();
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('pointerleave', event => {
+  if (!state.drag && event.pointerType === 'mouse') {
+    state.hoverHandle = null; canvas.style.cursor = 'grab'; draw();
+  }
+});
+document.addEventListener('keydown', event => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  const directions = {
+    ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]
+  };
+  if (!directions[event.key] || !activeItem()) return;
+  event.preventDefault();
+  const factor = event.ctrlKey ? .2 : event.shiftKey ? 10 : 1;
+  moveCrop(directions[event.key][0] * factor, directions[event.key][1] * factor);
+});
+
+$('centerBtn').addEventListener('click', () => {
+  const item = activeItem(); if (!item) return;
+  item.px = .5; item.py = .5; item.done = false; item.outputInfo = ''; draw();
+});
+$('resetBtn').addEventListener('click', () => {
+  const item = activeItem(); if (!item) return;
+  const sourceRatio = ratioParts(item.img.naturalWidth, item.img.naturalHeight);
+  item.rw = sourceRatio.rw; item.rh = sourceRatio.rh;
+  item.ratioMode = 'source'; item.zoom = 1; item.px = .5; item.py = .5;
+  item.maxBytes = null; item.done = false; item.outputInfo = ''; render();
+});
+function selectOffset(offset) {
+  const index = state.items.findIndex(item => item.id === state.active);
+  const next = state.items[index + offset];
+  if (next) { state.active = next.id; render(); }
+}
+$('prevBtn').addEventListener('click', () => selectOffset(-1));
+$('nextBtn').addEventListener('click', () => selectOffset(1));
+
+$('fileInput').addEventListener('change', async event => {
+  const files = Array.from(event.target.files || []);
+  let firstNewId = null, failures = 0;
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error('이미지를 읽지 못했습니다.'));
+        img.src = url;
+      });
+      const item = createItem(img, file, url);
+      state.items.push(item);
+      if (!firstNewId) firstNewId = item.id;
+    } catch (error) {
+      URL.revokeObjectURL(url); failures++;
+      console.warn(file.name, error);
+    }
+  }
+  if (!state.active && firstNewId) state.active = firstNewId;
+  event.target.value = '';
+  render();
+  if (failures) alert(`${failures}개 파일을 읽지 못했습니다. 지원되는 이미지 파일인지 확인하세요.`);
+});
+$('selectAll').addEventListener('change', event => {
+  state.items.forEach(item => item.selected = event.target.checked);
+  render();
+});
+$('deletePhotos').addEventListener('click', () => {
+  const selected = state.items.filter(item => item.selected);
+  if (selected.length) {
+    selected.forEach(item => URL.revokeObjectURL(item.srcUrl));
+    state.items = state.items.filter(item => !item.selected);
+  } else {
+    if (!state.items.length || !confirm('모든 사진을 목록에서 삭제할까요?')) return;
+    state.items.forEach(item => URL.revokeObjectURL(item.srcUrl));
+    state.items = [];
+  }
+  if (!state.items.some(item => item.id === state.active)) state.active = state.items[0]?.id || null;
+  render();
+});
+
+$('applyBatch').addEventListener('click', () => {
+  const source = activeItem();
+  if (!source) return;
+  const target = document.querySelector('input[name="batchTarget"]:checked').value;
+  const targets = target === 'all'
+    ? state.items
+    : state.items.filter(item => item.selected);
+  const applyRatio = $('applyRatio').checked;
+  const applyPosition = $('applyPosition').checked;
+  const applySize = $('applySize').checked;
+  if (!applyRatio && !applyPosition && !applySize) {
+    $('batchStatus').textContent = '적용할 항목을 선택하세요.'; return;
+  }
+  let applied = 0;
+  for (const item of targets) {
+    if (item.id === source.id) continue;
+    if (applyRatio) {
+      if (source.ratioMode === 'source') {
+        const targetRatio = ratioParts(item.img.naturalWidth, item.img.naturalHeight);
+        item.rw = targetRatio.rw; item.rh = targetRatio.rh; item.ratioMode = 'source';
+      } else {
+        item.rw = source.rw; item.rh = source.rh; item.ratioMode = source.ratioMode;
+      }
+    }
+    if (applyPosition) { item.px = source.px; item.py = source.py; }
+    if (applySize) item.maxBytes = source.maxBytes;
+    item.done = false; item.outputInfo = ''; applied++;
+  }
+  $('batchStatus').textContent = ``;
+  render();
+});
+
+function canvasToBlob(targetCanvas, quality) {
+  return new Promise((resolve, reject) => {
+    targetCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('JPG 파일을 생성하지 못했습니다.')), 'image/jpeg', quality);
+  });
+}
+function createCropCanvas(item, scaleFactor = 1) {
+  const g = cropGeometry(item), dimensions = outputDimensions(item);
+  const output = document.createElement('canvas');
+  output.width = Math.max(1, Math.round(dimensions.width * scaleFactor));
+  output.height = Math.max(1, Math.round(dimensions.height * scaleFactor));
+  const outCtx = output.getContext('2d');
+  outCtx.fillStyle = '#fff';
+  outCtx.fillRect(0, 0, output.width, output.height);
+  outCtx.drawImage(item.img, g.x, g.y, g.w, g.h, 0, 0, output.width, output.height);
+  return output;
+}
+async function makeBlob(item) {
+  const targetBytes = item.maxBytes;
+  if (targetBytes == null) {
+    const output = createCropCanvas(item);
+    return { blob: await canvasToBlob(output, .92), withinLimit: true, quality: .92, scaled: false };
+  }
+
+  // 목표 용량이 있다면 먼저 품질을 낮춰 보고, 부족할 때만 이미지 크기를 줄입니다.
+  const scales = [1, .85, .72, .61, .52, .44, .37];
+  let lastCandidate = null;
+  for (const scale of scales) {
+    const output = createCropCanvas(item, scale);
+    const highest = await canvasToBlob(output, .92);
+    if (highest.size <= targetBytes) {
+      return { blob: highest, withinLimit: true, quality: .92, scaled: scale < 1 };
+    }
+    const lowest = await canvasToBlob(output, .25);
+    if (lowest.size <= targetBytes) {
+      let low = .25, high = .92, bestBlob = lowest, bestQuality = .25;
+      for (let i = 0; i < 6; i++) {
+        const middle = (low + high) / 2;
+        const candidate = await canvasToBlob(output, middle);
+        if (candidate.size <= targetBytes) {
+          bestBlob = candidate; bestQuality = middle; low = middle;
+        } else {
+          high = middle;
+        }
+      }
+      return { blob: bestBlob, withinLimit: true, quality: bestQuality, scaled: scale < 1 };
+    }
+    lastCandidate = { blob: lowest, withinLimit: false, quality: .25, scaled: scale < 1 };
+  }
+  return lastCandidate;
+}
+function safeName(name) {
+  return name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_') + '_crop.jpg';
+}
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1800);
+}
+async function exportCurrent() {
+  const item = activeItem(); if (!item) return;
+  const button = $('downloadOneTop');
+  button.disabled = true; button.textContent = '압축 중...';
+  try {
+    const result = await makeBlob(item);
+    saveBlob(result.blob, safeName(item.name));
+    item.done = true;
+    item.outputInfo = formatBytes(result.blob.size);
+    render();
+    if (!result.withinLimit) {
+      alert(`최소 압축을 적용했지만 목표 용량(${formatBytes(item.maxBytes)})을 초과했습니다. 목표 용량을 높여 주세요.`);
+    }
+  } catch (error) {
+    alert('이미지 저장 중 오류가 발생했습니다: ' + error.message);
+  } finally {
+    button.textContent = '현재 사진 다운로드';
+    button.disabled = !activeItem();
+  }
+}
+$('downloadOneTop').addEventListener('click', exportCurrent);
+
+async function ensureZip() {
+  if (window.JSZip) return window.JSZip;
+  await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    script.onload = resolve; script.onerror = () => reject(new Error('ZIP 라이브러리를 불러오지 못했습니다.'));
+    document.head.appendChild(script);
+  });
+  if (!window.JSZip) throw new Error('ZIP 라이브러리를 사용할 수 없습니다.');
+  return window.JSZip;
+}
+$('downloadAll').addEventListener('click', async () => {
+  if (!state.items.length) return;
+  const button = $('downloadAll');
+  button.disabled = true;
+  try {
+    const Zip = await ensureZip();
+    const zip = new Zip();
+    const usedNames = new Set();
+    const warnings = [];
+    for (let index = 0; index < state.items.length; index++) {
+      const item = state.items[index];
+      button.textContent = `압축 중 ${index + 1}/${state.items.length}`;
+      const result = await makeBlob(item);
+      let name = safeName(item.name), base = name.replace(/\.jpg$/i, ''), counter = 2;
+      while (usedNames.has(name.toLowerCase())) name = `${base}_${counter++}.jpg`;
+      usedNames.add(name.toLowerCase());
+      zip.file(name, result.blob);
+      item.done = true; item.outputInfo = formatBytes(result.blob.size);
+      if (!result.withinLimit) warnings.push(item.name);
+      updateThumbnail(item);
+    }
+    button.textContent = 'ZIP 묶는 중...';
+    const archive = await zip.generateAsync({ type: 'blob' });
+    saveBlob(archive, 'cropped_images.zip');
+    render();
+    if (warnings.length) {
+      alert(`${warnings.length}개 사진이 지정한 최대 용량을 초과했습니다. 매우 작은 용량을 지정한 사진은 목표 용량을 높여 주세요.\n\n${warnings.slice(0, 8).join('\n')}`);
+    }
+  } catch (error) {
+    alert('ZIP 생성 중 오류가 발생했습니다: ' + error.message);
+  } finally {
+    button.textContent = '전체 ZIP 다운로드';
+    button.disabled = state.items.length === 0;
+  }
+});
+
+window.addEventListener('resize', () => { if (activeItem()) draw(); });
+render();
+</script>
+</body>
+</html>
