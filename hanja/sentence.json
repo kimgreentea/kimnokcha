@@ -849,4 +849,37 @@
     }
 
 
+,
+    {
+        "hanmun": "待閑無事始讀書 則終身無讀書之暇",
+        "reading": "대한무사시독서 즉종신무독서지가",
+        "meaning": "한가하고 일이 없을 때 책을 읽고자 하면 종신토록 책을 읽을 겨를이 없다.",
+        "keyHanja": [
+            {"hanja": "待", "meaning": "기다리다", "reading": "대"},
+            {"hanja": "時", "meaning": "때", "reading": "시"},
+            {"hanja": "讀", "meaning": "읽다", "reading": "독"}
+        ]
+    },
+    {
+        "hanmun": "謂學不暇者 雖暇亦不能學矣",
+        "reading": "위학불가자 수가역불능학의",
+        "meaning": "배울 겨를이 없다고 말하는 이는 비록 겨를이 있어도 배우지 않는다.",
+        "keyHanja": [
+            {"hanja": "謂", "meaning": "이르다", "reading": "위"},
+            {"hanja": "暇", "meaning": "겨를", "reading": "가"},
+            {"hanja": "學", "meaning": "배우다", "reading": "학"}
+        ]
+    },
+    {
+        "hanmun": "子曰 朝聞道 夕死可矣",
+        "reading": "자왈 조문도 석사가의",
+        "meaning": "공자께서 말씀하셨다. 아침에 이치를 깨달으면 저녁에 죽어도 좋다.",
+        "keyHanja": [
+            {"hanja": "朝", "meaning": "아침", "reading": "조"},
+            {"hanja": "聞", "meaning": "듣다", "reading": "문"},
+            {"hanja": "道", "meaning": "길", "reading": "도"}
+        ]
+    }
+
+
 ]
