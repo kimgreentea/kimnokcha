@@ -873,13 +873,107 @@
     {
         "hanmun": "子曰 朝聞道 夕死可矣",
         "reading": "자왈 조문도 석사가의",
-        "meaning": "공자께서 말씀하셨다. 아침에 이치를 깨달으면 저녁에 죽어도 좋다.",
+        "meaning": "공자님께서 말씀하셨다. 아침에 이치를 깨달으면 저녁에 죽어도 좋다.",
         "keyHanja": [
             {"hanja": "朝", "meaning": "아침", "reading": "조"},
             {"hanja": "聞", "meaning": "듣다", "reading": "문"},
             {"hanja": "道", "meaning": "길", "reading": "도"}
         ]
     }
-
+,
+    
+    {
+        "hanmun": "勿謂今日不學而有來日",
+        "reading": "물위금일불학이유래일",
+        "meaning": "오늘 배우지 않으면서 내일이 있다고 말하지 말라.",
+        "keyHanja": [
+            {"hanja": "勿", "meaning": "말다", "reading": "물"},
+            {"hanja": "謂", "meaning": "이르다", "reading": "위"},
+            {"hanja": "學", "meaning": "배우다", "reading": "학"}
+        ]
+    },
+    {
+        "hanmun": "勿謂今年不學而有來年",
+        "reading": "물위금년불학이유래년",
+        "meaning": "올해 배우지 않으면서 내년이 있다고 말하지 말라.",
+        "keyHanja": [
+            {"hanja": "今", "meaning": "이제", "reading": "금"},
+            {"hanja": "年", "meaning": "해", "reading": "년"},
+            {"hanja": "來", "meaning": "오다", "reading": "래"}
+        ]
+    },
+    {
+        "hanmun": "春若不耕 秋無所望",
+        "reading": "춘약불경 추무소망",
+        "meaning": "봄에 만약 밭을 갈지 않으면 가을에 바랄 것이 없다.",
+        "keyHanja": [
+            {"hanja": "春", "meaning": "봄", "reading": "춘"},
+            {"hanja": "耕", "meaning": "밭갈다", "reading": "경"},
+            {"hanja": "望", "meaning": "바라다", "reading": "망"}
+        ]
+    }
+,
+    {
+    "hanmun": "寅若不起 日無所辦",
+    "reading": "인약불기 일무소판",
+    "meaning": "새벽에 일어나지 않으면 하루 동안 이룰 일이 없다.",
+    "keyHanja": [
+        {"hanja": "不", "meaning": "아니다", "reading": "불"},
+        {"hanja": "起", "meaning": "일어나다", "reading": "기"},
+        {"hanja": "無", "meaning": "없다", "reading": "무"}
+    ]
+}
+,
+    
+    {
+        "hanmun": "幼而不學 老無所知",
+        "reading": "유이불학 노무소지",
+        "meaning": "어려서 배우지 않으면 나이 들어 아는 바가 없다.",
+        "keyHanja": [
+            {"hanja": "幼", "meaning": "어리다", "reading": "유"},
+            {"hanja": "老", "meaning": "늙다", "reading": "노"},
+            {"hanja": "知", "meaning": "알다", "reading": "지"}
+        ]
+    },
+    {
+        "hanmun": "海枯終見底 人死不知心",
+        "reading": "해고종견저 인사부지심",
+        "meaning": "바닷물은 마르면 마침내 바닥을 볼 수 있지만 사람은 죽어도 그 마음을 알 수 없다.",
+        "keyHanja": [
+            {"hanja": "海", "meaning": "바다", "reading": "해"},
+            {"hanja": "見", "meaning": "보다", "reading": "견"},
+            {"hanja": "心", "meaning": "마음", "reading": "심"}
+        ]
+    },
+    {
+        "hanmun": "若聽一面說 便見相離別",
+        "reading": "약청일면설 변견상리별",
+        "meaning": "한쪽의 말만 들으면 곧 서로 멀어진다.",
+        "keyHanja": [
+            {"hanja": "聽", "meaning": "듣다", "reading": "청"},
+            {"hanja": "面", "meaning": "낯", "reading": "면"},
+            {"hanja": "離", "meaning": "떠나다", "reading": "리"}
+        ]
+    },
+    {
+        "hanmun": "欲知未來 先察已然",
+        "reading": "욕지미래 선찰이연",
+        "meaning": "미래를 알고자 한다면 먼저 이미 일어난 일을 살펴야 한다.",
+        "keyHanja": [
+            {"hanja": "欲", "meaning": "바라다", "reading": "욕"},
+            {"hanja": "未", "meaning": "아직", "reading": "미"},
+            {"hanja": "察", "meaning": "살피다", "reading": "찰"}
+        ]
+    },
+    {
+        "hanmun": "子曰 明鏡所以察形 往事所以知今",
+        "reading": "자왈 명경소이찰형 왕사소이지금",
+        "meaning": "공자님께서 말씀하셨다. 겨울로 모습을 살필 수 있듯, 지난 일로 오늘을 알 수 있다.",
+        "keyHanja": [
+            {"hanja": "明", "meaning": "밝다", "reading": "명"},
+            {"hanja": "鏡", "meaning": "거울", "reading": "경"},
+            {"hanja": "今", "meaning": "이제", "reading": "금"}
+        ]
+    }
 
 ]
